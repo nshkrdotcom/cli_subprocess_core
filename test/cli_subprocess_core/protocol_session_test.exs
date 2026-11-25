@@ -193,6 +193,27 @@ defmodule CliSubprocessCore.ProtocolSessionTest do
     assert_receive {:DOWN, ^ref, :process, ^session, :normal}, 1_000
   end
 
+  test "failed child exit preserves request diagnostics without logging child stderr" do
+    {:ok, session} = start_protocol_session(fn _ -> {:ok, %{}} end)
+    Process.unlink(session)
+    ref = Process.monitor(session)
+    assert :ok = ProtocolSession.await_ready(session, 1_000)
+
+    log =
+      capture_log(fn ->
+        assert {:error, {:channel_exit, %{code: 23, stderr: stderr}}} =
+                 ProtocolSession.request(session, %{method: "fail_with_stderr"})
+
+        assert stderr =~ "synthetic-protocol-stderr-secret"
+
+        assert_receive {:DOWN, ^ref, :process, ^session,
+                        {:shutdown, {:channel_exit, %{code: 23, stderr: nil}}}},
+                       1_000
+      end)
+
+    refute log =~ "synthetic-protocol-stderr-secret"
+  end
+
   defp assert_peer_request_failure(handler, assert_reply, opts) do
     {:ok, session} = start_protocol_session(handler, opts)
     on_exit(fn -> ProtocolSession.close(session) end)
@@ -294,6 +315,9 @@ defmodule CliSubprocessCore.ProtocolSessionTest do
               send({"method": "after_peer", "params": {"id": peer.get("id", "peer-1")}})
               reply = json.loads(sys.stdin.readline())
               send({"id": message["id"], "result": {"peer_reply": reply}})
+          elif message.get("method") == "fail_with_stderr":
+              print("synthetic-protocol-stderr-secret", file=sys.stderr, flush=True)
+              sys.exit(23)
           elif message.get("method") == "shutdown":
               send({"id": message["id"], "result": {"ok": True}})
               break

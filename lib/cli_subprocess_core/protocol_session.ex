@@ -752,8 +752,12 @@ defmodule CliSubprocessCore.ProtocolSession do
 
   defp validate_timeout(timeout_ms, label), do: {:error, {label, timeout_ms}}
 
+  defp channel_exit_stop_reason(%ProcessExit{status: :success}), do: :normal
+
   defp channel_exit_stop_reason(%ProcessExit{} = exit) do
-    if ProcessExit.successful?(exit), do: :normal, else: {:channel_exit, exit}
+    # Child failures are protocol outcomes. OTP crash reports would include
+    # the triggering message as well as the stop reason.
+    {:shutdown, {:channel_exit, %ProcessExit{exit | stderr: nil}}}
   end
 
   defp validate_handler(handler, label), do: validate_handler(handler, label, 1)

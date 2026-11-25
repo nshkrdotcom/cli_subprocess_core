@@ -109,7 +109,7 @@ successful empty list returns `{:ok, []}`.
 ```elixir
 def deps do
   [
-    {:cli_subprocess_core, "~> 0.10.2"}
+    {:cli_subprocess_core, "~> 0.10.3"}
   ]
 end
 ```
