@@ -1,81 +1,232 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" fill="none">
   <defs>
-    <!-- Base background gradient -->
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1E293B" />
-      <stop offset="100%" stop-color="#0F172A" />
+    
+    <clipPath id="hex-clip">
+      <polygon points="100,5 182.27,52.5 182.27,147.5 100,195 17.73,147.5 17.73,52.5" />
+    </clipPath>
+
+    
+    <linearGradient id="bg-base" x1="20" y1="8" x2="180" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E252E" />
+      <stop offset="50%" stop-color="#141920" />
+      <stop offset="100%" stop-color="#0E1217" />
     </linearGradient>
 
-    <!-- Glowing outline gradient -->
-    <linearGradient id="glowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8" />
-      <stop offset="50%" stop-color="#818CF8" />
-      <stop offset="100%" stop-color="#C084FC" />
+    
+    <radialGradient id="ambient-teal" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#3E6775" stop-opacity="0.24" />
+      <stop offset="55%" stop-color="#243C47" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#0E1217" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <radialGradient id="ambient-warm" cx="50%" cy="50%" r="34%">
+      <stop offset="0%" stop-color="#C9966B" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#141920" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <linearGradient id="hex-border" x1="20" y1="8" x2="180" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9EB2C4" stop-opacity="0.9" />
+      <stop offset="45%" stop-color="#586E82" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#2D3946" stop-opacity="0.9" />
     </linearGradient>
 
-    <!-- Drop shadow for the main hexagon -->
-    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
-      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000" flood-opacity="0.6" />
-    </filter>
+    
+    <linearGradient id="hex-inner" x1="175" y1="185" x2="25" y2="15" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6A8599" stop-opacity="0.38" />
+      <stop offset="50%" stop-color="#354654" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#A8BDCE" stop-opacity="0.36" />
+    </linearGradient>
 
-    <!-- Glow effect for internal technical lines -->
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="3" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
+    
+    <linearGradient id="cube-top" x1="64" y1="60" x2="136" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#537282" />
+      <stop offset="55%" stop-color="#3B5463" />
+      <stop offset="100%" stop-color="#2B3E4B" />
+    </linearGradient>
+
+    <linearGradient id="cube-left" x1="64" y1="80" x2="100" y2="142" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#344B59" />
+      <stop offset="100%" stop-color="#202F3A" />
+    </linearGradient>
+
+    <linearGradient id="cube-right" x1="100" y1="98" x2="136" y2="136" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#253440" />
+      <stop offset="100%" stop-color="#162029" />
+    </linearGradient>
+
+    
+    <linearGradient id="cube-rim" x1="64" y1="60" x2="136" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B0C6D6" stop-opacity="0.82" />
+      <stop offset="50%" stop-color="#5E7B8C" stop-opacity="0.58" />
+      <stop offset="100%" stop-color="#2C3C47" stop-opacity="0.85" />
+    </linearGradient>
+
+    
+    <radialGradient id="chamber-fill" cx="44%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#1E262E" />
+      <stop offset="68%" stop-color="#12171D" />
+      <stop offset="100%" stop-color="#0B0F13" />
+    </radialGradient>
+
+    
+    <linearGradient id="chamber-rim" x1="78" y1="76" x2="122" y2="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D7B18E" stop-opacity="0.8" />
+      <stop offset="48%" stop-color="#7690A2" stop-opacity="0.58" />
+      <stop offset="100%" stop-color="#324350" stop-opacity="0.85" />
+    </linearGradient>
+
+    
+    <linearGradient id="copper-warm" x1="86" y1="90" x2="115" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFE0CF" />
+      <stop offset="52%" stop-color="#D4A67C" />
+      <stop offset="100%" stop-color="#AD7B52" />
+    </linearGradient>
+
+    
+    <linearGradient id="pod-fill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2D3B47" />
+      <stop offset="100%" stop-color="#161D24" />
+    </linearGradient>
+
+    
+    <linearGradient id="pod-rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9CB4C7" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#455A6B" stop-opacity="0.85" />
+    </linearGradient>
+
+    
+    <linearGradient id="orbit-grad" x1="35" y1="35" x2="165" y2="165" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8AA5B8" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#537282" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#C99B72" stop-opacity="0.45" />
+    </linearGradient>
   </defs>
 
-  <!-- Base Hexagon -->
-  <polygon points="100,5 186.6,55 186.6,145 100,195 13.4,145 13.4,55" 
-           fill="url(#bgGrad)" 
-           stroke="url(#glowGrad)" 
-           stroke-width="3" 
-           filter="url(#shadow)" />
-
-  <!-- Inner Technical Border -->
-  <polygon points="100,15 178,60 178,140 100,185 22,140 22,60" 
-           fill="none" 
-           stroke="#334155" 
-           stroke-width="1" />
-
-  <!-- Background grid/pattern (subtle) -->
-  <path d="M 60,35 L 140,165 M 140,35 L 60,165 M 30,100 L 170,100" 
-        stroke="#1E293B" 
-        stroke-width="1" />
-
-  <!-- Central Processing Core / CLI Subprocess representation -->
-  <g transform="translate(100, 100)">
-    <!-- Core Hub -->
-    <circle cx="0" cy="0" r="18" fill="#1E1B4B" stroke="url(#glowGrad)" stroke-width="2" filter="url(#glow)" />
-    <circle cx="0" cy="0" r="8" fill="#38BDF8" filter="url(#glow)" />
+  
+  <g clip-path="url(#hex-clip)">
     
-    <!-- Subprocess nodes and connecting lines -->
-    <!-- Top Left -->
-    <line x1="-12" y1="-12" x2="-35" y2="-35" stroke="#818CF8" stroke-width="2" />
-    <circle cx="-35" cy="-35" r="6" fill="#0F172A" stroke="#818CF8" stroke-width="2" />
-    <!-- Pulse element -->
-    <circle cx="-23.5" cy="-23.5" r="3" fill="#C084FC" filter="url(#glow)" />
+    <polygon points="100,5 182.27,52.5 182.27,147.5 100,195 17.73,147.5 17.73,52.5" fill="url(#bg-base)" />
+    <polygon points="100,5 182.27,52.5 182.27,147.5 100,195 17.73,147.5 17.73,52.5" fill="url(#ambient-teal)" />
+    <polygon points="100,5 182.27,52.5 182.27,147.5 100,195 17.73,147.5 17.73,52.5" fill="url(#ambient-warm)" />
 
-    <!-- Top Right -->
-    <line x1="12" y1="-12" x2="40" y2="-25" stroke="#38BDF8" stroke-width="2" stroke-dasharray="2 2" />
-    <circle cx="40" cy="-25" r="8" fill="#0F172A" stroke="#38BDF8" stroke-width="2" />
-    <rect x="36" y="-29" width="8" height="8" fill="#38BDF8" rx="1" />
+    
+    <g stroke="#7C96A9" stroke-opacity="0.1" stroke-width="0.85">
+      <line x1="100" y1="5" x2="100" y2="22.5" />
+      <line x1="100" y1="142" x2="100" y2="195" />
+      <line x1="17.73" y1="52.5" x2="63.63" y2="79" />
+      <line x1="182.27" y1="52.5" x2="136.37" y2="79" />
+      <line x1="17.73" y1="147.5" x2="32.88" y2="138.75" />
+      <line x1="182.27" y1="147.5" x2="167.12" y2="138.75" />
+    </g>
 
-    <!-- Bottom -->
-    <line x1="0" y1="18" x2="0" y2="45" stroke="#C084FC" stroke-width="2" />
-    <polygon points="0,55 10,40 -10,40" fill="#0F172A" stroke="#C084FC" stroke-width="2" filter="url(#glow)" />
-    <line x1="-15" y1="45" x2="15" y2="45" stroke="#38BDF8" stroke-width="2" />
+    
+    <polygon points="100,14 174.48,57 174.48,143 100,186 25.52,143 25.52,57" stroke="url(#hex-inner)" stroke-width="1.1" stroke-linejoin="round" />
 
-    <!-- Left -->
-    <path d="M -18,0 Q -40,10 -55,-5" fill="none" stroke="#818CF8" stroke-width="2" />
-    <rect x="-60" y="-10" width="10" height="10" fill="#818CF8" />
+    
+    <circle cx="100" cy="100" r="73.5" stroke="#7A95A8" stroke-opacity="0.14" stroke-width="0.8" stroke-dasharray="2 5" />
 
-    <!-- Right -->
-    <path d="M 18,0 Q 40,20 50,5" fill="none" stroke="#C084FC" stroke-width="2" />
-    <circle cx="50" cy="5" r="5" fill="#C084FC" />
+    
+    <circle cx="100" cy="100" r="65" stroke="url(#orbit-grad)" stroke-width="1.2" />
+
+    
+    <circle cx="100" cy="100" r="53.5" stroke="#628091" stroke-opacity="0.22" stroke-width="0.9" stroke-dasharray="10 6 2 6" />
+
+    
+    
+    <g stroke="#89A4B8" stroke-opacity="0.62" stroke-width="1.4" stroke-linecap="round">
+      <line x1="97.4" y1="47.5" x2="97.4" y2="58.5" />
+      <line x1="102.6" y1="47.5" x2="102.6" y2="58.5" />
+    </g>
+    
+    <g stroke="#89A4B8" stroke-opacity="0.62" stroke-width="1.4" stroke-linecap="round">
+      <line x1="135.07" y1="123.25" x2="144.6" y2="128.75" />
+      <line x1="137.67" y1="118.75" x2="147.2" y2="124.25" />
+    </g>
+    
+    <g stroke="#89A4B8" stroke-opacity="0.62" stroke-width="1.4" stroke-linecap="round">
+      <line x1="64.93" y1="123.25" x2="55.4" y2="128.75" />
+      <line x1="62.33" y1="118.75" x2="52.8" y2="124.25" />
+    </g>
+
+    
+    
+    <g transform="translate(156.29, 67.5)">
+      <polygon points="0,-4.5 3.9,-2.25 3.9,2.25 0,4.5 -3.9,2.25 -3.9,-2.25" fill="#1B242D" stroke="#7E98AB" stroke-width="1.1" />
+      <circle cx="0" cy="0" r="1.4" fill="#D2A47B" />
+    </g>
+    
+    <g transform="translate(100, 165)">
+      <polygon points="0,-4.5 3.9,-2.25 3.9,2.25 0,4.5 -3.9,2.25 -3.9,-2.25" fill="#1B242D" stroke="#7E98AB" stroke-width="1.1" />
+      <circle cx="0" cy="0" r="1.4" fill="#D2A47B" />
+    </g>
+    
+    <g transform="translate(43.71, 67.5)">
+      <polygon points="0,-4.5 3.9,-2.25 3.9,2.25 0,4.5 -3.9,2.25 -3.9,-2.25" fill="#1B242D" stroke="#7E98AB" stroke-width="1.1" />
+      <circle cx="0" cy="0" r="1.4" fill="#D2A47B" />
+    </g>
+
+    
+    
+    <g transform="translate(100, 35)">
+      <polygon points="0,-12.5 10.83,-6.25 10.83,6.25 0,12.5 -10.83,6.25 -10.83,-6.25" fill="url(#pod-fill)" stroke="url(#pod-rim)" stroke-width="1.4" stroke-linejoin="round" />
+      <polygon points="0,-8.5 7.36,-4.25 7.36,4.25 0,8.5 -7.36,4.25 -7.36,-4.25" fill="#11161C" stroke="#536E80" stroke-opacity="0.45" stroke-width="0.75" />
+      
+      <circle cx="0" cy="0" r="2.7" fill="url(#copper-warm)" />
+    </g>
+
+    
+    <g transform="translate(156.29, 132.5)">
+      <polygon points="0,-12.5 10.83,-6.25 10.83,6.25 0,12.5 -10.83,6.25 -10.83,-6.25" fill="url(#pod-fill)" stroke="url(#pod-rim)" stroke-width="1.4" stroke-linejoin="round" />
+      <polygon points="0,-8.5 7.36,-4.25 7.36,4.25 0,8.5 -7.36,4.25 -7.36,-4.25" fill="#11161C" stroke="#536E80" stroke-opacity="0.45" stroke-width="0.75" />
+      <circle cx="0" cy="0" r="2.7" fill="url(#copper-warm)" />
+    </g>
+
+    
+    <g transform="translate(43.71, 132.5)">
+      <polygon points="0,-12.5 10.83,-6.25 10.83,6.25 0,12.5 -10.83,6.25 -10.83,-6.25" fill="url(#pod-fill)" stroke="url(#pod-rim)" stroke-width="1.4" stroke-linejoin="round" />
+      <polygon points="0,-8.5 7.36,-4.25 7.36,4.25 0,8.5 -7.36,4.25 -7.36,-4.25" fill="#11161C" stroke="#536E80" stroke-opacity="0.45" stroke-width="0.75" />
+      <circle cx="0" cy="0" r="2.7" fill="url(#copper-warm)" />
+    </g>
+
+    
+    <g>
+      
+      <polygon points="100,58 136.37,79 100,100 63.63,79" fill="url(#cube-top)" />
+      
+      <polygon points="63.63,79 100,100 100,142 63.63,121" fill="url(#cube-left)" />
+      
+      <polygon points="136.37,79 136.37,121 100,142 100,100" fill="url(#cube-right)" />
+
+      
+      <g stroke="#B8CEE0" stroke-opacity="0.28" stroke-width="0.95">
+        <line x1="100" y1="100" x2="63.63" y2="79" />
+        <line x1="100" y1="100" x2="136.37" y2="79" />
+        <line x1="100" y1="100" x2="100" y2="142" />
+      </g>
+
+      
+      <polyline points="69,79 100,61.2 131,79" stroke="#CFE0EE" stroke-opacity="0.32" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" />
+
+      
+      <polygon points="100,58 136.37,79 136.37,121 100,142 63.63,121 63.63,79" stroke="url(#cube-rim)" stroke-width="1.65" stroke-linejoin="round" />
+    </g>
+
+    
+    <polygon points="100,74 122.52,87 122.52,113 100,126 77.48,113 77.48,87" fill="url(#chamber-fill)" stroke="url(#chamber-rim)" stroke-width="1.5" stroke-linejoin="round" />
+
+    
+    <polygon points="100,77.6 119.4,88.8 119.4,111.2 100,122.4 80.6,111.2 80.6,88.8" stroke="#C99B72" stroke-opacity="0.2" stroke-width="0.75" />
+
+    
+    <polyline points="87.5,93 96.5,100 87.5,107" stroke="url(#copper-warm)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="100.5" y="104.2" width="12.5" height="3" rx="1.5" fill="url(#copper-warm)" />
   </g>
 
+  
+  <polygon points="100,5 182.27,52.5 182.27,147.5 100,195 17.73,147.5 17.73,52.5" stroke="url(#hex-border)" stroke-width="2.4" stroke-linejoin="round" />
+
+  
+  <polyline points="86,13.1 100,5 114,13.1" stroke="#DCE8F2" stroke-opacity="0.72" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
