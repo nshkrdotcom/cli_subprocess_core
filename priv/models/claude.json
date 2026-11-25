@@ -517,28 +517,6 @@
       }
     },
     {
-      "id": "claude-sonnet-5[1m]",
-      "aliases": [],
-      "visibility": "public",
-      "family": "claude",
-      "reasoning_efforts": [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max"
-      ],
-      "default_reasoning_effort": "high",
-      "metadata": {
-        "display_name": "Claude Sonnet 5 (1M context)",
-        "description": "Pinned Sonnet 5 model.",
-        "context_window_tokens": 1000000,
-        "max_output_tokens": 128000,
-        "input_price_per_mtok_usd": 2,
-        "output_price_per_mtok_usd": 10
-      }
-    },
-    {
       "id": "claude-sonnet-4-6[1m]",
       "aliases": [],
       "visibility": "public",

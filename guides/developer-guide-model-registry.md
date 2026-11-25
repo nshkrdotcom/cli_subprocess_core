@@ -82,7 +82,8 @@ This gives the core one place to answer:
 ## Current Claude catalog evidence
 
 The 2026-11-25 catalog uses the Claude Code model and effort reference. The SDK
-default remains `sonnet`. Claude Code documents five effort levels, from
+default remains `sonnet`. Use Claude Code 2.1.321 or later for the current
+lineup. Claude Code documents five effort levels, from
 `low` through `max`, and a `medium` default for the current Sonnet 5.5, Opus
 5.5, Haiku 5.5 and Fable 5.2 models. The Messages API defaults Sonnet 5.5 and
 Fable 5.2 to `high`. The CLI's `ultracode` setting activates workflows and

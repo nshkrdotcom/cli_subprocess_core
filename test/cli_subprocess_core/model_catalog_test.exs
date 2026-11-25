@@ -37,6 +37,7 @@ defmodule CliSubprocessCore.ModelCatalogTest do
       assert claude_catalog.remote_default == "sonnet"
 
       models = Map.new(claude_catalog.models, &{&1.id, &1})
+      assert map_size(models) == length(claude_catalog.models)
 
       for {alias_name, id} <- [
             {"sonnet", "claude-sonnet-5-5"},
