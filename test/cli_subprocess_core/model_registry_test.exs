@@ -69,14 +69,12 @@ defmodule CliSubprocessCore.ModelRegistryTest do
       assert {:ok, %Selection{} = payload} =
                ModelRegistry.resolve(:claude, "claude-opus-4-8", allow_unknown: true)
 
-      assert payload.resolved_model == "opus"
+      assert payload.resolved_model == "claude-opus-4-8"
 
       assert {:ok, %Selection{} = current} =
                ModelRegistry.resolve(:claude, "claude-opus-5", allow_unknown: true)
 
-      # `claude-opus-5` is an alias of both `opus` and the retained `opus[1m]`
-      # compatibility choice; catalog order makes `opus` the resolved entry.
-      assert current.resolved_model == "opus"
+      assert current.resolved_model == "claude-opus-5"
       refute Map.get(current.extra, "unregistered")
       refute Map.get(payload.extra, "unregistered")
     end
@@ -153,8 +151,9 @@ defmodule CliSubprocessCore.ModelRegistryTest do
       assert def_none.reasoning == nil
     end
 
-    test "keeps explicit Fable versions distinct from the native alias" do
-      for model <- ["claude-opus-5-5", "claude-sonnet-5-5"] do
+    test "resolves current Claude models with medium default effort" do
+      for model <-
+            ~w(sonnet opus haiku fable claude-opus-5-5 claude-sonnet-5-5 claude-haiku-5-5 claude-fable-5-2) do
         assert {:ok, resolved} = ModelRegistry.resolve(:claude, model)
         assert resolved.resolved_model == model
         assert resolved.reasoning == "medium"
@@ -164,6 +163,22 @@ defmodule CliSubprocessCore.ModelRegistryTest do
         assert {:ok, %Selection{resolved_model: ^model}} =
                  ModelRegistry.resolve(:claude, model)
       end
+    end
+
+    test "supports current Haiku effort and keeps legacy Haiku separate" do
+      assert {:ok, %Selection{resolved_model: "haiku", reasoning: "max"}} =
+               ModelRegistry.resolve(:claude, "haiku", reasoning: :max)
+
+      assert {:error, {:invalid_reasoning_effort, :max, [], :claude}} =
+               ModelRegistry.resolve(:claude, "claude-haiku-4-5", reasoning: :max)
+    end
+
+    test "resolves current Mythos without exposing it in the public picker" do
+      assert {:ok, %Selection{resolved_model: "claude-mythos-5-2", visibility: :restricted}} =
+               ModelRegistry.resolve(:claude, "mythos-5.2", reasoning: :xhigh)
+
+      assert {:ok, models} = ModelRegistry.list_visible(:claude)
+      refute "claude-mythos-5-2" in models
     end
 
     test "resolves Claude Fable 5.1 and Mythos 5.1 with aliases" do
@@ -289,23 +304,23 @@ defmodule CliSubprocessCore.ModelRegistryTest do
 
       assert opus_payload.reasoning == "xhigh"
 
-      # Sonnet 5 supports xhigh (the first Sonnet-tier model to do so).
+      # The current Sonnet supports xhigh.
       assert {:ok, %Selection{} = sonnet_xhigh_payload} =
                ModelRegistry.resolve(:claude, "sonnet", reasoning_effort: :xhigh)
 
       assert sonnet_xhigh_payload.reasoning == "xhigh"
 
-      # Fable 5 supports the full effort range.
+      # The Fable alias supports the full effort range.
       assert {:ok, %Selection{} = fable_payload} =
                ModelRegistry.resolve(:claude, "fable", reasoning_effort: :xhigh)
 
       assert fable_payload.reasoning == "xhigh"
 
-      # Haiku advertises no reasoning efforts, so any effort is rejected.
-      assert {:error, {:invalid_reasoning_effort, :max, allowed_efforts, :claude}} =
-               ModelRegistry.resolve(:claude, "haiku", reasoning_effort: :max)
+      # Legacy Sonnet lacks xhigh.
+      assert {:error, {:invalid_reasoning_effort, :xhigh, allowed_efforts, :claude}} =
+               ModelRegistry.resolve(:claude, "claude-sonnet-4-6", reasoning_effort: :xhigh)
 
-      assert allowed_efforts == []
+      assert Enum.sort(allowed_efforts) == ~w(high low max medium)
     end
 
     test "errors on invalid reasoning effort" do

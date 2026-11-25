@@ -76,14 +76,9 @@ for the complete picker and reasoning support.
 
 The runtime prerequisites are `execution_plane ~> 0.3.2`,
 `execution_plane_process ~> 0.3.3`, and `execution_plane_jsonrpc ~> 0.2.2`.
-Core 0.10.1 requires Zoi 0.19.0. SDK and ASM consumers must also update any
-Zoi 0.18 requirements in their graph; the corresponding releases are
-Codex SDK 0.21.5 and ASM 0.17.5. Refresh existing locks with
-`mix deps.update --all` after updating requirements.
-Consumers switching between `:path` and `:github`/`:hex`
-resolution should prune any previously fetched `deps/cli_subprocess_core`
-copy — a stale fetched catalog would otherwise shadow the live one in
-isolated builds.
+Core 0.10.2 supports Zoi 0.19 and 0.20. Refresh your lock after updating
+requirements with `mix deps.update --all`.
+
 
 ## What This Package Does Not Own
 
@@ -114,7 +109,7 @@ successful empty list returns `{:ok, []}`.
 ```elixir
 def deps do
   [
-    {:cli_subprocess_core, "~> 0.10.1"}
+    {:cli_subprocess_core, "~> 0.10.2"}
   ]
 end
 ```
@@ -272,8 +267,10 @@ profiles honest about what can be recovered and what must fail.
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
 
-### Pinning Fable versions
+### Claude Code model selection
 
-Use `claude-fable-5` for Fable 5 or `claude-fable-5-1` for Fable 5.1. Both IDs remain unchanged in CLI arguments. The short `fable` alias is passed to Claude Code, which normally selects 5.1 but can select 5 depending on provider, gateway, CLI version, or configuration. See [Claude Code model configuration](https://code.claude.com/docs/en/model-config#work-with-fable).
-
-Release preparation and Hex lock handoff: [2026-09-29 release train](guides/release-train-2026-09-29.md).
+The SDK default is `sonnet`. The native `sonnet`, `opus`, `haiku` and `fable`
+aliases are sent to Claude Code, which resolves them using the installed
+version and provider configuration. Pin `claude-sonnet-5-5`,
+`claude-opus-5-5`, `claude-haiku-5-5` or `claude-fable-5-2` to select an
+exact version. See the [Claude catalog evidence](guides/developer-guide-model-registry.md#current-claude-catalog-evidence).

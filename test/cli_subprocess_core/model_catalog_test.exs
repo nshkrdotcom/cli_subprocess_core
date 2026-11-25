@@ -33,76 +33,29 @@ defmodule CliSubprocessCore.ModelCatalogTest do
 
       assert {:ok, claude_catalog} = ModelCatalog.load(:claude)
       assert claude_catalog.provider == :claude
-      assert claude_catalog.catalog_version == "2026-09-29"
+      assert claude_catalog.catalog_version == "2026-11-25"
       assert claude_catalog.remote_default == "sonnet"
 
-      assert Enum.map(claude_catalog.models, & &1.id) == [
-               "sonnet",
-               "sonnet[1m]",
-               "opus",
-               "opus[1m]",
-               "claude-opus-5-5",
-               "claude-sonnet-5-5",
-               "fable",
-               "claude-fable-5-1",
-               "claude-fable-5",
-               "claude-mythos-5-1",
-               "haiku",
-               "legacy-sonnet"
-             ]
+      models = Map.new(claude_catalog.models, &{&1.id, &1})
 
-      assert Enum.any?(claude_catalog.models, fn model ->
-               model.id == "opus" and "claude-opus-5" in model.aliases and
-                 model.metadata["display_name"] == "Opus 5"
-             end)
+      for {alias_name, id} <- [
+            {"sonnet", "claude-sonnet-5-5"},
+            {"opus", "claude-opus-5-5"},
+            {"fable", "claude-fable-5-2"},
+            {"haiku", "claude-haiku-5-5"}
+          ],
+          name <- [alias_name, id] do
+        model = Map.fetch!(models, name)
+        assert model.visibility == :public
+        assert model.default_reasoning_effort == "medium"
+        assert Enum.sort(Map.keys(model.reasoning_efforts)) == ~w(high low max medium xhigh)
+      end
 
-      # `opus[1m]` is retained only as a compatibility choice. Opus 5 is itself
-      # a 1M-context model, so there is no separate suffixed provider id.
-      assert Enum.any?(claude_catalog.models, fn model ->
-               model.id == "opus[1m]" and "claude-opus-5" in model.aliases
-             end)
-
-      refute Enum.any?(claude_catalog.models, fn model ->
-               "claude-opus-5[1m]" in model.aliases
-             end)
-
-      # Prior full ids stay resolvable, matching how the Sonnet entry retains
-      # `claude-sonnet-4-6`.
-      assert Enum.any?(claude_catalog.models, fn model ->
-               model.id == "opus" and "claude-opus-4-8" in model.aliases
-             end)
-
-      assert Enum.any?(claude_catalog.models, fn model ->
-               model.id == "sonnet" and "claude-sonnet-5" in model.aliases
-             end)
-
-      assert Enum.any?(claude_catalog.models, fn model ->
-               model.id == "claude-fable-5-1" and "fable-5.1" in model.aliases and
-                 model.metadata["display_name"] == "Claude Fable 5.1"
-             end)
-
-      assert Enum.any?(claude_catalog.models, fn model ->
-               model.id == "claude-mythos-5-1" and "mythos-5.1" in model.aliases and
-                 model.visibility == :restricted
-             end)
-
-      assert Enum.find(claude_catalog.models, &(&1.id == "sonnet")).reasoning_efforts
-             |> Map.keys()
-             |> Enum.sort() == ["high", "low", "max", "medium", "xhigh"]
-
-      assert Enum.find(claude_catalog.models, &(&1.id == "opus")).reasoning_efforts
-             |> Map.keys()
-             |> Enum.sort() == ["high", "low", "max", "medium", "xhigh"]
-
-      assert Enum.find(claude_catalog.models, &(&1.id == "fable")).reasoning_efforts
-             |> Map.keys()
-             |> Enum.sort() == ["high", "low", "max", "medium", "xhigh"]
-
-      assert Enum.find(claude_catalog.models, &(&1.id == "haiku")).reasoning_efforts == %{}
-
-      refute Enum.any?(claude_catalog.models, fn model ->
-               "claude-opus-4-6" in model.aliases
-             end)
+      assert models["claude-mythos-5-2"].visibility == :restricted
+      assert models["claude-haiku-4-5-20251001"].reasoning_efforts == %{}
+      assert models["claude-fable-5-2"].metadata["cached_read_price_per_mtok_usd"] == 0.20
+      assert models["claude-haiku-5-5"].metadata["context_window_tokens"] == 1_000_000
+      refute Map.has_key?(models, "claude-opus-5[1m]")
 
       assert {:ok, amp_catalog} = ModelCatalog.load(:amp)
       assert amp_catalog.provider == :amp

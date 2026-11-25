@@ -79,6 +79,26 @@ This gives the core one place to answer:
 - “what visibilities are exposed?”
 - “which reasoning values are valid for this model?”
 
+## Current Claude catalog evidence
+
+The 2026-11-25 catalog uses the Claude Code model and effort reference. The SDK
+default remains `sonnet`. Claude Code documents five effort levels, from
+`low` through `max`, and a `medium` default for the current Sonnet 5.5, Opus
+5.5, Haiku 5.5 and Fable 5.2 models. The Messages API defaults Sonnet 5.5 and
+Fable 5.2 to `high`. The CLI's `ultracode` setting activates workflows and
+uses `xhigh` when requested as a flag. The shared model catalog represents
+the five effort levels.
+
+Pinned IDs retain their versions. Legacy Haiku 4.5 has no effort control in
+the catalog. Mythos 5.2 uses restricted visibility and its effort capabilities
+are based on the Claude Platform API reference. Model access depends on the
+account and provider. Verification used official documentation and offline
+registry tests.
+
+[Claude Code model configuration](https://code.claude.com/docs/en/model-config#adjust-effort-level) ·
+[Claude Platform effort](https://platform.claude.com/docs/en/build-with-claude/effort) ·
+[Claude Fable 5.2 and Mythos 5.2 system card](https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card)
+
 ## Current Codex Catalog Evidence
 
 The authenticated `codex-cli 0.170.0` `model/list` response captured on

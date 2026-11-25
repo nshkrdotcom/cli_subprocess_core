@@ -1,14 +1,12 @@
 {
   "provider": "claude",
-  "catalog_version": "2026-09-29",
+  "catalog_version": "2026-11-25",
   "remote_default": "sonnet",
   "models": [
     {
       "id": "sonnet",
       "aliases": [
-        "default",
-        "claude-sonnet-5",
-        "claude-sonnet-4-6"
+        "default"
       ],
       "visibility": "public",
       "family": "claude",
@@ -19,22 +17,20 @@
         "xhigh",
         "max"
       ],
-      "default": true,
+      "default_reasoning_effort": "medium",
       "metadata": {
-        "display_name": "Sonnet 5",
-        "description": "Default recommended Claude model. Best combination of speed and intelligence.",
+        "display_name": "Claude Sonnet 5.5",
+        "description": "Claude Code alias. Metadata describes Claude Sonnet 5.5; the resolved model depends on CLI version and provider configuration.",
         "context_window_tokens": 1000000,
         "max_output_tokens": 128000,
         "input_price_per_mtok_usd": 2,
         "output_price_per_mtok_usd": 10
-      }
+      },
+      "default": true
     },
     {
       "id": "sonnet[1m]",
-      "aliases": [
-        "claude-sonnet-5[1m]",
-        "claude-sonnet-4-6[1m]"
-      ],
+      "aliases": [],
       "visibility": "public",
       "family": "claude",
       "reasoning_efforts": [
@@ -44,9 +40,10 @@
         "xhigh",
         "max"
       ],
+      "default_reasoning_effort": "medium",
       "metadata": {
-        "display_name": "Sonnet 5 (1M context)",
-        "description": "Sonnet 5 with 1M context.",
+        "display_name": "Claude Sonnet 5.5 (1M context)",
+        "description": "Claude Code alias. Metadata describes Claude Sonnet 5.5; the resolved model depends on CLI version and provider configuration.",
         "context_window_tokens": 1000000,
         "max_output_tokens": 128000,
         "input_price_per_mtok_usd": 2,
@@ -55,11 +52,7 @@
     },
     {
       "id": "opus",
-      "aliases": [
-        "claude-opus-5",
-        "claude-opus-4-8",
-        "claude-opus-4-7"
-      ],
+      "aliases": [],
       "visibility": "public",
       "family": "claude",
       "reasoning_efforts": [
@@ -69,22 +62,19 @@
         "xhigh",
         "max"
       ],
+      "default_reasoning_effort": "medium",
       "metadata": {
-        "display_name": "Opus 5",
-        "description": "Most capable Opus-tier Claude model for complex, long-horizon work.",
+        "display_name": "Claude Opus 5.5",
+        "description": "Claude Code alias. Metadata describes Claude Opus 5.5; the resolved model depends on CLI version and provider configuration.",
         "context_window_tokens": 1000000,
         "max_output_tokens": 128000,
-        "input_price_per_mtok_usd": 5,
-        "output_price_per_mtok_usd": 25
+        "input_price_per_mtok_usd": 4,
+        "output_price_per_mtok_usd": 20
       }
     },
     {
       "id": "opus[1m]",
-      "aliases": [
-        "claude-opus-5",
-        "claude-opus-4-8[1m]",
-        "claude-opus-4-7[1m]"
-      ],
+      "aliases": [],
       "visibility": "public",
       "family": "claude",
       "reasoning_efforts": [
@@ -94,13 +84,14 @@
         "xhigh",
         "max"
       ],
+      "default_reasoning_effort": "medium",
       "metadata": {
-        "display_name": "Opus 5 (1M context)",
-        "description": "Compatibility alias for Opus 5, which is itself a 1M-context model.",
+        "display_name": "Claude Opus 5.5 (1M context)",
+        "description": "Claude Code alias. Metadata describes Claude Opus 5.5; the resolved model depends on CLI version and provider configuration.",
         "context_window_tokens": 1000000,
         "max_output_tokens": 128000,
-        "input_price_per_mtok_usd": 5,
-        "output_price_per_mtok_usd": 25
+        "input_price_per_mtok_usd": 4,
+        "output_price_per_mtok_usd": 20
       }
     },
     {
@@ -159,14 +150,118 @@
         "xhigh",
         "max"
       ],
+      "default_reasoning_effort": "medium",
       "metadata": {
-        "display_name": "Claude Fable 5.1",
-        "description": "Native Claude Code Fable alias; the resolved version depends on provider and CLI configuration.",
+        "display_name": "Claude Fable 5.2",
+        "description": "Claude Code alias. Metadata describes Claude Fable 5.2; the resolved model depends on CLI version and provider configuration.",
         "context_window_tokens": 1000000,
         "max_output_tokens": 128000,
-        "input_price_per_mtok_usd": 10,
-        "output_price_per_mtok_usd": 50,
-        "cached_read_price_per_mtok_usd": 0.25
+        "input_price_per_mtok_usd": 8,
+        "output_price_per_mtok_usd": 40,
+        "cached_read_price_per_mtok_usd": 0.2
+      }
+    },
+    {
+      "id": "claude-fable-5-2",
+      "aliases": [
+        "fable-5.2",
+        "fable-5-2"
+      ],
+      "visibility": "public",
+      "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_reasoning_effort": "medium",
+      "metadata": {
+        "display_name": "Claude Fable 5.2",
+        "description": "For demanding reasoning and long-horizon agentic work.",
+        "context_window_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "input_price_per_mtok_usd": 8,
+        "output_price_per_mtok_usd": 40,
+        "cached_read_price_per_mtok_usd": 0.2
+      }
+    },
+    {
+      "id": "haiku",
+      "aliases": [],
+      "visibility": "public",
+      "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_reasoning_effort": "medium",
+      "metadata": {
+        "display_name": "Claude Haiku 5.5",
+        "description": "Claude Code alias. Metadata describes Claude Haiku 5.5; the resolved model depends on CLI version and provider configuration.",
+        "context_window_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "input_price_per_mtok_usd": 0.1,
+        "output_price_per_mtok_usd": 0.5,
+        "input_price_above_100k_per_mtok_usd": 0.5,
+        "output_price_above_100k_per_mtok_usd": 2.5,
+        "cached_read_price_per_mtok_usd": 0.01,
+        "cached_read_price_above_100k_per_mtok_usd": 0.05
+      }
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "aliases": [],
+      "visibility": "public",
+      "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_reasoning_effort": "medium",
+      "metadata": {
+        "display_name": "Claude Haiku 5.5",
+        "description": "Fast Claude model for short and high-volume tasks. Input and cache pricing depend on prompt length.",
+        "context_window_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "input_price_per_mtok_usd": 0.1,
+        "output_price_per_mtok_usd": 0.5,
+        "input_price_above_100k_per_mtok_usd": 0.5,
+        "output_price_above_100k_per_mtok_usd": 2.5,
+        "cached_read_price_per_mtok_usd": 0.01,
+        "cached_read_price_above_100k_per_mtok_usd": 0.05
+      }
+    },
+    {
+      "id": "claude-mythos-5-2",
+      "aliases": [
+        "mythos-5.2",
+        "mythos-5-2"
+      ],
+      "visibility": "restricted",
+      "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "metadata": {
+        "display_name": "Claude Mythos 5.2",
+        "description": "Restricted-access counterpart to Claude Fable 5.2.",
+        "context_window_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "input_price_per_mtok_usd": 8,
+        "output_price_per_mtok_usd": 40,
+        "cached_read_price_per_mtok_usd": 0.2
       }
     },
     {
@@ -247,16 +342,233 @@
       }
     },
     {
-      "id": "haiku",
+      "id": "claude-opus-5",
+      "aliases": [],
+      "visibility": "public",
+      "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_reasoning_effort": "high",
+      "metadata": {
+        "display_name": "Claude Opus 5",
+        "description": "Pinned Opus 5 model.",
+        "context_window_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "input_price_per_mtok_usd": 5,
+        "output_price_per_mtok_usd": 25
+      }
+    },
+    {
+      "id": "claude-opus-4-8",
+      "aliases": [],
+      "visibility": "public",
+      "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_reasoning_effort": "high",
+      "metadata": {
+        "display_name": "Claude Opus 4.8",
+        "description": "Pinned Opus 4.8 model.",
+        "context_window_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "input_price_per_mtok_usd": 5,
+        "output_price_per_mtok_usd": 25
+      }
+    },
+    {
+      "id": "claude-opus-4-7",
+      "aliases": [],
+      "visibility": "public",
+      "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_reasoning_effort": "xhigh",
+      "metadata": {
+        "display_name": "Claude Opus 4.7",
+        "description": "Pinned Opus 4.7 model.",
+        "context_window_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "input_price_per_mtok_usd": 5,
+        "output_price_per_mtok_usd": 25
+      }
+    },
+    {
+      "id": "claude-sonnet-5",
+      "aliases": [],
+      "visibility": "public",
+      "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_reasoning_effort": "high",
+      "metadata": {
+        "display_name": "Claude Sonnet 5",
+        "description": "Pinned Sonnet 5 model.",
+        "context_window_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "input_price_per_mtok_usd": 2,
+        "output_price_per_mtok_usd": 10
+      }
+    },
+    {
+      "id": "claude-sonnet-4-6",
+      "aliases": [],
+      "visibility": "public",
+      "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "default_reasoning_effort": "high",
+      "metadata": {
+        "display_name": "Claude Sonnet 4.6",
+        "description": "Pinned Sonnet 4.6 model.",
+        "context_window_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "input_price_per_mtok_usd": 3,
+        "output_price_per_mtok_usd": 15
+      }
+    },
+    {
+      "id": "claude-opus-4-8[1m]",
+      "aliases": [],
+      "visibility": "public",
+      "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_reasoning_effort": "high",
+      "metadata": {
+        "display_name": "Claude Opus 4.8 (1M context)",
+        "description": "Pinned Opus 4.8 model.",
+        "context_window_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "input_price_per_mtok_usd": 5,
+        "output_price_per_mtok_usd": 25
+      }
+    },
+    {
+      "id": "claude-opus-4-7[1m]",
+      "aliases": [],
+      "visibility": "public",
+      "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_reasoning_effort": "xhigh",
+      "metadata": {
+        "display_name": "Claude Opus 4.7 (1M context)",
+        "description": "Pinned Opus 4.7 model.",
+        "context_window_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "input_price_per_mtok_usd": 5,
+        "output_price_per_mtok_usd": 25
+      }
+    },
+    {
+      "id": "claude-sonnet-5[1m]",
+      "aliases": [],
+      "visibility": "public",
+      "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_reasoning_effort": "high",
+      "metadata": {
+        "display_name": "Claude Sonnet 5 (1M context)",
+        "description": "Pinned Sonnet 5 model.",
+        "context_window_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "input_price_per_mtok_usd": 2,
+        "output_price_per_mtok_usd": 10
+      }
+    },
+    {
+      "id": "claude-sonnet-5[1m]",
+      "aliases": [],
+      "visibility": "public",
+      "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_reasoning_effort": "high",
+      "metadata": {
+        "display_name": "Claude Sonnet 5 (1M context)",
+        "description": "Pinned Sonnet 5 model.",
+        "context_window_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "input_price_per_mtok_usd": 2,
+        "output_price_per_mtok_usd": 10
+      }
+    },
+    {
+      "id": "claude-sonnet-4-6[1m]",
+      "aliases": [],
+      "visibility": "public",
+      "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "default_reasoning_effort": "high",
+      "metadata": {
+        "display_name": "Claude Sonnet 4.6 (1M context)",
+        "description": "Pinned Sonnet 4.6 model.",
+        "context_window_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "input_price_per_mtok_usd": 3,
+        "output_price_per_mtok_usd": 15
+      }
+    },
+    {
+      "id": "claude-haiku-4-5-20251001",
       "aliases": [
-        "claude-haiku-4-5-20251001",
         "claude-haiku-4-5"
       ],
       "visibility": "public",
       "family": "claude",
       "metadata": {
         "display_name": "Haiku 4.5",
-        "description": "Fastest Claude model for quick answers.",
+        "description": "Pinned legacy Haiku model without Claude Code effort support.",
         "context_window_tokens": 200000,
         "max_output_tokens": 64000,
         "input_price_per_mtok_usd": 1,

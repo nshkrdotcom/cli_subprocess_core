@@ -3,7 +3,7 @@ if bootstrap = System.get_env("MIX_WORKSPACE_OPS_BOOTSTRAP"), do: Code.require_f
 defmodule CliSubprocessCore.MixProject do
   use Mix.Project
 
-  @version "0.10.1"
+  @version "0.10.2"
   @source_url "https://github.com/nshkrdotcom/cli_subprocess_core"
   @homepage_url "https://hex.pm/packages/cli_subprocess_core"
   @docs_url "https://hexdocs.pm/cli_subprocess_core"
@@ -149,8 +149,8 @@ defmodule CliSubprocessCore.MixProject do
       local_ground_overrides(execution_plane) ++
       [
         {:jason, "~> 1.4.5"},
-        {:zoi, "~> 0.19.0"},
-        {:ex_doc, "~> 0.40.4", only: :dev, runtime: false},
+        {:zoi, "~> 0.19.0 or ~> 0.20.0"},
+        {:ex_doc, "~> 0.40.5", only: :dev, runtime: false},
         {:credo, "~> 1.7.19", only: [:dev, :test], runtime: false},
         {:dialyxir, "~> 1.4.9", only: :dev, runtime: false}
       ]

@@ -127,7 +127,7 @@ defmodule CliSubprocessCore.ProviderProfiles.Claude do
 
   defp model_payload_value(_payload, _key), do: nil
 
-  defp resume_args(value) when is_binary(value) and value != "", do: ["--resume", value]
+  defp resume_args(value) when is_binary(value) and value != "", do: ["--resume=#{value}"]
   defp resume_args(_value), do: []
 
   defp decode_event(raw, state) do
