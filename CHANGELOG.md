@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.5] - 2026-12-11
+
+### Changed
+
+- Require Execution Plane 0.3.3, Process 0.3.4 and JSON-RPC 0.2.3. Process bounds active cancellation and builds its native helper from matching erlexec 2.6.0 source.
+
 ## [0.10.4] - 2026-12-11
 
 ### Added
@@ -407,6 +413,7 @@ The package is Dialyzer- and Credo-clean with no ignore entries.
   base-URL, target, and clear-env materialization without ambient provider CLI
   env discovery.
 
+[0.10.5]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.10.4...v0.10.5
 [0.10.4]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.10.3...v0.10.4
 [0.10.3]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.10.2...v0.10.3
 [0.10.2]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.10.1...v0.10.2

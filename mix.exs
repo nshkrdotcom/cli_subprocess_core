@@ -3,7 +3,7 @@ if bootstrap = System.get_env("MIX_WORKSPACE_OPS_BOOTSTRAP"), do: Code.require_f
 defmodule CliSubprocessCore.MixProject do
   use Mix.Project
 
-  @version "0.10.4"
+  @version "0.10.5"
   @source_url "https://github.com/nshkrdotcom/cli_subprocess_core"
   @homepage_url "https://hex.pm/packages/cli_subprocess_core"
   @docs_url "https://hexdocs.pm/cli_subprocess_core"
@@ -156,13 +156,13 @@ defmodule CliSubprocessCore.MixProject do
       ]
   end
 
-  defp execution_plane_dep, do: workspace_dep({:execution_plane, "~> 0.3.2"})
+  defp execution_plane_dep, do: workspace_dep({:execution_plane, "~> 0.3.3"})
 
   defp execution_plane_process_dep,
-    do: workspace_dep({:execution_plane_process, "~> 0.3.3"})
+    do: workspace_dep({:execution_plane_process, "~> 0.3.4"})
 
   defp execution_plane_jsonrpc_dep,
-    do: workspace_dep({:execution_plane_jsonrpc, "~> 0.2.2"})
+    do: workspace_dep({:execution_plane_jsonrpc, "~> 0.2.3"})
 
   defp workspace_dep(committed) do
     if function_exported?(MixWorkspaceOpsBootstrap, :dep, 2),
