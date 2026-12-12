@@ -102,12 +102,13 @@ registry tests.
 
 ## Current Codex Catalog Evidence
 
-The authenticated `codex-cli 0.170.0` `model/list` response captured on
-2026-11-17, including hidden entries, is recorded in
-`test/fixtures/codex_model_list_20261117.json`. The public picker order is:
+The authenticated `codex-cli 0.177.1` `model/list` response captured on
+2026-12-11, including hidden entries, is recorded in
+`test/fixtures/codex_model_list_20261211.json`. The public picker order is:
 
 | Model | Default effort | Supported CLI efforts |
 | --- | --- | --- |
+| `gpt-6.3-astra` | low | low, medium, high, xhigh, max, ultra, persistent |
 | `gpt-6.2-sol` (default) | medium | low, medium, high, xhigh, max, ultra |
 | `gpt-6.2-astra` | low | low, medium, high, xhigh, max, ultra |
 | `gpt-6.1-terra` | low | low, medium, high, xhigh, max, ultra |
@@ -115,16 +116,19 @@ The authenticated `codex-cli 0.170.0` `model/list` response captured on
 | `gpt-6-astra` | low | low, medium, high, xhigh, max, ultra |
 | `gpt-6-sol` | medium | low, medium, high, xhigh, max, ultra |
 | `gpt-6-luna` | medium | low, medium, high, xhigh, max |
-| `gpt-5.6-sol` | medium | low, medium, high, xhigh, max, ultra |
-| `gpt-5.6-terra` | medium | low, medium, high, xhigh, max, ultra |
 | `gpt-5.6-luna` | medium | low, medium, high, xhigh, max |
+
+Use `ModelRegistry.resolve(:codex, "gpt-6.3-astra", reasoning_effort: :persistent)`
+for long-running work. Astra 6.3 also accepts audio. Its limits and base prices
+come from the [OpenAI model card](https://developers.openai.com/api/docs/models/gpt-6.3-astra).
+GPT-5.6 Sol and Terra are hidden but still resolve by ID.
 
 All accept text and image input and report no personality support.
 `gpt-reserve` and `codex-auto-review` remain internal, default to medium,
 and support low through max. GPT-5.5 is absent and has been removed from
 the bundled catalog. Explicit unknown-model passthrough remains opt-in in
 Core (`allow_unknown: true`); the Codex SDK enables it by default.
-Existing `astra` and `gpt-6` convenience aliases still resolve to Astra.
+Existing `astra` and `gpt-6` convenience aliases still resolve to `gpt-6-astra`.
 
 These efforts describe Codex CLI support, independently of Responses API
 support. The CLI response does not provide pricing or context/output limits;

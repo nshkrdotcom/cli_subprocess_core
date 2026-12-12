@@ -68,8 +68,9 @@ checkout.
 Downstream consumers (`claude_agent_sdk`, `agent_session_manager`) resolve
 their model lineup from whichever copy of this package their build uses —
 the workspace sibling for `:path` dependencies, the published package for
-Hex consumers. Core 0.9.6 refreshed the Codex catalog from authenticated CLI
-0.170.0 metadata on 2026-11-17. It adds GPT-6.2 Sol and GPT-6.2 Astra.
+Hex consumers. Core 0.10.4 refreshed the Codex catalog from authenticated CLI
+0.177.1 metadata on 2026-12-11. GPT-6.3 Astra defaults to low effort and
+supports `persistent` for long-running tasks.
 GPT-6.2 Sol is the default at medium effort. See the
 [current Codex model card](guides/developer-guide-model-registry.md#current-codex-catalog-evidence)
 for the complete picker and reasoning support.
@@ -109,7 +110,7 @@ successful empty list returns `{:ok, []}`.
 ```elixir
 def deps do
   [
-    {:cli_subprocess_core, "~> 0.10.3"}
+    {:cli_subprocess_core, "~> 0.10.4"}
   ]
 end
 ```

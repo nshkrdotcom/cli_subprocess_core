@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.4] - 2026-12-11
+
+### Added
+
+- Support GPT-6.3 Astra with seven Codex CLI reasoning efforts from low (default) through persistent.
+
+### Changed
+
+- Match Codex CLI 0.177.1 picker order and hide GPT-5.6 Sol and Terra. GPT-6.2 Sol remains the default at medium effort.
+- Refresh the lockfile to decimal 3.2.1 and erlexec 2.6.8.
+
 ## [0.10.3] - 2026-11-25
 
 ### Fixed
@@ -89,6 +100,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.8.0] - 2026-09-17
 
+### Fixed
+
 - Preserve explicit `claude-fable-5` and `claude-fable-5-1` model IDs instead of collapsing them into the provider-dependent `fable` alias.
 
 ### Added
@@ -141,7 +154,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Require `execution_plane_jsonrpc ~> 0.2.0`, the first JSON-RPC component
   release compatible with the core-only `execution_plane ~> 0.3.0` line.
-
 - `ProviderProfile.accepts_input_after_start?/1` no longer reports `claude` as
   accepting live input. It derived the answer from `close_stdin_on_start?`
   alone, and an open file descriptor is not a reader: `claude --print` takes
@@ -395,6 +407,18 @@ The package is Dialyzer- and Credo-clean with no ignore entries.
   base-URL, target, and clear-env materialization without ambient provider CLI
   env discovery.
 
+[0.10.4]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.10.3...v0.10.4
+[0.10.3]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.10.2...v0.10.3
+[0.10.2]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.10.1...v0.10.2
+[0.10.1]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.10.0...v0.10.1
+[0.10.0]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.9.6...v0.10.0
+[0.9.6]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.9.5...v0.9.6
+[0.9.5]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.9.4...v0.9.5
+[0.9.4]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.9.3...v0.9.4
+[0.9.3]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.9.2...v0.9.3
+[0.9.2]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.9.1...v0.9.2
+[0.9.1]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.9.0...v0.9.1
+[0.9.0]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.5.1...v0.6.0
@@ -405,7 +429,3 @@ The package is Dialyzer- and Credo-clean with no ignore entries.
 [0.3.0]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/nshkrdotcom/cli_subprocess_core/releases/tag/v0.1.0
-
-[0.9.0]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.8.0...v0.9.0
-
-[0.9.1]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.9.0...v0.9.1

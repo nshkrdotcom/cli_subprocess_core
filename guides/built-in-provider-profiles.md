@@ -134,7 +134,8 @@ merges with, caller-supplied authority.
 The Codex profile does not own model or backend policy.
 
 The shared Codex picker defaults to `gpt-6.2-sol` at medium effort.
-GPT-6.2 Astra defaults to low. Both support CLI reasoning through `:ultra`.
+GPT-6.2 Sol and GPT-6.2 Astra support reasoning through `:ultra`.
+GPT-6.3 Astra defaults to low and also supports `:persistent`.
 
 The profile consumes that resolved selection;
 it does not add aliases or preserve retired picker IDs.
