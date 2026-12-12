@@ -259,12 +259,20 @@ defmodule CliSubprocessCore.ModelRegistryTest do
             {"gpt-6.1-sol", "medium"},
             {"gpt-6.2-sol", "medium"},
             {"gpt-6.2-astra", "low"},
+            {"gpt-6.3-astra", "low"},
             {"gpt-6.1-terra", "low"}
           ] do
         assert {:ok, %Selection{} = payload} = ModelRegistry.resolve(:codex, model_id)
         assert payload.resolved_model == model_id
         assert payload.reasoning == default_effort
         refute Map.get(payload.extra, "unregistered")
+      end
+    end
+
+    test "resolves every GPT-6.3 Astra CLI effort" do
+      for effort <- ~w(low medium high xhigh max ultra persistent) do
+        assert {:ok, %Selection{reasoning: ^effort}} =
+                 ModelRegistry.resolve(:codex, "gpt-6.3-astra", reasoning_effort: effort)
       end
     end
 
@@ -458,6 +466,7 @@ defmodule CliSubprocessCore.ModelRegistryTest do
       assert {:ok, models} = ModelRegistry.list_visible(:codex)
 
       assert models == [
+               "gpt-6.3-astra",
                "gpt-6.2-sol",
                "gpt-6.2-astra",
                "gpt-6.1-terra",
@@ -465,8 +474,6 @@ defmodule CliSubprocessCore.ModelRegistryTest do
                "gpt-6-astra",
                "gpt-6-sol",
                "gpt-6-luna",
-               "gpt-5.6-sol",
-               "gpt-5.6-terra",
                "gpt-5.6-luna"
              ]
 

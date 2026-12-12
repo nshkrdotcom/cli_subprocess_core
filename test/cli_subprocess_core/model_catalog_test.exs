@@ -7,10 +7,10 @@ defmodule CliSubprocessCore.ModelCatalogTest do
     test "loads known provider catalogs" do
       assert {:ok, codex_catalog} = ModelCatalog.load(:codex)
       assert codex_catalog.provider == :codex
-      assert codex_catalog.catalog_version == "2026-11-17"
+      assert codex_catalog.catalog_version == "2026-12-11"
       assert codex_catalog.remote_default == "gpt-6.2-sol"
 
-      fixture = File.read!(Path.expand("../fixtures/codex_model_list_20261117.json", __DIR__))
+      fixture = File.read!(Path.expand("../fixtures/codex_model_list_20261211.json", __DIR__))
       live = Jason.decode!(fixture)["data"]
 
       assert Enum.map(codex_catalog.models, & &1.id) == Enum.map(live, & &1["id"])

@@ -1,8 +1,41 @@
 {
   "provider": "codex",
-  "catalog_version": "2026-11-17",
+  "catalog_version": "2026-12-11",
   "remote_default": "gpt-6.2-sol",
   "models": [
+    {
+      "id": "gpt-6.3-astra",
+      "aliases": [],
+      "family": "gpt-6",
+      "metadata": {
+        "display_name": "GPT-6.3-Astra",
+        "description": "Our most capable and intuitive model.",
+        "input_modalities": [
+          "text",
+          "image",
+          "audio"
+        ],
+        "supports_personality": false,
+        "supported_in_api": true,
+        "context_window_tokens": 1050000,
+        "max_output_tokens": 128000,
+        "input_price_per_mtok_usd": 8,
+        "cached_input_price_per_mtok_usd": 0.4,
+        "output_price_per_mtok_usd": 40
+      },
+      "visibility": "public",
+      "default": false,
+      "default_reasoning_effort": "low",
+      "reasoning_efforts": {
+        "low": 0.8,
+        "medium": 1,
+        "high": 1.4,
+        "xhigh": 2.1,
+        "max": null,
+        "ultra": null,
+        "persistent": null
+      }
+    },
     {
       "id": "gpt-6.2-sol",
       "aliases": [],
@@ -12,8 +45,7 @@
         "description": "Fast, go-to model for coding and everyday work.",
         "input_modalities": [
           "text",
-          "image",
-          "audio"
+          "image"
         ],
         "supports_personality": false,
         "supported_in_api": true,
@@ -41,7 +73,7 @@
       "family": "gpt-6",
       "metadata": {
         "display_name": "GPT-6.2-Astra",
-        "description": "Our most capable model for complex coding and professional work.",
+        "description": "Previous generation model for complex coding and professional work.",
         "input_modalities": [
           "text",
           "image"
@@ -53,31 +85,6 @@
         "input_price_per_mtok_usd": 8,
         "cached_input_price_per_mtok_usd": 0.4,
         "output_price_per_mtok_usd": 40
-      },
-      "visibility": "public",
-      "default": false,
-      "default_reasoning_effort": "low",
-      "reasoning_efforts": {
-        "low": 0.8,
-        "medium": 1,
-        "high": 1.4,
-        "xhigh": 2.1,
-        "max": null,
-        "ultra": null
-      }
-    },
-    {
-      "id": "gpt-6.1-terra",
-      "aliases": [],
-      "family": "gpt-6",
-      "metadata": {
-        "display_name": "GPT-6.1 Terra",
-        "description": "Efficient model that excels at visual understanding and computer use.",
-        "supports_personality": false,
-        "input_modalities": [
-          "text",
-          "image"
-        ]
       },
       "visibility": "public",
       "default": false,
@@ -115,6 +122,31 @@
         "supported_in_api": false
       },
       "default": false
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "aliases": [],
+      "family": "gpt-6",
+      "metadata": {
+        "display_name": "GPT-6.1 Terra",
+        "description": "Efficient model that excels at visual understanding and computer use.",
+        "supports_personality": false,
+        "input_modalities": [
+          "text",
+          "image"
+        ]
+      },
+      "visibility": "public",
+      "default": false,
+      "default_reasoning_effort": "low",
+      "reasoning_efforts": {
+        "low": 0.8,
+        "medium": 1,
+        "high": 1.4,
+        "xhigh": 2.1,
+        "max": null,
+        "ultra": null
+      }
     },
     {
       "aliases": [],
@@ -245,7 +277,7 @@
     {
       "id": "gpt-5.6-sol",
       "aliases": [],
-      "visibility": "public",
+      "visibility": "internal",
       "family": "gpt-5.6",
       "default_reasoning_effort": "medium",
       "reasoning_efforts": {
@@ -271,7 +303,7 @@
     {
       "id": "gpt-5.6-terra",
       "aliases": [],
-      "visibility": "public",
+      "visibility": "internal",
       "family": "gpt-5.6",
       "default_reasoning_effort": "medium",
       "reasoning_efforts": {
