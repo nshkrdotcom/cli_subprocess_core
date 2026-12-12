@@ -115,6 +115,17 @@ def deps do
 end
 ```
 
+Build the native helper from the matching Hex source with a C++17 compiler.
+On Linux, erlexec 2.6.8 can download an incompatible 2.7.0 helper that
+causes subprocess output to fail with `invalid external representation of a term`.
+Run these commands in each build environment, including CI.
+
+```sh
+mix deps.get
+REBUILD_ERLEXEC=1 mix deps.compile erlexec --force
+mix compile
+```
+
 ## Quick Start
 
 Run a provider-aware one-shot command:
