@@ -212,12 +212,12 @@ An integrating caller should do this:
 {:ok, selection} =
   CliSubprocessCore.ModelRegistry.build_arg_payload(
     :codex,
-    "gpt-5.6-sol",
-    reasoning_effort: :max
+    "gpt-6.3-astra",
+    reasoning_effort: :persistent
   )
 
 selection.resolved_model
-# => "gpt-5.6-sol"
+# => "gpt-6.3-astra"
 ```
 
 After that, provider-specific command building can safely use the resolved
