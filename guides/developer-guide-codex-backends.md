@@ -121,9 +121,9 @@ In this stack:
   overrides for `model_provider` and `model` on the local Ollama path, and
   closes stdin on start for one-shot exec runs so upstream Codex does not wait
   for EOF after argv prompts
-- `/home/home/p/g/n/codex_sdk` reads the same payload in
+- `codex_sdk` reads the same payload in
   `Codex.Options`, `Codex.Runtime.Exec`, and app-server startup
-- `/home/home/p/g/n/agent_session_manager` forwards Codex backend intent into
+- `agent_session_manager` forwards Codex backend intent into
   the core registry and passes the resolved payload through unchanged
 
 ## Example

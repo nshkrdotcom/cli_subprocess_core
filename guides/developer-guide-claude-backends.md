@@ -1,13 +1,13 @@
 # Developer Guide: Claude Backends
 
 This guide explains the Claude-specific backend path owned by
-`/home/home/p/g/n/cli_subprocess_core`.
+`cli_subprocess_core`.
 
 It is for maintainers of:
 
-- `/home/home/p/g/n/cli_subprocess_core`
-- `/home/home/p/g/n/claude_agent_sdk`
-- `/home/home/p/g/n/agent_session_manager`
+- `cli_subprocess_core`
+- `claude_agent_sdk`
+- `agent_session_manager`
 
 ## Why This Exists
 
@@ -15,7 +15,7 @@ Claude is no longer only a static catalog problem.
 
 The core still owns the canonical Claude catalog in:
 
-- `/home/home/p/g/n/cli_subprocess_core/priv/models/claude.json`
+- `priv/models/claude.json`
 
 But the core also owns an explicit Claude backend selector:
 
@@ -67,8 +67,8 @@ That means:
 
 The live Ollama integration points are:
 
-- `/home/home/p/g/n/cli_subprocess_core/lib/cli_subprocess_core/ollama.ex`
-- `/home/home/p/g/n/cli_subprocess_core/lib/cli_subprocess_core/model_registry.ex`
+- `lib/cli_subprocess_core/ollama.ex`
+- `lib/cli_subprocess_core/model_registry.ex`
 
 ## Canonical Claude Names Versus External Models
 
@@ -150,20 +150,20 @@ No downstream layer decides the backend again.
 
 ## Repo Responsibilities
 
-`/home/home/p/g/n/cli_subprocess_core`
+`cli_subprocess_core`
 
 - owns backend choice
 - owns Claude static catalog
 - owns Ollama validation
 - owns payload fields consumed by downstream repos
 
-`/home/home/p/g/n/claude_agent_sdk`
+`claude_agent_sdk`
 
 - resolves through the core payload
 - merges payload env/settings into the CLI request
 - does not implement a second model-policy path
 
-`/home/home/p/g/n/agent_session_manager`
+`agent_session_manager`
 
 - forwards Claude backend fields into core resolution
 - attaches the resolved payload

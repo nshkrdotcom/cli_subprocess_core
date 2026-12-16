@@ -1,6 +1,6 @@
 # model_selection_ci.sh
 
-Use this script to run model-selection-related quality gates from `/home/home/p/g/n/cli_subprocess_core`.
+Use this script to run model-selection-related quality gates from `cli_subprocess_core`.
 
 ## What it does
 

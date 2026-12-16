@@ -53,8 +53,7 @@ Use the local model-selection script for workflow validation:
   maps.
 - Tests may manipulate env only for config-boundary, SDK compatibility, or
   live-wrapper checks.
-- Live provider commands use `~/scripts/with_bash_secrets <command>` and must
-  not print secrets.
+- Live provider commands must not print secrets.
 - Full gate: `mix ci`, plus the model-selection script when model catalog behavior changes.
 
 ## Design intent — stay a thin seam
