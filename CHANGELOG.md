@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.0] - 2026-12-18
+
+- Support agy terminal structured output and Gemini Helium. Refresh provider catalogs and dependencies.
+- Preserve cancellation reasons across the runtime gateway and retain the first terminal decision. Prefer explicit final Codex answers over commentary.
+
 ## [0.10.5] - 2026-12-11
 
 ### Changed

@@ -236,10 +236,7 @@ Command shape:
 agy --print <prompt> ...
 ```
 
-`agy --print` emits plain text on stdout, not JSONL. The Antigravity profile
-maps each non-empty stdout line to an `:assistant_delta` event and uses the
-shared stderr and exit handling. It also closes stdin on start because the
-prompt is already fully present in argv.
+The profile requests stream-json by default. A schema request requires a successful terminal structured_output field. Read it from `Payload.Result.object`.
 
 Common Antigravity options:
 
@@ -257,14 +254,14 @@ Common Antigravity options:
 - `:log_file`
 - `:permission_mode`
 - `:provider_permission_mode`
-- `:output_schema` (explicitly unsupported)
+- `:output_schema` (inline JSON schema)
 - `:completion_only` (explicitly unsupported)
 
 `--add-dir` is repeatable and is never comma-delimited. `permission_mode:
 :bypass` renders `--dangerously-skip-permissions` unless that flag was already
 provided explicitly.
 
-Antigravity rejects structured-output and completion-only intent with the same
+Antigravity rejects completion-only intent with a
 typed error before command resolution. `--sandbox` and strict permissions are
 not documented as no-tool completion controls.
 

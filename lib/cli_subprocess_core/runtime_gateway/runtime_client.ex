@@ -146,16 +146,19 @@ defmodule CliSubprocessCore.RuntimeGateway.RuntimeClient do
   def subscribe(_session, _subscriber),
     do: {:error, error(:invalid_request, "invalid_subscription", false)}
 
+  @stop_reasons ~w(user_requested consumer_closed execution_deadline owner_died revoked
+    output_overflow coordinator_lost other)
+
   @impl true
-  def cancel(%GatewaySession{} = session, _reason),
-    do: call({:cancel, session, "cancelled"})
+  def cancel(%GatewaySession{} = session, reason),
+    do: call({:cancel, session, "cancelled", reason})
 
   def cancel(_session, _reason),
     do: {:error, error(:invalid_request, "invalid_session", false)}
 
   @impl true
-  def terminate(%GatewaySession{} = session, _reason),
-    do: call({:cancel, session, "terminated"})
+  def terminate(%GatewaySession{} = session, reason),
+    do: call({:cancel, session, "terminated", reason})
 
   def terminate(_reason, %{bindings: bindings, sessions: sessions}) do
     Enum.each(bindings, fn {_key, binding} -> run_teardown(binding) end)
@@ -288,16 +291,16 @@ defmodule CliSubprocessCore.RuntimeGateway.RuntimeClient do
     end
   end
 
-  def handle_call({:cancel, session, terminal_override}, _from, state) do
+  def handle_call({:cancel, session, terminal_override, reason}, _from, state) do
     with {:ok, entry} <- active_entry(state, session),
          :ok <-
            runtime_reply(
              entry.runtime_client,
              :cancel,
-             [entry.execution_ref, entry.runtime_client_opts],
+             [entry.execution_ref, put_stop_reason(entry.runtime_client_opts, reason)],
              "runtime_cancel"
            ) do
-      entry = %{entry | terminal_override: terminal_override}
+      entry = %{entry | terminal_override: entry.terminal_override || terminal_override}
       {:reply, :ok, put_entry(state, session_key(session), entry)}
     else
       {:error, %Error{} = gateway_error} ->
@@ -1204,6 +1207,14 @@ defmodule CliSubprocessCore.RuntimeGateway.RuntimeClient do
       :ok
     end
   end
+
+  defp put_stop_reason(opts, reason) when is_atom(reason),
+    do: put_stop_reason(opts, Atom.to_string(reason))
+
+  defp put_stop_reason(opts, reason) when reason in @stop_reasons,
+    do: Keyword.put(opts, :reason, reason)
+
+  defp put_stop_reason(opts, _reason), do: opts
 
   defp runtime_reply(module, function, args, reason_code) do
     case safe_runtime_call(module, function, args) do

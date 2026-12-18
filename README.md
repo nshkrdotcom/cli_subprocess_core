@@ -75,8 +75,8 @@ GPT-6.2 Sol is the default at medium effort. See the
 [current Codex model card](guides/developer-guide-model-registry.md#current-codex-catalog-evidence)
 for the complete picker and reasoning support.
 
-The runtime prerequisites are `execution_plane ~> 0.3.3`,
-`execution_plane_process ~> 0.3.4`, and `execution_plane_jsonrpc ~> 0.2.3`.
+The runtime prerequisites are `execution_plane ~> 0.3.4`,
+`execution_plane_process ~> 0.3.5`, and `execution_plane_jsonrpc ~> 0.2.4`.
 Core 0.10.2 supports Zoi 0.19 and 0.20. Refresh your lock after updating
 requirements with `mix deps.update --all`.
 
@@ -110,13 +110,13 @@ successful empty list returns `{:ok, []}`.
 ```elixir
 def deps do
   [
-    {:cli_subprocess_core, "~> 0.10.5"}
+    {:cli_subprocess_core, "~> 0.11.0"}
   ]
 end
 ```
 
 Install Make and a C++17 compiler before building. Execution Plane Process
-0.3.4 builds the native helper from matching erlexec 2.6.0 source.
+0.3.5 uses erlexec 2.7.0 with its matching native helper.
 When upgrading an existing lockfile, update the CLI dependencies together.
 
 ```sh

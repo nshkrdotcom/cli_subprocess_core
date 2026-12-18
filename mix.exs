@@ -3,7 +3,7 @@ if bootstrap = System.get_env("MIX_WORKSPACE_OPS_BOOTSTRAP"), do: Code.require_f
 defmodule CliSubprocessCore.MixProject do
   use Mix.Project
 
-  @version "0.10.5"
+  @version "0.11.0"
   @source_url "https://github.com/nshkrdotcom/cli_subprocess_core"
   @homepage_url "https://hex.pm/packages/cli_subprocess_core"
   @docs_url "https://hexdocs.pm/cli_subprocess_core"
@@ -149,20 +149,20 @@ defmodule CliSubprocessCore.MixProject do
       local_ground_overrides(execution_plane) ++
       [
         {:jason, "~> 1.4.5"},
-        {:zoi, "~> 0.19.0 or ~> 0.20.0"},
+        {:zoi, "~> 0.19.0 or ~> 0.20.1"},
         {:ex_doc, "~> 0.40.5", only: :dev, runtime: false},
         {:credo, "~> 1.7.19", only: [:dev, :test], runtime: false},
         {:dialyxir, "~> 1.4.9", only: :dev, runtime: false}
       ]
   end
 
-  defp execution_plane_dep, do: workspace_dep({:execution_plane, "~> 0.3.3"})
+  defp execution_plane_dep, do: workspace_dep({:execution_plane, "~> 0.3.4"})
 
   defp execution_plane_process_dep,
-    do: workspace_dep({:execution_plane_process, "~> 0.3.4"})
+    do: workspace_dep({:execution_plane_process, "~> 0.3.5"})
 
   defp execution_plane_jsonrpc_dep,
-    do: workspace_dep({:execution_plane_jsonrpc, "~> 0.2.3"})
+    do: workspace_dep({:execution_plane_jsonrpc, "~> 0.2.4"})
 
   defp workspace_dep(committed) do
     if function_exported?(MixWorkspaceOpsBootstrap, :dep, 2),

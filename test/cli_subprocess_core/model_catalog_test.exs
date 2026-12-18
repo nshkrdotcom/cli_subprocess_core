@@ -33,7 +33,7 @@ defmodule CliSubprocessCore.ModelCatalogTest do
 
       assert {:ok, claude_catalog} = ModelCatalog.load(:claude)
       assert claude_catalog.provider == :claude
-      assert claude_catalog.catalog_version == "2026-11-25"
+      assert claude_catalog.catalog_version == "2026-12-18"
       assert claude_catalog.remote_default == "sonnet"
 
       models = Map.new(claude_catalog.models, &{&1.id, &1})
@@ -64,7 +64,7 @@ defmodule CliSubprocessCore.ModelCatalogTest do
 
       assert {:ok, cursor_catalog} = ModelCatalog.load(:cursor)
       assert cursor_catalog.provider == :cursor
-      assert cursor_catalog.catalog_version == "2026-05-28"
+      assert cursor_catalog.catalog_version == "2026-12-18"
       assert cursor_catalog.remote_default == "composer-2.5-fast"
 
       assert Enum.map(cursor_catalog.models, & &1.id) == [
@@ -74,18 +74,21 @@ defmodule CliSubprocessCore.ModelCatalogTest do
                "gpt-5.2",
                "claude-4-sonnet",
                "claude-4-sonnet-thinking",
-               "gemini-3-flash"
+               "gemini-3-flash",
+               "GPT-5.6 Sol Extra High",
+               "Opus 5.5"
              ]
 
       assert {:ok, antigravity_catalog} = ModelCatalog.load(:antigravity)
       assert antigravity_catalog.provider == :antigravity
-      assert antigravity_catalog.catalog_version == "2026-11-18"
+      assert antigravity_catalog.catalog_version == "2026-12-18"
       assert antigravity_catalog.remote_default == "default"
 
       ids = Enum.map(antigravity_catalog.models, & &1.id)
 
       assert hd(ids) == "default"
       assert "gemini-4-carbon-high" in ids
+      for effort <- ~w(low medium high xhigh), do: assert("gemini-helium-#{effort}" in ids)
       assert "gemini-4-hydrogen-xhigh" in ids
       assert "gemini-pro-orchestrator-g1-pro" in ids
       assert "claude-sonnet-5-5-medium" in ids

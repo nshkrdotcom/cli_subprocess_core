@@ -311,8 +311,7 @@ defmodule CliSubprocessCore.ProviderProfiles.Codex do
       "reasoning" ->
         emit_completed_thinking(item, raw, state)
 
-      # Retained for older Codex builds and for hand-rolled fixtures; the
-      # shipping CLI tags tool items with the names in @tool_item_names.
+      # Exec emits tool_call for attempts without richer tool-specific details.
       "tool_call" ->
         emit_completed_tool_use(item, raw, state)
 
@@ -561,7 +560,8 @@ defmodule CliSubprocessCore.ProviderProfiles.Codex do
     Shared.emit_single(
       :tool_use,
       Payload.ToolUse.new(
-        tool_name: Shared.fetch_any(item, [:tool_name, "tool_name", :name, "name"]),
+        tool_name:
+          Shared.fetch_any(item, [:tool_name, "tool_name", :name, "name", :tool, "tool"]),
         tool_call_id: Shared.fetch_any(item, [:tool_id, "tool_id", :id, "id"]),
         input: Shared.tool_input(item)
       ),
@@ -627,9 +627,21 @@ defmodule CliSubprocessCore.ProviderProfiles.Codex do
   # run actually requested a schema, and a reply that is not JSON leaves
   # `:object` nil rather than manufacturing one.
   defp remember_final_message(state, raw) do
-    case Shared.fetch_any(raw, [:text, "text"]) do
-      text when is_binary(text) -> Map.put(state, :codex_final_message, text)
-      _other -> state
+    text = Shared.fetch_any(raw, [:text, "text"])
+    phase = Shared.fetch_any(raw, [:phase, "phase"])
+
+    cond do
+      not is_binary(text) ->
+        state
+
+      phase == "final_answer" ->
+        Map.merge(state, %{codex_final_message: text, explicit_final?: true})
+
+      is_nil(phase) and not Map.get(state, :explicit_final?, false) ->
+        Map.put(state, :codex_final_message, text)
+
+      true ->
+        state
     end
   end
 

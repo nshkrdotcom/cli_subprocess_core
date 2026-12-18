@@ -1,6 +1,6 @@
 {
   "provider": "amp",
-  "catalog_version": "2026-03-25",
+  "catalog_version": "2026-12-18",
   "remote_default": "amp-1",
   "models": [
     {
@@ -12,7 +12,7 @@
       "family": "amp",
       "default": true,
       "metadata": {
-        "description": "Default Amp model."
+        "description": "Default Amp routing. The low, medium, high and ultra dial settings select modes, not model IDs."
       }
     }
   ]

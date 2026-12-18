@@ -1,6 +1,6 @@
 {
   "provider": "claude",
-  "catalog_version": "2026-11-25",
+  "catalog_version": "2026-12-18",
   "remote_default": "sonnet",
   "models": [
     {

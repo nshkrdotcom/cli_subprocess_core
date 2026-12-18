@@ -10,9 +10,9 @@ defmodule CliSubprocessCore.DependencySourcesTest do
   # resolve only if this package pins them too. Pointing `:execution_plane` at
   # the historical monolith creates duplicate process and JSON-RPC modules.
   @hex_requirements %{
-    execution_plane: "~> 0.3.3",
-    execution_plane_process: "~> 0.3.4",
-    execution_plane_jsonrpc: "~> 0.2.3"
+    execution_plane: "~> 0.3.4",
+    execution_plane_process: "~> 0.3.5",
+    execution_plane_jsonrpc: "~> 0.2.4"
   }
 
   test "the standalone and publishable fallback declares the component releases" do

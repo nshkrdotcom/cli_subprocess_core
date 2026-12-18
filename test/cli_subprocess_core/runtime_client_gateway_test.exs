@@ -563,7 +563,7 @@ defmodule CliSubprocessCore.RuntimeClientGatewayTest do
     assert :ok = RuntimeClient.subscribe(cancelled_session, self())
     assert :ok = RuntimeClient.subscribe(terminated_session, self())
 
-    assert :ok = RuntimeClient.cancel(cancelled_session, {:unsafe, "ignored"})
+    assert :ok = RuntimeClient.cancel(cancelled_session, :user_requested)
 
     assert %Status{state: "cancelled", exit_status: 130} =
              await_terminal(cancelled_session.session_ref)
@@ -575,7 +575,17 @@ defmodule CliSubprocessCore.RuntimeClientGatewayTest do
 
     cancelled_refs =
       for {:cancel, ref, opts} <- FakeRuntimeClient.calls() do
-        assert Keyword.keys(opts) |> Enum.sort() == [:fence, :test_pid]
+        if ref == cancelled_session.execution_ref do
+          assert Keyword.fetch!(opts, :reason) == "user_requested"
+        else
+          refute Keyword.has_key?(opts, :reason)
+        end
+
+        assert opts |> Keyword.delete(:reason) |> Keyword.keys() |> Enum.sort() == [
+                 :fence,
+                 :test_pid
+               ]
+
         ref
       end
 

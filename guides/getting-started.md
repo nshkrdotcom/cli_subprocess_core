@@ -3,7 +3,7 @@
 `cli_subprocess_core` is the provider-facing runtime layer above the lower
 execution substrate.
 
-This guide targets `cli_subprocess_core ~> 0.10.5`.
+This guide targets `cli_subprocess_core ~> 0.11.0`.
 
 Use it when you want normalized provider commands, sessions, payloads, and
 events instead of working directly with the raw transport substrate.
@@ -17,13 +17,13 @@ surfaces route through `ExecutionPlane.Process.Transport`.
 ```elixir
 def deps do
   [
-    {:cli_subprocess_core, "~> 0.10.5"}
+    {:cli_subprocess_core, "~> 0.11.0"}
   ]
 end
 ```
 
 Install Make and a C++17 compiler before building. Execution Plane Process
-0.3.4 builds the native helper from matching erlexec 2.6.0 source.
+0.3.5 uses erlexec 2.7.0 with its matching native helper.
 When upgrading an existing lockfile, update the CLI dependencies together.
 
 ```sh

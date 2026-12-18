@@ -1,6 +1,6 @@
 {
   "provider": "cursor",
-  "catalog_version": "2026-05-28",
+  "catalog_version": "2026-12-18",
   "remote_default": "composer-2.5-fast",
   "models": [
     {
@@ -65,6 +65,24 @@
       "family": "gemini",
       "metadata": {
         "description": "Cursor listed Gemini 3 Flash model."
+      }
+    },
+    {
+      "id": "GPT-5.6 Sol Extra High",
+      "aliases": [],
+      "visibility": "public",
+      "family": "gpt-5",
+      "metadata": {
+        "description": "Model label used by the Cursor CLI print example."
+      }
+    },
+    {
+      "id": "Opus 5.5",
+      "aliases": [],
+      "visibility": "public",
+      "family": "claude",
+      "metadata": {
+        "description": "Cursor Agent model picker label. Availability depends on the account."
       }
     }
   ]

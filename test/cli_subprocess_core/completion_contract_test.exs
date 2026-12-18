@@ -179,11 +179,11 @@ defmodule CliSubprocessCore.CompletionContractTest do
 
       refute ProviderFeatures.partial_feature!(:cursor, :structured_output).supported?
       refute ProviderFeatures.partial_feature!(:amp, :structured_output).supported?
-      refute ProviderFeatures.partial_feature!(:antigravity, :structured_output).supported?
+      assert ProviderFeatures.partial_feature!(:antigravity, :structured_output).supported?
     end
 
-    test "Amp and Antigravity reject schema intent with a typed error before resolution" do
-      for profile <- [Amp, Antigravity] do
+    test "Amp rejects schema intent with a typed error before resolution" do
+      for profile <- [Amp] do
         assert {:error,
                 %ProviderFeatureError{
                   feature: :structured_output,

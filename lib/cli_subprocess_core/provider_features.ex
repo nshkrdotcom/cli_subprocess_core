@@ -145,11 +145,11 @@ defmodule CliSubprocessCore.ProviderFeatures do
           notes: ["Antigravity does not expose an Ollama backend through the common CLI surface."]
         },
         structured_output: %{
-          supported?: false,
+          supported?: true,
           activation: %{option: :output_schema},
           model_strategy: nil,
-          compatibility: nil,
-          notes: ["agy --print exposes plain-text output, not a verified schema contract."]
+          compatibility: %{wire_form: :inline_json, cli_flag: "--json-schema"},
+          notes: ["agy returns structured_output on the final stream-json result."]
         },
         completion_only: %{
           supported?: false,

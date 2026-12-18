@@ -70,7 +70,7 @@ defmodule CliSubprocessCore.ProviderProfiles.Antigravity do
   def capabilities do
     # Not `:tools`: that advertises accepting host-supplied tools, which `agy`
     # does not. It brings its own, and this profile now decodes their calls.
-    [:sandbox, :streaming, :directory_mapping, :continuation, :reasoning]
+    [:sandbox, :streaming, :directory_mapping, :continuation, :reasoning, :structured_output]
   end
 
   @impl true
@@ -89,15 +89,34 @@ defmodule CliSubprocessCore.ProviderProfiles.Antigravity do
              :completion_only,
              Keyword.get(opts, :completion_only, false)
            ),
+         {:ok, schema_args} <- schema_args(Keyword.get(opts, :output_schema)),
          {:ok, prompt} <- Shared.required_binary_option(opts, :prompt),
          {:ok, command_spec} <-
            Shared.resolve_command_spec(opts, :antigravity, "agy", [:cli_path]) do
       args =
-        ["--print", prompt, "--output-format", output_format(opts)] ++ option_flags(opts)
+        [
+          "--print",
+          prompt,
+          "--output-format",
+          if(schema_args == [], do: output_format(opts), else: "stream-json")
+        ] ++ schema_args ++ option_flags(opts)
 
       {:ok, Shared.command(command_spec, args, opts)}
     end
   end
+
+  @doc "Encodes the inline schema for a stream-json agy invocation."
+  @spec schema_args(term()) :: {:ok, [String.t()]} | {:error, term()}
+  def schema_args(nil), do: {:ok, []}
+
+  def schema_args(schema) when is_map(schema) and not is_struct(schema) do
+    case Jason.encode(schema) do
+      {:ok, encoded} -> {:ok, ["--json-schema", encoded]}
+      {:error, _} -> {:error, {:invalid_option, :output_schema}}
+    end
+  end
+
+  def schema_args(_), do: {:error, {:invalid_option, :output_schema}}
 
   # Structured by default. A caller who asks for text still gets text, and the
   # decoder handles both, so neither choice can leave a run unreadable.
@@ -259,7 +278,30 @@ defmodule CliSubprocessCore.ProviderProfiles.Antigravity do
     )
   end
 
-  defp result(body, raw, state) do
+  defp result(body, raw, %{options: %{output_schema: schema}} = state) when not is_nil(schema) do
+    case body do
+      %{"status" => "SUCCESS", "structured_output" => value} when not is_nil(value) ->
+        emit_result(body, raw, state, value)
+
+      _ ->
+        schema_error(state)
+    end
+  end
+
+  defp result(body, raw, state), do: emit_result(body, raw, state, nil)
+
+  defp schema_error(state) do
+    payload =
+      Shared.error_payload(id(),
+        code: "structured_output_missing",
+        severity: :fatal,
+        message: "agy did not return a successful structured result"
+      )
+
+    Shared.emit_single(:error, payload, %{}, Shared.mark_result_emitted(state))
+  end
+
+  defp emit_result(body, raw, state, object) do
     status = Shared.fetch_any(body, [:status, "status"])
     usage = Shared.fetch_any(body, [:usage, "usage"]) || %{}
     success? = status in ["SUCCESS", "success", nil]
@@ -267,6 +309,7 @@ defmodule CliSubprocessCore.ProviderProfiles.Antigravity do
     Shared.emit_single(
       :result,
       Payload.Result.new(
+        object: object,
         status: if(success?, do: :completed, else: :failed),
         stop_reason: if(success?, do: :end_turn, else: :error),
         output: %{
@@ -359,6 +402,14 @@ defmodule CliSubprocessCore.ProviderProfiles.Antigravity do
   def decode_stderr(chunk, state), do: Shared.decode_stderr(chunk, state)
 
   @impl true
+  def handle_exit(reason, %{options: %{output_schema: schema}, result_emitted?: false} = state)
+      when not is_nil(schema) do
+    case Shared.handle_exit(reason, state) do
+      {[%{kind: :result}], _} -> schema_error(state)
+      other -> other
+    end
+  end
+
   def handle_exit(reason, state), do: Shared.handle_exit(reason, state)
 
   @impl true

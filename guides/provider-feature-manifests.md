@@ -124,7 +124,7 @@ support.
 | Codex | supported, owner-tracked schema file | supported |
 | Cursor | unsupported | unsupported |
 | Amp | unsupported | unsupported |
-| Antigravity | unsupported | unsupported |
+| Antigravity | supported, inline JSON schema | unsupported |
 
 Amp and Antigravity remain ordinary coding-agent providers. Their
 completion-only entries are unsupported because no verified provider posture
