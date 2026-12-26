@@ -410,10 +410,10 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
     test "Cursor builds the expected CLI invocation" do
       assert {:ok, %Command{} = command} =
                Cursor.build_invocation(
-                 command: "agent-bin",
+                 command: "grok-bin",
                  prompt: "ship cursor",
                  cwd: "/tmp/cursor",
-                 env: %{"CURSOR_API_KEY" => "redacted"},
+                 env: %{"XAI_API_KEY" => "redacted"},
                  model_payload: %{
                    provider: :cursor,
                    requested_model: "gpt-5",
@@ -433,17 +433,16 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
                  resume: "chat-123"
                )
 
-      assert command.command == "agent-bin"
+      assert command.command == "grok-bin"
 
       assert command.args == [
                "-p",
-               "--trust",
                "--output-format",
                "stream-json",
-               "--stream-partial-output",
+               "--include-partial-messages",
                "--model",
                "gpt-5",
-               "--workspace",
+               "--cwd",
                "/tmp/cursor",
                "--resume",
                "chat-123",
@@ -454,21 +453,21 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
                "--approve-mcps",
                "--worktree",
                "phase-1",
-               "--worktree-base",
+               "--worktree-ref",
                "main",
                "--skip-worktree-setup",
                "--plugin-dir",
                "/plugins/a",
                "--plugin-dir",
                "/plugins/b",
-               "-H",
+               "--header",
                "X-Trace: trace-1",
-               "--force",
+               "--always-approve",
                "ship cursor"
              ]
 
       assert command.cwd == "/tmp/cursor"
-      assert command.env == %{"CURSOR_API_KEY" => "redacted"}
+      assert command.env == %{"XAI_API_KEY" => "redacted"}
       refute "--prompt" in command.args
     end
 
@@ -480,18 +479,17 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
                  permission_mode: :bypass
                )
 
-      assert command.command == "/authority/bin/agent"
+      assert command.command == "/authority/bin/grok"
       assert command.cwd == "/workspace/cursor"
-      assert command.env == %{"CURSOR_API_KEY" => "authority-key"}
+      assert command.env == %{"XAI_API_KEY" => "authority-key"}
       assert command.clear_env? == true
 
       assert command.args == [
                "-p",
-               "--trust",
                "--output-format",
                "stream-json",
-               "--stream-partial-output",
-               "--force",
+               "--include-partial-messages",
+               "--always-approve",
                "review"
              ]
     end
@@ -503,7 +501,7 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
                      Cursor.build_invocation(
                        prompt: "review",
                        governed_authority: cursor_authority(),
-                       env: %{"CURSOR_API_KEY" => "ambient"}
+                       env: %{"XAI_API_KEY" => "ambient"}
                      )
                    end
 
@@ -1142,9 +1140,9 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
       native_auth_assertion_ref: "native-auth-assertion://cursor/1",
       target_ref: "target://local/1",
       operation_policy_ref: "operation-policy://cursor/1",
-      command: "/authority/bin/agent",
+      command: "/authority/bin/grok",
       cwd: "/workspace/cursor",
-      env: %{"CURSOR_API_KEY" => "authority-key"},
+      env: %{"XAI_API_KEY" => "authority-key"},
       clear_env?: true,
       config_root: "/authority/config",
       auth_root: "/authority/auth"

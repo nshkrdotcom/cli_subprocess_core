@@ -64,19 +64,69 @@ defmodule CliSubprocessCore.ModelCatalogTest do
 
       assert {:ok, cursor_catalog} = ModelCatalog.load(:cursor)
       assert cursor_catalog.provider == :cursor
-      assert cursor_catalog.catalog_version == "2026-12-18"
-      assert cursor_catalog.remote_default == "composer-2.5-fast"
+      assert cursor_catalog.catalog_version == "2026-12-25"
+      assert cursor_catalog.remote_default == "grok-4.7"
 
       assert Enum.map(cursor_catalog.models, & &1.id) == [
-               "composer-2.5-fast",
+               "grok-4.7",
+               "grok-4.6",
                "composer-2.5",
+               "claude-opus-5-6",
+               "claude-opus-5-5",
+               "claude-opus-5",
+               "claude-opus-4-8",
+               "gemini-4-neon",
+               "gpt-6.2-sol",
+               "gpt-6.1-sol",
+               "gpt-6-sol",
+               "gemini-4-carbon",
+               "gemini-helium",
+               "gemini-4-hydrogen",
+               "gemini-4-argon",
+               "gpt-5.6-sol",
+               "gpt-5.5",
+               "claude-fable-5-2",
+               "gpt-6.3-astra",
+               "gpt-6.2-astra",
+               "gpt-6-astra",
+               "claude-fable-5-1",
+               "claude-fable-5",
+               "grok-4.5",
+               "gemini-3.8-flash",
+               "muse-spark-1.3",
+               "gpt-6.1-terra",
+               "gpt-5.6-terra",
+               "claude-sonnet-5-6",
+               "claude-sonnet-5-5",
+               "muse-wonder-1.0",
+               "claude-sonnet-5",
+               "claude-sonnet-4-6",
                "gpt-5.3-codex",
+               "claude-opus-4-7",
+               "gpt-5.4",
+               "claude-opus-4-6",
+               "claude-opus-4-5",
                "gpt-5.2",
-               "claude-4-sonnet",
-               "claude-4-sonnet-thinking",
+               "gpt-6-luna",
+               "gpt-5.6-luna",
+               "gemini-3.1-pro",
+               "gpt-5.4-mini",
+               "gpt-5.4-nano",
+               "claude-haiku-5-5",
+               "claude-haiku-4-5",
+               "gpt-5.1",
                "gemini-3-flash",
-               "GPT-5.6 Sol Extra High",
-               "Opus 5.5"
+               "gemini-3.5-flash",
+               "claude-sonnet-4",
+               "gemini-2.5-flash",
+               "kimi-k3",
+               "kimi-k2.7-code",
+               "glm-5.2",
+               "glm-5p3",
+               "glm-5p3-flash",
+               "aws-bedrock-ergo-1-0",
+               "deepseek-v41-flash-1017",
+               "muse-ember-1.1"
              ]
 
       assert {:ok, antigravity_catalog} = ModelCatalog.load(:antigravity)

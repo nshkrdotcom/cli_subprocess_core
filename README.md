@@ -16,7 +16,7 @@
 `cli_subprocess_core` is the shared runtime for provider-facing CLIs. It owns
 provider profile resolution, normalized command/session APIs, event and payload
 shaping, model policy helpers, and the built-in first-party profiles for
-Claude, Codex, Cursor, Amp, and Antigravity.
+Claude, Codex, Cursor (Grok CLI), Amp, and Antigravity.
 
 The covered one-shot local process lane and the local session-bearing process
 lane compose the canonical `execution_plane`, `execution_plane_process`, and
@@ -110,7 +110,7 @@ successful empty list returns `{:ok, []}`.
 ```elixir
 def deps do
   [
-    {:cli_subprocess_core, "~> 0.11.0"}
+    {:cli_subprocess_core, "~> 0.12.0"}
   ]
 end
 ```

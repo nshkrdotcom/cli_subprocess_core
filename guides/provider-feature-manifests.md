@@ -35,10 +35,10 @@ iex> CliSubprocessCore.ProviderFeatures.permission_args(:amp, :dangerously_allow
 ["--dangerously-allow-all"]
 
 iex> CliSubprocessCore.ProviderFeatures.permission_args(:cursor, :bypass)
-["--force"]
+["--always-approve"]
 
 iex> CliSubprocessCore.ProviderFeatures.permission_args(:cursor, :plan)
-["--mode", "plan"]
+["--permission-mode", "plan"]
 
 iex> CliSubprocessCore.ProviderFeatures.permission_args(:antigravity, :bypass)
 ["--dangerously-skip-permissions"]

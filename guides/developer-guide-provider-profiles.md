@@ -109,8 +109,8 @@ For a Codex request, the core should conceptually follow this pattern:
 The provider profile may still sanitize transport-level placeholders before
 emitting flags, but it must not implement fallback policy there.
 
-Cursor is the example for a positional-prompt profile: it renders
-`agent -p --trust --output-format stream-json --stream-partial-output ...`
+The `:cursor` profile is the example for a positional-prompt profile: it renders
+`grok -p --output-format stream-json --include-partial-messages ...`
 and appends the prompt as the final argv element instead of inventing a
 `--prompt` flag.
 

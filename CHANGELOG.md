@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.12.0] - 2026-12-25
+
+- Retarget the `:cursor` provider slot to the Grok CLI. Default command is
+  `grok`, bypass permission emits `--always-approve`, and argv uses native
+  Grok flags including `--cwd`, `--include-partial-messages`, `--worktree-ref`,
+  and `--header`.
+- Refresh the Cursor-slot model catalog from `grok models` with default
+  `grok-4.7`.
+- Remain compatible with Execution Plane 0.3.4+, Process 0.3.5+, and
+  JSON-RPC 0.2.4+ while those packages take lockfile patch releases.
+- Refresh the lockfile, including `earmark_parser` 1.4.49.
+
 ## [0.11.0] - 2026-12-18
 
 - Support agy terminal structured output and Gemini Helium. Refresh provider catalogs and dependencies.

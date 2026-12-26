@@ -1,16 +1,16 @@
 defmodule CliSubprocessCore.ProviderProfiles.Cursor do
   @moduledoc """
-  Built-in provider profile for the Cursor Agent CLI (`agent`).
+  Built-in provider profile for the Grok CLI (`grok`) on the `:cursor` slot.
 
-  Cursor uses headless `-p` execution with stream-json output. The prompt is a
+  Grok uses headless `-p` execution with stream-json output. The prompt is a
   positional argument at the end of argv; there is no `--prompt` flag. When
   `:cwd` is supplied it is used both as the process working directory and as the
-  Cursor `--workspace` argument.
+  Grok `--cwd` argument.
 
   Governed launches follow the shared `GovernedAuthority` contract: command,
   cwd, env, and clear-env state come only from the materialized authority.
   `config_root` and `auth_root` are metadata; materializers must place any
-  required Cursor paths into `authority.env`.
+  required Grok paths into `authority.env`.
   """
 
   @behaviour CliSubprocessCore.ProviderProfile
@@ -30,7 +30,7 @@ defmodule CliSubprocessCore.ProviderProfiles.Cursor do
   @impl true
   def build_invocation(opts) when is_list(opts) do
     with {:ok, prompt} <- Shared.required_binary_option(opts, :prompt),
-         {:ok, command_spec} <- Shared.resolve_command_spec(opts, :cursor, "agent", [:cli_path]) do
+         {:ok, command_spec} <- Shared.resolve_command_spec(opts, :cursor, "grok", [:cli_path]) do
       args =
         required_flags(opts) ++
           option_flags(opts) ++
@@ -70,13 +70,13 @@ defmodule CliSubprocessCore.ProviderProfiles.Cursor do
   defp required_flags(opts) do
     output_format = Keyword.get(opts, :output_format, "stream-json")
 
-    ["-p", "--trust", "--output-format", output_format]
-    |> maybe_add_stream_partial_output(opts)
+    ["-p", "--output-format", output_format]
+    |> maybe_add_partial_messages(opts)
   end
 
-  defp maybe_add_stream_partial_output(args, opts) do
+  defp maybe_add_partial_messages(args, opts) do
     if Keyword.get(opts, :stream_partial_output, true) do
-      args ++ ["--stream-partial-output"]
+      args ++ ["--include-partial-messages"]
     else
       args
     end
@@ -85,14 +85,14 @@ defmodule CliSubprocessCore.ProviderProfiles.Cursor do
   defp option_flags(opts) do
     []
     |> Shared.maybe_add_pair("--model", model_value(opts))
-    |> Shared.maybe_add_pair("--workspace", Keyword.get(opts, :cwd))
+    |> Shared.maybe_add_pair("--cwd", Keyword.get(opts, :cwd))
     |> Shared.maybe_add_pair("--resume", Keyword.get(opts, :resume))
     |> Shared.maybe_add_flag("--continue", Keyword.get(opts, :continue, false))
     |> Shared.maybe_add_pair("--mode", mode_value(opts))
     |> Shared.maybe_add_pair("--sandbox", sandbox_value(opts))
     |> Shared.maybe_add_flag("--approve-mcps", Keyword.get(opts, :approve_mcps, false))
     |> maybe_add_worktree(Keyword.get(opts, :worktree))
-    |> Shared.maybe_add_pair("--worktree-base", Keyword.get(opts, :worktree_base))
+    |> Shared.maybe_add_pair("--worktree-ref", Keyword.get(opts, :worktree_base))
     |> Shared.maybe_add_flag(
       "--skip-worktree-setup",
       Keyword.get(opts, :skip_worktree_setup, false)
@@ -147,10 +147,10 @@ defmodule CliSubprocessCore.ProviderProfiles.Cursor do
   defp add_headers(args, headers) when is_list(headers) do
     Enum.reduce(headers, args, fn
       {name, value}, acc when is_binary(name) and is_binary(value) ->
-        acc ++ ["-H", "#{String.trim(name)}: #{String.trim(value)}"]
+        acc ++ ["--header", "#{String.trim(name)}: #{String.trim(value)}"]
 
       value, acc when is_binary(value) ->
-        Shared.maybe_add_pair(acc, "-H", value)
+        Shared.maybe_add_pair(acc, "--header", value)
 
       _other, acc ->
         acc
@@ -315,7 +315,7 @@ defmodule CliSubprocessCore.ProviderProfiles.Cursor do
     payload =
       Shared.error_payload(:cursor,
         message:
-          Shared.fetch_any(raw, [:message, "message", :error, "error"]) || "Cursor parser error",
+          Shared.fetch_any(raw, [:message, "message", :error, "error"]) || "Grok parser error",
         code:
           raw
           |> Shared.fetch_any([:kind, "kind", :code, "code"])

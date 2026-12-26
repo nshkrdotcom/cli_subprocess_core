@@ -313,14 +313,14 @@ defmodule CliSubprocessCore.ProviderFeatures do
         default: %{native_mode: :default, cli_args: [], cli_excerpt: nil, label: "default"},
         bypass: %{
           native_mode: :bypass,
-          cli_args: ["--force"],
-          cli_excerpt: "--force",
-          label: "force"
+          cli_args: ["--always-approve"],
+          cli_excerpt: "--always-approve",
+          label: "always-approve"
         },
         plan: %{
           native_mode: :plan,
-          cli_args: ["--mode", "plan"],
-          cli_excerpt: "--mode plan",
+          cli_args: ["--permission-mode", "plan"],
+          cli_excerpt: "--permission-mode plan",
           label: "plan"
         }
       },
@@ -330,27 +330,27 @@ defmodule CliSubprocessCore.ProviderFeatures do
           activation: nil,
           model_strategy: nil,
           compatibility: nil,
-          notes: ["Cursor does not expose an Ollama backend through the common CLI surface."]
+          notes: ["Grok does not expose an Ollama backend through the common CLI surface."]
         },
         structured_output: %{
           supported?: false,
           activation: %{option: :output_schema},
           model_strategy: nil,
           compatibility: nil,
-          notes: ["Cursor has no structured-output contract in the common profile."]
+          notes: ["Grok structured output stays unsupported until a live schema run proves it."]
         },
         completion_only: %{
           supported?: false,
           activation: %{option: :completion_only},
           model_strategy: nil,
           compatibility: nil,
-          notes: ["Cursor has no verified no-tool completion-only profile."]
+          notes: ["Grok has no verified no-tool completion-only profile."]
         }
       },
       tool_capabilities:
         Map.put(@observed_tool_capabilities, :notes, [
-          "The Cursor profile normalizes observed tool_call events from stream-json output.",
-          "Cursor host tool execution is governed by the Cursor CLI process and remains outside core host-tool admission.",
+          "The Grok profile on the :cursor slot normalizes observed tool_call events from stream-json output.",
+          "Grok host tool execution is governed by the Grok CLI process and remains outside core host-tool admission.",
           "MCP approval is provider-native through --approve-mcps."
         ])
     }

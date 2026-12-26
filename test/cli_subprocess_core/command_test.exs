@@ -159,13 +159,12 @@ defmodule CliSubprocessCore.CommandTest do
 
     assert result.invocation.args == [
              "-p",
-             "--trust",
              "--output-format",
              "stream-json",
-             "--stream-partial-output",
-             "--workspace",
+             "--include-partial-messages",
+             "--cwd",
              System.tmp_dir!(),
-             "--force",
+             "--always-approve",
              "reply"
            ]
   end

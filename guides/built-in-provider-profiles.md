@@ -20,7 +20,7 @@ These remain the runtime stack's first-party common profiles. They ship inside
 | --- | --- | --- |
 | Claude | `:claude` | `claude` |
 | Codex | `:codex` | `codex` |
-| Cursor | `:cursor` | `agent` |
+| Cursor | `:cursor` | `grok` |
 | Amp | `:amp` | `amp` |
 | Antigravity | `:antigravity` | `agy` |
 
@@ -155,20 +155,20 @@ argv.
 
 ## Cursor
 
-Command shape:
+The `:cursor` registry id now launches the Grok CLI. Command shape:
 
 ```text
-agent -p --trust --output-format stream-json --stream-partial-output ... <prompt>
+grok -p --output-format stream-json --include-partial-messages ... <prompt>
 ```
 
-The prompt is positional at the end of argv. Cursor does not use a `--prompt`
-flag in this profile.
+The prompt is positional at the end of argv. Grok does not use a `--prompt`
+flag in this profile. Bypass permission emits `--always-approve`.
 
 Common Cursor options:
 
 - `:prompt`
 - `:command` or `:cli_path`
-- `:cwd` (also emits `--workspace <cwd>`)
+- `:cwd` (also emits `--cwd <cwd>`)
 - `:model`
 - `:model_payload`
 - `:resume`
@@ -177,28 +177,28 @@ Common Cursor options:
 - `:sandbox`
 - `:approve_mcps`
 - `:worktree`
-- `:worktree_base`
+- `:worktree_base` (emits `--worktree-ref`)
 - `:skip_worktree_setup`
 - `:plugin_dirs`
-- `:headers`
+- `:headers` (emits `--header`)
 - `:permission_mode`
 - `:provider_permission_mode`
 - `:output_schema` (explicitly unsupported)
 - `:completion_only` (explicitly unsupported)
 
-Cursor declares structured-output and completion-only unsupported in the
-common feature manifest.
+The Cursor slot declares structured-output and completion-only unsupported in
+the common feature manifest.
 
-Cursor reads `model_payload.resolved_model` before falling back to `:model`.
+The profile reads `model_payload.resolved_model` before falling back to `:model`.
 When `:cwd` is supplied, the profile uses it as the process working directory
-and renders `--workspace <cwd>`.
+and renders `--cwd <cwd>`.
 
-Governed Cursor launches use the shared `GovernedAuthority` contract. The
-authority owns command, cwd, env, and clear-env state. Cursor `config_root` and
+Governed launches use the shared `GovernedAuthority` contract. The
+authority owns command, cwd, env, and clear-env state. `config_root` and
 `auth_root` are metadata only at this layer; an authority materializer must put
-any required Cursor paths or `CURSOR_API_KEY` values into `authority.env`.
+any required Grok paths or `XAI_API_KEY` values into `authority.env`.
 
-Cursor `system/init` events are preserved as `Payload.Raw` with parser metadata.
+Grok `system/init` events are preserved as `Payload.Raw` with parser metadata.
 There is no separate `Payload.System` type in the core event model.
 
 ## Amp

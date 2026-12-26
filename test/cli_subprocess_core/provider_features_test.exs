@@ -21,8 +21,10 @@ defmodule CliSubprocessCore.ProviderFeaturesTest do
     assert ProviderFeatures.permission_mode!(:amp, :dangerously_allow_all).cli_excerpt ==
              "--dangerously-allow-all"
 
-    assert ProviderFeatures.permission_mode!(:cursor, :bypass).cli_excerpt == "--force"
-    assert ProviderFeatures.permission_mode!(:cursor, :plan).cli_excerpt == "--mode plan"
+    assert ProviderFeatures.permission_mode!(:cursor, :bypass).cli_excerpt == "--always-approve"
+
+    assert ProviderFeatures.permission_mode!(:cursor, :plan).cli_excerpt ==
+             "--permission-mode plan"
 
     assert ProviderFeatures.permission_mode!(:antigravity, :bypass).cli_excerpt ==
              "--dangerously-skip-permissions"
@@ -40,8 +42,8 @@ defmodule CliSubprocessCore.ProviderFeaturesTest do
     assert ProviderFeatures.permission_args(:amp, :dangerously_allow_all) ==
              ["--dangerously-allow-all"]
 
-    assert ProviderFeatures.permission_args(:cursor, :bypass) == ["--force"]
-    assert ProviderFeatures.permission_args(:cursor, :plan) == ["--mode", "plan"]
+    assert ProviderFeatures.permission_args(:cursor, :bypass) == ["--always-approve"]
+    assert ProviderFeatures.permission_args(:cursor, :plan) == ["--permission-mode", "plan"]
     assert ProviderFeatures.permission_args(:cursor, :ask) == []
 
     assert ProviderFeatures.permission_args(:antigravity, :bypass) == [

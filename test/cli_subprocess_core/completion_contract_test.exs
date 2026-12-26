@@ -107,7 +107,7 @@ defmodule CliSubprocessCore.CompletionContractTest do
 
       assert %Payload.Result{object: nil} = event.payload
 
-      cursor_state = Cursor.init_parser_state(prompt: "hi", command: "cursor-agent")
+      cursor_state = Cursor.init_parser_state(prompt: "hi", command: "grok")
 
       assert {[event], _state} =
                Cursor.decode_stdout(Jason.encode!(%{"type" => "result"}), cursor_state)

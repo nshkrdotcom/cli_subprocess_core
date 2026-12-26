@@ -175,7 +175,7 @@ defmodule CliSubprocessCore.ModelInputTest do
     assert normalized.attrs[:model_payload] == normalized.selection
 
     assert {:ok, from_string} = ModelInput.normalize(:cursor, %{"model" => "default"})
-    assert from_string.selection.resolved_model == "composer-2.5-fast"
+    assert from_string.selection.resolved_model == "grok-4.7"
   end
 
   test "normalizes Antigravity model input through the whitelist without dynamic atoms" do
