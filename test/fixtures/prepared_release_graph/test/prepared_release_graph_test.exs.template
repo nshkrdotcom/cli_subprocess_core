@@ -70,7 +70,8 @@ defmodule PreparedReleaseGraphTest do
     assert_single_registered(ExecutionPlane.TaskSupervisor)
     assert_single_registered(ExecutionPlane.Process.TransportSupervisor)
 
-    assert length(Supervisor.which_children(ExecutionPlane.Process.Supervisor)) == 2
+    assert_single_registered(ExecutionPlane.Process.Attempt.Supervisor)
+    assert length(Supervisor.which_children(ExecutionPlane.Process.Supervisor)) == 3
   end
 
   test "JSON-RPC round-trips through the CLI Core facade" do
@@ -106,6 +107,52 @@ defmodule PreparedReleaseGraphTest do
     assert Code.ensure_loaded?(CliSubprocessCore.Session)
     assert Code.ensure_loaded?(ExecutionPlane.Process.Transport)
     assert_eventually_clean()
+  end
+
+  test "both ASM lanes observe a real Grok transport and preserve the logical result" do
+    script = executable_script!("grok", grok_response_script())
+
+    for lane <- [:core, :sdk] do
+      {:ok, session} = ASM.start_session(provider: :grok, lane: lane, cli_path: script)
+
+      try do
+        {:ok, stream, handle} = ASM.stream_attempt(session, "offline")
+        assert ASM.attempt_result(stream).text == "PREPARED_GRAPH_OK"
+
+        assert {:ok, %{decision: :completed, cleanup: %{status: :clean}}} =
+                 ASM.await_attempt(handle)
+      after
+        ASM.stop_session(session)
+      end
+    end
+  end
+
+  test "Inference observes a dedicated ASM transport without owning the session" do
+    script = executable_script!("codex", """
+    echo '{"type":"thread.started","thread_id":"thr_fixture"}'
+    echo '{"type":"item.completed","item":{"type":"agent_message","id":"i1","text":"offline"}}'
+    echo '{"type":"turn.completed","usage":{"input_tokens":1,"output_tokens":1}}'
+    """)
+
+    {:ok, session} = ASM.start_session(provider: :codex, lane: :core, cli_path: script)
+    client = Inference.Client.agent_session!(
+      adapter: Inference.Adapters.ASM,
+      provider: :codex,
+      model: "gpt-6.1-sol",
+      adapter_opts: [session: session]
+    )
+
+    try do
+      assert {:ok, execution} =
+               Inference.start(client, "offline", required_stop_evidence: [:transport_closed])
+
+      assert {:ok, %{decision: :completed, result: %{text: "offline"}, cleanup: %{status: :clean}}} =
+               Inference.await(execution, 5_000)
+
+      assert Process.alive?(session)
+    after
+      ASM.stop_session(session)
+    end
   end
 
   test "five SDK roots coexist and ASM keeps the retired provider out" do

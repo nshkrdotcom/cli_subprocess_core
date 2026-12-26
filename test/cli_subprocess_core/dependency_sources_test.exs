@@ -11,7 +11,7 @@ defmodule CliSubprocessCore.DependencySourcesTest do
   # the historical monolith creates duplicate process and JSON-RPC modules.
   @hex_requirements %{
     execution_plane: "~> 0.3.5",
-    execution_plane_process: "~> 0.3.6",
+    execution_plane_process: "~> 0.4.0",
     execution_plane_jsonrpc: "~> 0.2.5"
   }
 

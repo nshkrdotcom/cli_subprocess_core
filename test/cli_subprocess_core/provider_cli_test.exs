@@ -420,6 +420,12 @@ defmodule CliSubprocessCore.ProviderCLITest do
       assert failure.message =~ "remote target amp.command.missing.example"
     end
 
+    test "a cancelled process may exit without stderr in a configured directory" do
+      exit = ProcessExit.from_reason({:exit_status, 2})
+      failure = ProviderCLI.runtime_failure(:amp, exit, cwd: "/work")
+      refute failure.kind == :cwd_not_found
+    end
+
     test "classifies remote cwd misses as config_invalid runtime failures" do
       exit =
         ProcessExit.from_reason({:exit_status, 1},

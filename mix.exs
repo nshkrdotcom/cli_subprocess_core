@@ -1,7 +1,7 @@
 defmodule CliSubprocessCore.MixProject do
   use Mix.Project
 
-  @version "0.12.0"
+  @version "0.13.0"
   @source_url "https://github.com/nshkrdotcom/cli_subprocess_core"
   @homepage_url "https://hex.pm/packages/cli_subprocess_core"
   @docs_url "https://hexdocs.pm/cli_subprocess_core"
@@ -159,7 +159,7 @@ defmodule CliSubprocessCore.MixProject do
   defp execution_plane_process_dep do
     sibling_dep(
       :execution_plane_process,
-      "~> 0.3.6",
+      "~> 0.4.0",
       "../execution_plane/runtimes/execution_plane_process"
     )
   end

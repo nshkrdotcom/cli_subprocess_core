@@ -9,6 +9,25 @@ defmodule CliSubprocessCore.SessionTest do
 
   @session_event_tag :cli_subprocess_core_session
 
+  test "dedicated attempts reject nonlocal transport before launch" do
+    {:ok, h} = CliSubprocessCore.Attempt.open()
+
+    assert {:error, :unsupported_attempt_surface} =
+             Session.start_session(
+               attempt: h,
+               provider: :grok,
+               prompt: "offline",
+               command: "/bin/false",
+               execution_surface: [
+                 surface_kind: :ssh_exec,
+                 transport_options: [destination: "example.invalid"]
+               ]
+             )
+
+    assert {:ok, %{decision: :failed, cleanup: %{status: :partial}}} =
+             CliSubprocessCore.Attempt.await(h, 1000)
+  end
+
   describe "first-party provider sessions" do
     test "Claude session emits normalized events from the built-in profile" do
       assert_fixture_session(:claude, Claude, "claude", "solve this", 10)

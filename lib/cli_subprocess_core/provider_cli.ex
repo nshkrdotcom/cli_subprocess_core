@@ -1325,7 +1325,7 @@ defmodule CliSubprocessCore.ProviderCLI do
     cwd = Map.get(context, :cwd)
 
     cond do
-      is_binary(cwd) and stderr =~ "cd: #{cwd}: No such file or directory" ->
+      is_binary(cwd) and is_binary(stderr) and stderr =~ "cd: #{cwd}: No such file or directory" ->
         true
 
       is_binary(parse_missing_cwd(stderr)) ->

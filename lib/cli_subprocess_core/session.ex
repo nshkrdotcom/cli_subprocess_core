@@ -31,6 +31,7 @@ defmodule CliSubprocessCore.Session do
   @codex_argv_prompt_limit 32_768
 
   defstruct provider: nil,
+            attempt: nil,
             profile: nil,
             invocation: nil,
             options: nil,
@@ -210,7 +211,11 @@ defmodule CliSubprocessCore.Session do
 
   @impl GenServer
   def init(opts) do
-    with {:ok, options} <- Options.new(opts),
+    {attempt, opts} = Keyword.pop(opts, :attempt)
+
+    with :ok <- reserve_attempt(attempt),
+         {:ok, options} <- Options.new(opts),
+         :ok <- validate_attempt_surface(attempt, options),
          {:ok, profile} <- resolve_profile(options),
          options = stage_large_codex_prompt(options, profile),
          provider_profile_options = Options.provider_profile_options(options),
@@ -221,9 +226,10 @@ defmodule CliSubprocessCore.Session do
            ),
          :ok <- validate_built_invocation(invocation, teardown),
          {:ok, transport_pid, transport_ref} <-
-           start_transport(options, transport_profile_options, invocation) do
+           start_transport(options, transport_profile_options, invocation, attempt) do
       state =
         %__MODULE__{
+          attempt: attempt,
           provider: options.provider,
           profile: profile,
           invocation: invocation,
@@ -303,6 +309,13 @@ defmodule CliSubprocessCore.Session do
     {:reply, Transport.end_input(state.transport_pid), state}
   end
 
+  def handle_call(:interrupt, _from, %{attempt: h} = state) when not is_nil(h) do
+    case CliSubprocessCore.Attempt.cancel(h) do
+      {:ok, _} -> {:reply, :ok, state}
+      error -> {:reply, error, state}
+    end
+  end
+
   def handle_call(:interrupt, _from, state) do
     {:reply, Transport.interrupt(state.transport_pid), state}
   end
@@ -358,6 +371,12 @@ defmodule CliSubprocessCore.Session do
     {events, parser_state} = state.profile.handle_exit(process_exit, state.parser_state)
     state = %{state | parser_state: parser_state}
     state = normalize_and_dispatch(state, events)
+
+    CliSubprocessCore.Attempt.finish(
+      state.attempt,
+      if(process_exit.code == 0, do: :completed, else: :failed)
+    )
+
     {:stop, :normal, state}
   end
 
@@ -368,7 +387,12 @@ defmodule CliSubprocessCore.Session do
   def handle_info(_message, state), do: {:noreply, state}
 
   @impl GenServer
-  def terminate(_reason, state) do
+  def terminate(reason, state) do
+    CliSubprocessCore.Attempt.finish(
+      state.attempt,
+      if(reason == :normal, do: :cancelled, else: :failed)
+    )
+
     if is_pid(state.transport_pid) do
       safe_close_transport(Transport, state.transport_pid)
     end
@@ -449,7 +473,21 @@ defmodule CliSubprocessCore.Session do
     end
   end
 
-  defp start_transport(options, transport_profile_options, invocation) do
+  defp validate_attempt_surface(nil, _), do: :ok
+
+  defp validate_attempt_surface(_, options) do
+    case Options.execution_surface(options) do
+      %{surface_kind: :local_subprocess} -> :ok
+      _ -> {:error, :unsupported_attempt_surface}
+    end
+  end
+
+  defp reserve_attempt(nil), do: :ok
+  defp reserve_attempt(h), do: ExecutionPlane.Process.Attempt.reserve(h)
+  defp bind_attempt(nil, _), do: :ok
+  defp bind_attempt(h, pid), do: ExecutionPlane.Process.Attempt.bind(h, pid)
+
+  defp start_transport(options, transport_profile_options, invocation, attempt) do
     transport_ref = make_ref()
     execution_surface = Options.execution_surface(options)
 
@@ -490,10 +528,10 @@ defmodule CliSubprocessCore.Session do
            )
          ) do
       {:ok, transport_pid} ->
-        case await_transport_started(Transport, transport_pid) do
-          :ok ->
-            {:ok, transport_pid, transport_ref}
-
+        with :ok <- bind_attempt(attempt, transport_pid),
+             :ok <- await_transport_started(Transport, transport_pid) do
+          {:ok, transport_pid, transport_ref}
+        else
           {:error, reason} ->
             safe_close_transport(Transport, transport_pid)
             {:error, reason}
@@ -528,8 +566,23 @@ defmodule CliSubprocessCore.Session do
     Keyword.put(transport_profile_options, :close_stdin_on_start?, false)
   end
 
+  defp record_decision(nil, _), do: :ok
+
+  defp record_decision(h, %{kind: :result, payload: %{status: status}}) do
+    decision =
+      if status in [:completed, :success, "completed", "success"], do: :completed, else: :failed
+
+    CliSubprocessCore.Attempt.finish(h, decision)
+  end
+
+  defp record_decision(h, %{kind: :error, payload: %{severity: severity}})
+       when severity in [:fatal, "fatal"], do: CliSubprocessCore.Attempt.finish(h, :failed)
+
+  defp record_decision(_, _), do: :ok
+
   defp normalize_and_dispatch(state, events) do
     Enum.reduce(events, state, fn event, acc ->
+      record_decision(state.attempt, event)
       event = GovernedSecurity.sanitize_event(event, acc.options.governed_authority)
 
       runtime =

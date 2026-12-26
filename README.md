@@ -76,8 +76,8 @@ GPT-6.2 Sol is the default at medium effort. See the
 for the complete picker and reasoning support.
 
 The runtime prerequisites are `execution_plane ~> 0.3.5`,
-`execution_plane_process ~> 0.3.6`, and `execution_plane_jsonrpc ~> 0.2.5`.
-Core 0.12.0 supports Zoi 0.19 and 0.20. Refresh your lock after updating
+`execution_plane_process ~> 0.4.0`, and `execution_plane_jsonrpc ~> 0.2.5`.
+Core 0.13.0 supports Zoi 0.19 and 0.20. Refresh your lock after updating
 requirements with `mix deps.update --all`.
 
 
@@ -110,13 +110,13 @@ successful empty list returns `{:ok, []}`.
 ```elixir
 def deps do
   [
-    {:cli_subprocess_core, "~> 0.12.0"}
+    {:cli_subprocess_core, "~> 0.13.0"}
   ]
 end
 ```
 
 Install Make and a C++17 compiler before building. Execution Plane Process
-0.3.6 uses erlexec 2.7.0 with its matching native helper.
+0.4.0 uses erlexec 2.7.0 with its matching native helper.
 When upgrading an existing lockfile, update the CLI dependencies together.
 
 ```sh
@@ -280,6 +280,10 @@ aliases are sent to Claude Code, which resolves them using the installed
 version and provider configuration. Pin `claude-sonnet-5-6`,
 `claude-opus-5-6`, `claude-haiku-5-5` or `claude-fable-5-2` to select an
 exact version. See the [Claude catalog evidence](guides/developer-guide-model-registry.md#current-claude-catalog-evidence).
+
+## Observing cleanup
+
+Use `CliSubprocessCore.Attempt` to cancel a dedicated session and await its cleanup receipt. A cancellation acknowledgment records a decision. A clean receipt confirms closure of the dedicated transport only. It cannot certify descendant or remote provider termination. Await the handle within 30 seconds of settlement.
 
 ## License
 
