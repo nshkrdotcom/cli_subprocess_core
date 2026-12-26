@@ -87,14 +87,15 @@ defmodule CliSubprocessCore.ProviderFeaturesTest do
   test "tool capability metadata separates observation from host execution" do
     for provider <- [:amp, :antigravity, :claude, :codex, :grok] do
       tool_capabilities = ProviderFeatures.tool_capabilities!(provider)
+      grok? = provider == :grok
 
       assert Map.take(tool_capabilities, ProviderFeatures.tool_capability_keys()) ==
                %{
                  tool_events: true,
                  tool_results: true,
                  host_tools: false,
-                 tool_allowlist: :unknown,
-                 tool_denylist: :unknown,
+                 tool_allowlist: if(grok?, do: true, else: :unknown),
+                 tool_denylist: if(grok?, do: true, else: :unknown),
                  mcp_servers: :unknown,
                  provider_builtin_tools: :unknown,
                  no_tool_mode: :unknown

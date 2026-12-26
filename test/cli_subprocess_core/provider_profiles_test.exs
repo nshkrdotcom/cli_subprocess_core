@@ -431,7 +431,17 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
                  skip_worktree_setup: true,
                  plugin_dirs: ["/plugins/a", "/plugins/b"],
                  headers: [{"X-Trace", "trace-1"}],
-                 resume: "chat-123"
+                 resume: "chat-123",
+                 output_schema: %{
+                   "type" => "object",
+                   "properties" => %{"answer" => %{"type" => "integer"}},
+                   "required" => ["answer"]
+                 },
+                 max_turns: 2,
+                 tools: ["read_file", "grep"],
+                 disallowed_tools: ["web_search"],
+                 allow: ["Bash(echo*)"],
+                 deny: ["Bash(rm*)"]
                )
 
       assert command.command == "grok-bin"
@@ -465,6 +475,22 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
                "/plugins/b",
                "--header",
                "X-Trace: trace-1",
+               "--json-schema",
+               Jason.encode!(%{
+                 "type" => "object",
+                 "properties" => %{"answer" => %{"type" => "integer"}},
+                 "required" => ["answer"]
+               }),
+               "--max-turns",
+               "2",
+               "--tools",
+               "read_file,grep",
+               "--disallowed-tools",
+               "web_search",
+               "--allow",
+               "Bash(echo*)",
+               "--deny",
+               "Bash(rm*)",
                "--always-approve",
                "ship grok"
              ]
@@ -1038,6 +1064,7 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
       assert %Payload.Result{
                status: :completed,
                stop_reason: "success",
+               object: nil,
                output: %{
                  duration_ms: 250,
                  result: "Hello",
@@ -1047,6 +1074,22 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
 
       assert [stderr] = decode_stderr(Grok, "grok warning")
       assert %Payload.Stderr{content: "grok warning"} = stderr.payload
+    end
+
+    test "Grok lifts structured_output onto the result object" do
+      state = Grok.init_parser_state(prompt: "hi", command: "grok")
+
+      line =
+        Jason.encode!(%{
+          "type" => "result",
+          "subtype" => "success",
+          "is_error" => false,
+          "result" => "{\"answer\":42}",
+          "structured_output" => %{"answer" => 42}
+        })
+
+      assert {[event], _state} = Grok.decode_stdout(line, state)
+      assert %Payload.Result{object: %{"answer" => 42}} = event.payload
     end
 
     test "Grok marks final assistant snapshots without duplicating complete streamed text" do

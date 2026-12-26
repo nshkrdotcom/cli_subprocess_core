@@ -25,6 +25,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Use sibling Execution Plane checkouts for local Mix when those checkouts
   are present. Hex packaging still declares the Hex requirements.
 - Refresh the lockfile, including `earmark_parser` 1.4.49.
+- Emit Grok `--json-schema`, `--max-turns`, `--tools`, `--disallowed-tools`,
+  `--allow`, and `--deny`, and lift `structured_output` onto the result
+  object. Cursor-managed Grok login still rejects `--json-schema`.
 
 ## [0.11.0] - 2026-12-18
 

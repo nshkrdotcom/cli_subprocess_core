@@ -157,6 +157,18 @@ defmodule CliSubprocessCore.CompletionContractTest do
       assert Jason.decode!(encoded) == @schema
     end
 
+    test "Grok takes the schema as inline JSON on --json-schema" do
+      assert {:ok, %Command{} = command} =
+               Grok.build_invocation(
+                 command: "grok-bin",
+                 prompt: "hi",
+                 output_schema: @schema
+               )
+
+      assert ["--json-schema", encoded] = arg_pair(command.args, "--json-schema")
+      assert Jason.decode!(encoded) == @schema
+    end
+
     test "both CLI providers declare the capability, with their real wire form" do
       assert {:ok, claude} = ProviderFeatures.partial_feature(:claude, :structured_output)
       assert claude.supported?
@@ -177,7 +189,7 @@ defmodule CliSubprocessCore.CompletionContractTest do
         assert is_boolean(supported?)
       end
 
-      refute ProviderFeatures.partial_feature!(:grok, :structured_output).supported?
+      assert ProviderFeatures.partial_feature!(:grok, :structured_output).supported?
       refute ProviderFeatures.partial_feature!(:amp, :structured_output).supported?
       assert ProviderFeatures.partial_feature!(:antigravity, :structured_output).supported?
     end

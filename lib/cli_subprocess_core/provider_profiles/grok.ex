@@ -24,7 +24,7 @@ defmodule CliSubprocessCore.ProviderProfiles.Grok do
 
   @impl true
   def capabilities do
-    [:interrupt, :mcp, :plan, :resume, :sandbox, :streaming, :tools]
+    [:interrupt, :mcp, :plan, :resume, :sandbox, :streaming, :structured_output, :tools]
   end
 
   @impl true
@@ -100,6 +100,12 @@ defmodule CliSubprocessCore.ProviderProfiles.Grok do
     )
     |> Shared.maybe_add_repeat("--plugin-dir", Keyword.get(opts, :plugin_dirs, []))
     |> add_headers(Keyword.get(opts, :headers, []))
+    |> Shared.maybe_add_json_pair("--json-schema", Keyword.get(opts, :output_schema))
+    |> Shared.maybe_add_pair("--max-turns", Keyword.get(opts, :max_turns))
+    |> maybe_add_tool_list("--tools", Keyword.get(opts, :tools))
+    |> maybe_add_tool_list("--disallowed-tools", Keyword.get(opts, :disallowed_tools))
+    |> Shared.maybe_add_repeat("--allow", list_option(Keyword.get(opts, :allow)))
+    |> Shared.maybe_add_repeat("--deny", list_option(Keyword.get(opts, :deny)))
   end
 
   defp permission_flags(opts) do
@@ -165,6 +171,36 @@ defmodule CliSubprocessCore.ProviderProfiles.Grok do
   end
 
   defp add_headers(args, _headers), do: args
+
+  defp maybe_add_tool_list(args, flag, value) when is_binary(value) do
+    maybe_add_tool_list(args, flag, String.split(value, ",", trim: true))
+  end
+
+  defp maybe_add_tool_list(args, flag, value) when is_list(value) do
+    Shared.maybe_add_delimited(args, flag, Enum.map(value, &to_string/1))
+  end
+
+  defp maybe_add_tool_list(args, _flag, _value), do: args
+
+  defp list_option(value) when is_list(value), do: Enum.map(value, &to_string/1)
+  defp list_option(value) when is_binary(value), do: [value]
+  defp list_option(_value), do: []
+
+  defp structured_output_object(raw) do
+    case Shared.fetch_any(raw, [:structured_output, "structured_output"]) do
+      value when is_map(value) ->
+        value
+
+      value when is_binary(value) ->
+        case Jason.decode(value) do
+          {:ok, decoded} when is_map(decoded) -> decoded
+          _other -> nil
+        end
+
+      _other ->
+        nil
+    end
+  end
 
   defp decode_event(%{"type" => "system", "subtype" => "init"} = raw, state),
     do: raw_event(raw, state)
@@ -294,9 +330,7 @@ defmodule CliSubprocessCore.ProviderProfiles.Grok do
       Payload.Result.new(
         status: status,
         stop_reason: subtype(raw) || Shared.fetch_any(raw, [:status, "status"]) || :unknown,
-        # No structured-output surface is proven for this provider, so the
-        # field stays explicitly empty rather than guessed at.
-        object: nil,
+        object: structured_output_object(raw),
         output: %{
           duration_ms: Shared.int_value(raw, [:duration_ms, "duration_ms"]),
           result: Shared.fetch_any(raw, [:result, "result"]),

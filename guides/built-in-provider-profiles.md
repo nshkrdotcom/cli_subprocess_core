@@ -184,11 +184,17 @@ Common Grok options:
 - `:headers` (emits `--header`)
 - `:permission_mode`
 - `:provider_permission_mode`
-- `:output_schema` (explicitly unsupported)
+- `:output_schema` (emits `--json-schema`)
+- `:max_turns`
+- `:tools`
+- `:disallowed_tools`
+- `:allow`
+- `:deny`
 - `:completion_only` (explicitly unsupported)
 
-The Grok slot declares structured-output and completion-only unsupported in
-the common feature manifest.
+The Grok slot declares structured output supported through `--json-schema`.
+Completion-only remains unsupported. Cursor-managed Grok login rejects
+`--json-schema`; a live schema run needs xAI authentication.
 
 The profile reads `model_payload.resolved_model` before falling back to `:model`.
 It reads `model_payload.reasoning` for `--reasoning-effort`.
@@ -288,7 +294,8 @@ Examples:
 
 - Claude advertises approval, cost, resume, streaming, thinking, and tool use.
 - Codex advertises reasoning, plan mode, structured output, and tool use.
-- Grok advertises interrupt, MCP, plan, resume, sandbox, streaming, and tool use.
+- Grok advertises interrupt, MCP, plan, resume, sandbox, streaming, structured
+  output, and tool use.
 - Amp advertises approval, MCP config, thinking, and tool use.
 - Antigravity advertises sandbox, streaming, directory mapping, and
   continuation on the common CLI lane.

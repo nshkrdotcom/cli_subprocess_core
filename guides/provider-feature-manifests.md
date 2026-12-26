@@ -122,7 +122,7 @@ support.
 | --- | --- | --- |
 | Claude | supported, inline JSON schema | supported |
 | Codex | supported, owner-tracked schema file | supported |
-| Grok | unsupported | unsupported |
+| Grok | supported, inline JSON schema | unsupported |
 | Amp | unsupported | unsupported |
 | Antigravity | supported, inline JSON schema | unsupported |
 

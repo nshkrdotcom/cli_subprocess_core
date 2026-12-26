@@ -333,11 +333,15 @@ defmodule CliSubprocessCore.ProviderFeatures do
           notes: ["Grok does not expose an Ollama backend through the common CLI surface."]
         },
         structured_output: %{
-          supported?: false,
+          supported?: true,
           activation: %{option: :output_schema},
           model_strategy: nil,
-          compatibility: nil,
-          notes: ["Grok structured output stays unsupported until a live schema run proves it."]
+          compatibility: %{wire_form: :inline_json, cli_flag: "--json-schema"},
+          notes: [
+            "The Grok CLI takes the schema as inline JSON on --json-schema.",
+            "A schema-conforming reply arrives as structured_output on the result frame and is lifted onto Payload.Result.object.",
+            "Cursor-managed Grok login rejects --json-schema; xAI authentication is required for a live schema run."
+          ]
         },
         completion_only: %{
           supported?: false,
@@ -348,9 +352,13 @@ defmodule CliSubprocessCore.ProviderFeatures do
         }
       },
       tool_capabilities:
-        Map.put(@observed_tool_capabilities, :notes, [
+        @observed_tool_capabilities
+        |> Map.put(:tool_allowlist, true)
+        |> Map.put(:tool_denylist, true)
+        |> Map.put(:notes, [
           "The Grok profile on the :grok slot normalizes observed tool_call events from stream-json output.",
           "Grok host tool execution is governed by the Grok CLI process and remains outside core host-tool admission.",
+          "Headless --tools and --disallowed-tools restrict the built-in tool set.",
           "MCP approval is provider-native through --approve-mcps."
         ])
     }
