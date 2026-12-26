@@ -27,7 +27,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Refresh the lockfile, including `earmark_parser` 1.4.49.
 - Emit Grok `--json-schema`, `--max-turns`, `--tools`, `--disallowed-tools`,
   `--allow`, and `--deny`, and lift `structured_output` onto the result
-  object. Cursor-managed Grok login still rejects `--json-schema`.
+  object. Native `--json-schema` is blocked on Grok Build 2.0 unified
+  login when that login uses Cursor-managed inference.
+- Materialize standalone Grok `:api_key` as `XAI_API_KEY`. The credential
+  name stayed `XAI_API_KEY` after the SpaceXAI and SpaceXSI brand changes.
 
 ## [0.11.0] - 2026-12-18
 

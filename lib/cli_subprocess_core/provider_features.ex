@@ -340,7 +340,7 @@ defmodule CliSubprocessCore.ProviderFeatures do
           notes: [
             "The Grok CLI takes the schema as inline JSON on --json-schema.",
             "A schema-conforming reply arrives as structured_output on the result frame and is lifted onto Payload.Result.object.",
-            "Cursor-managed Grok login rejects --json-schema; xAI authentication is required for a live schema run."
+            "Native --json-schema is blocked on Grok Build 2.0 unified login when that login uses Cursor-managed inference. The profile still emits the flag and still lifts structured_output when the CLI accepts it."
           ]
         },
         completion_only: %{

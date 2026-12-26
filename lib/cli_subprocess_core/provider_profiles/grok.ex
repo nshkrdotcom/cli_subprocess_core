@@ -11,6 +11,10 @@ defmodule CliSubprocessCore.ProviderProfiles.Grok do
   cwd, env, and clear-env state come only from the materialized authority.
   `config_root` and `auth_root` are metadata; materializers must place any
   required Grok paths into `authority.env`.
+
+  Standalone `:api_key` is materialized as `XAI_API_KEY` in the child
+  environment and never placed in argv. The option wins over an existing
+  `XAI_API_KEY` env value.
   """
 
   @behaviour CliSubprocessCore.ProviderProfile
@@ -37,7 +41,7 @@ defmodule CliSubprocessCore.ProviderProfiles.Grok do
           permission_flags(opts) ++
           [prompt]
 
-      {:ok, Shared.command(command_spec, args, opts)}
+      {:ok, Shared.command(command_spec, args, standalone_auth_opts(opts))}
     end
   end
 
@@ -66,6 +70,35 @@ defmodule CliSubprocessCore.ProviderProfiles.Grok do
     Shared.transport_options(opts)
     |> Keyword.put(:close_stdin_on_start?, true)
   end
+
+  defp standalone_auth_opts(opts) do
+    case Keyword.get(opts, :governed_authority) do
+      nil -> put_api_key_env(opts)
+      _authority -> opts
+    end
+  end
+
+  defp put_api_key_env(opts) do
+    case Keyword.get(opts, :api_key) do
+      api_key when is_binary(api_key) and api_key != "" ->
+        env =
+          opts
+          |> Keyword.get(:env, %{})
+          |> normalize_env()
+          |> Map.put("XAI_API_KEY", api_key)
+
+        Keyword.put(opts, :env, env)
+
+      _other ->
+        opts
+    end
+  end
+
+  defp normalize_env(env) when is_map(env) do
+    Map.new(env, fn {key, value} -> {to_string(key), to_string(value)} end)
+  end
+
+  defp normalize_env(_env), do: %{}
 
   defp required_flags(opts) do
     output_format = Keyword.get(opts, :output_format, "stream-json")

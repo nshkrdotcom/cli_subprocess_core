@@ -184,6 +184,8 @@ Common Grok options:
 - `:headers` (emits `--header`)
 - `:permission_mode`
 - `:provider_permission_mode`
+- `:api_key` (materialized as `XAI_API_KEY`, never argv)
+- `:env`
 - `:output_schema` (emits `--json-schema`)
 - `:max_turns`
 - `:tools`
@@ -193,8 +195,15 @@ Common Grok options:
 - `:completion_only` (explicitly unsupported)
 
 The Grok slot declares structured output supported through `--json-schema`.
-Completion-only remains unsupported. Cursor-managed Grok login rejects
-`--json-schema`; a live schema run needs xAI authentication.
+Completion-only remains unsupported. Native `--json-schema` is blocked on
+Grok Build 2.0 unified login when that login uses Cursor-managed inference.
+The profile still emits the flag and still lifts `structured_output` when
+the CLI accepts it. Ordinary Grok runs do not need that flag.
+
+Standalone `:api_key` becomes `XAI_API_KEY` in the child environment. The
+installed CLI also accepts legacy `GROK_CODE_XAI_API_KEY` when
+`XAI_API_KEY` is unset. Current public docs brand the platform SpaceXSI;
+the credential name stayed `XAI_API_KEY`.
 
 The profile reads `model_payload.resolved_model` before falling back to `:model`.
 It reads `model_payload.reasoning` for `--reasoning-effort`.

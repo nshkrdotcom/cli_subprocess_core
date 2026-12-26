@@ -500,6 +500,19 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
       refute "--prompt" in command.args
     end
 
+    test "Grok materializes :api_key as XAI_API_KEY and lets it win over env" do
+      assert {:ok, %Command{} = command} =
+               Grok.build_invocation(
+                 command: "grok-bin",
+                 prompt: "ship grok",
+                 api_key: "from-option",
+                 env: %{"XAI_API_KEY" => "from-env", "GROK_EXTRA" => "1"}
+               )
+
+      assert command.env == %{"XAI_API_KEY" => "from-option", "GROK_EXTRA" => "1"}
+      refute "from-option" in command.args
+    end
+
     test "Grok governed invocation uses only authority materialized launch fields" do
       assert {:ok, %Command{} = command} =
                Grok.build_invocation(
@@ -541,6 +554,16 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
                        prompt: "review",
                        governed_authority: grok_authority(),
                        cwd: "/ambient"
+                     )
+                   end
+
+      assert_raise ArgumentError,
+                   "governed launch api_key must come from materialized authority",
+                   fn ->
+                     Grok.build_invocation(
+                       prompt: "review",
+                       governed_authority: grok_authority(),
+                       api_key: "ambient-key"
                      )
                    end
     end
