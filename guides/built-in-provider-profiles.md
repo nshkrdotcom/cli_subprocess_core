@@ -1,5 +1,23 @@
 # Built-In Provider Profiles
 
+## Local Codex Exec controls
+
+Use `read_memories: false` or `subagents: false` to opt out explicitly on a fresh
+turn. Omitting either preserves the CLI setting. `strict_config: true` rejects
+unknown config fields. Choose `web_search_mode` from `:disabled`, `:cached`,
+`:indexed` and `:live`. An enabled mode permits search without requiring the
+model to issue a search. `approvals_reviewer` selects the user or automatic review.
+`worktree: true` creates a separate worktree. `service_tier` accepts a tier
+string such as `"flex"` where supported by the account.
+
+These toggles are scoped to local Exec. On resume, omit memory, subagent,
+service tier and worktree controls. The CLI restores the saved thread settings.
+
+Supply these options directly to the Codex profile. Use `model_reasoning_summary`
+and `model_verbosity` for supported models. Completion-only and governed profiles
+reject caller-supplied conversation controls.
+
+
 `CliSubprocessCore` ships five first-party provider profiles for the common CLI
 runtime lane:
 
@@ -133,7 +151,7 @@ merges with, caller-supplied authority.
 
 The Codex profile does not own model or backend policy.
 
-The shared Codex picker defaults to `gpt-6.2-sol` at medium effort.
+The shared Codex picker defaults to `gpt-6.3-astra` at low effort.
 GPT-6.2 Sol and GPT-6.2 Astra support reasoning through `:ultra`.
 GPT-6.3 Astra defaults to low and also supports `:persistent`.
 

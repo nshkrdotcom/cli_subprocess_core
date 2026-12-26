@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Use `CliSubprocessCore.Attempt` to cancel a dedicated session and await its cleanup receipt.
+- Support local Codex Exec memory, subagent, service tier, strict config, worktree, search, reviewer, verbosity and reasoning summary controls.
+
+### Changed
+
+- Refresh the shared Codex catalog from CLI 0.180.0. The default is GPT-6.3 Astra at low effort. Keep switch-like prompt text positional.
 
 ### Fixed
 

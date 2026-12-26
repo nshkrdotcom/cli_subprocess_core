@@ -8,6 +8,7 @@ defmodule CliSubprocessCore.ProviderProfiles.Codex do
   alias CliSubprocessCore.OutputSchemaFile
   alias CliSubprocessCore.Payload
   alias CliSubprocessCore.ProviderFeatures
+  alias CliSubprocessCore.ProviderProfiles.Codex.ExecControls
   alias CliSubprocessCore.ProviderProfiles.Shared
 
   @exec_prefix ["exec"]
@@ -56,6 +57,7 @@ defmodule CliSubprocessCore.ProviderProfiles.Codex do
   def build_invocation(opts) when is_list(opts) do
     with {:ok, prompt} <- Shared.required_binary_option(opts, :prompt),
          {:ok, resume_target} <- resume_target(opts),
+         :ok <- ExecControls.validate(opts, control_mode(opts, resume_target)),
          {:ok, command_spec} <- Shared.resolve_command_spec(opts, :codex, "codex"),
          {:ok, schema_path, teardown} <-
            OutputSchemaFile.create(Keyword.get(opts, :output_schema)) do
@@ -104,11 +106,21 @@ defmodule CliSubprocessCore.ProviderProfiles.Codex do
       not String.match?(target, ~r/[\x00-\x1f\x7f]/)
   end
 
+  defp control_mode(opts, resume) do
+    cond do
+      Shared.completion_only?(opts) or not is_nil(opts[:governed_authority]) -> :restricted
+      resume -> :resume
+      true -> :fresh
+    end
+  end
+
   defp command_prefix(nil), do: @exec_prefix
   defp command_prefix(_resume_target), do: @exec_prefix ++ ["resume"]
 
-  defp positional_args(nil, prompt), do: [prompt]
-  defp positional_args(resume_target, prompt), do: [resume_target, prompt]
+  defp positional_args(resume_target, prompt) do
+    args = List.wrap(resume_target) ++ [prompt]
+    if String.starts_with?(prompt, "-") and prompt != "-", do: ["--" | args], else: args
+  end
 
   @impl true
   def init_parser_state(opts), do: Shared.init_parser_state(id(), opts)
@@ -132,7 +144,7 @@ defmodule CliSubprocessCore.ProviderProfiles.Codex do
   end
 
   defp option_flags(opts, schema_path) do
-    []
+    ExecControls.args(opts)
     |> Shared.maybe_add_pair("--model", model_value(opts))
     |> Shared.maybe_add_repeat("--config", config_values(opts))
     |> Shared.maybe_add_flag("--skip-git-repo-check", Keyword.get(opts, :skip_git_repo_check))

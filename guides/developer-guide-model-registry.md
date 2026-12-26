@@ -104,15 +104,15 @@ registry tests.
 
 ## Current Codex Catalog Evidence
 
-The authenticated `codex-cli 0.177.1` `model/list` response captured on
-2026-12-11, including hidden entries, is recorded in
-`test/fixtures/codex_model_list_20261211.json`. The public picker order is:
+The authenticated `codex-cli 0.180.0` `model/list` response captured on
+2026-12-26, including hidden entries, is recorded in
+`test/fixtures/codex_model_list_20261226.json`. The public picker order is:
 
 | Model | Default effort | Supported CLI efforts |
 | --- | --- | --- |
-| `gpt-6.3-astra` | low | low, medium, high, xhigh, max, ultra, persistent |
-| `gpt-6.2-sol` (default) | medium | low, medium, high, xhigh, max, ultra |
+| `gpt-6.3-astra` (default) | low | low, medium, high, xhigh, max, ultra, persistent |
 | `gpt-6.2-astra` | low | low, medium, high, xhigh, max, ultra |
+| `gpt-6.2-sol` | medium | low, medium, high, xhigh, max, ultra |
 | `gpt-6.1-terra` | low | low, medium, high, xhigh, max, ultra |
 | `gpt-6.1-sol` | medium | low, medium, high, xhigh, max, ultra |
 | `gpt-6-astra` | low | low, medium, high, xhigh, max, ultra |
