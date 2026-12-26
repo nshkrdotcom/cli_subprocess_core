@@ -20,8 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `--reasoning-effort` from `model_payload.reasoning`.
 - Document the Grok CLI retarget and default model `grok-4.7` in the README
   and getting-started guide.
-- Remain compatible with Execution Plane 0.3.4+, Process 0.3.5+, and
-  JSON-RPC 0.2.4+ while those packages take lockfile patch releases.
+- Require Execution Plane 0.3.5, Process 0.3.6 and JSON-RPC 0.2.5.
+- Keep Grok prompts beginning with a dash separate from CLI options.
+- Register Claude Opus 5.6 and Sonnet 5.6 with all five effort levels.
+  Keep explicit 5.5 IDs pinned and pass native aliases to Claude Code.
 - Use sibling Execution Plane checkouts for local Mix when those checkouts
   are present. Hex packaging still declares the Hex requirements.
 - Refresh the lockfile, including `earmark_parser` 1.4.49.
@@ -445,6 +447,8 @@ The package is Dialyzer- and Credo-clean with no ignore entries.
   base-URL, target, and clear-env materialization without ambient provider CLI
   env discovery.
 
+[0.12.0]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.11.0...v0.12.0
+[0.11.0]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.10.5...v0.11.0
 [0.10.5]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.10.4...v0.10.5
 [0.10.4]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.10.3...v0.10.4
 [0.10.3]: https://github.com/nshkrdotcom/cli_subprocess_core/compare/v0.10.2...v0.10.3

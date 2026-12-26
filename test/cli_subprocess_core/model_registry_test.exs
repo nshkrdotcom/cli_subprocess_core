@@ -153,7 +153,7 @@ defmodule CliSubprocessCore.ModelRegistryTest do
 
     test "resolves current Claude models with medium default effort" do
       for model <-
-            ~w(sonnet opus haiku fable claude-opus-5-5 claude-sonnet-5-5 claude-haiku-5-5 claude-fable-5-2) do
+            ~w(sonnet opus haiku fable claude-opus-5-6 claude-sonnet-5-6 claude-opus-5-5 claude-sonnet-5-5 claude-haiku-5-5 claude-fable-5-2) do
         assert {:ok, resolved} = ModelRegistry.resolve(:claude, model)
         assert resolved.resolved_model == model
         assert resolved.reasoning == "medium"

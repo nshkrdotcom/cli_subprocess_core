@@ -10,9 +10,9 @@ defmodule CliSubprocessCore.DependencySourcesTest do
   # resolve only if this package pins them too. Pointing `:execution_plane` at
   # the historical monolith creates duplicate process and JSON-RPC modules.
   @hex_requirements %{
-    execution_plane: "~> 0.3.4",
-    execution_plane_process: "~> 0.3.5",
-    execution_plane_jsonrpc: "~> 0.2.4"
+    execution_plane: "~> 0.3.5",
+    execution_plane_process: "~> 0.3.6",
+    execution_plane_jsonrpc: "~> 0.2.5"
   }
 
   test "the standalone and publishable fallback declares the component releases" do
@@ -28,11 +28,24 @@ defmodule CliSubprocessCore.DependencySourcesTest do
     refute String.contains?(inspect(deps), "github:")
   end
 
-  test "a sibling checkout is used when Execution Plane is unpublished" do
+  test "development uses sibling components when present and Hex otherwise" do
     deps = standalone_deps()
 
-    assert {:execution_plane, opts} = List.keyfind(deps, :execution_plane, 0)
-    assert opts[:path] == "../execution_plane/core/execution_plane"
+    for {app, dir} <- [
+          execution_plane: "core",
+          execution_plane_process: "runtimes",
+          execution_plane_jsonrpc: "protocols"
+        ] do
+      path = "../execution_plane/#{dir}/#{app}"
+      assert {^app, source} = List.keyfind(deps, app, 0)
+
+      if File.regular?(Path.expand("../../#{path}/mix.exs", __DIR__)) do
+        assert source[:path] == path
+        assert source[:override]
+      else
+        assert source == Map.fetch!(@hex_requirements, app)
+      end
+    end
   end
 
   test "the committed dependency surface cannot select the historical monolith" do

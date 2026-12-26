@@ -155,13 +155,13 @@ defmodule CliSubprocessCore.MixProject do
   end
 
   defp execution_plane_dep do
-    sibling_dep(:execution_plane, "~> 0.3.4", "../execution_plane/core/execution_plane")
+    sibling_dep(:execution_plane, "~> 0.3.5", "../execution_plane/core/execution_plane")
   end
 
   defp execution_plane_process_dep do
     sibling_dep(
       :execution_plane_process,
-      "~> 0.3.5",
+      "~> 0.3.6",
       "../execution_plane/runtimes/execution_plane_process"
     )
   end
@@ -169,7 +169,7 @@ defmodule CliSubprocessCore.MixProject do
   defp execution_plane_jsonrpc_dep do
     sibling_dep(
       :execution_plane_jsonrpc,
-      "~> 0.2.4",
+      "~> 0.2.5",
       "../execution_plane/protocols/execution_plane_jsonrpc"
     )
   end

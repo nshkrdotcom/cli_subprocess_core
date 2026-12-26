@@ -407,6 +407,13 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
       assert command.cwd == "/tmp/amp"
     end
 
+    test "Grok treats leading dashes in a prompt as text" do
+      assert {:ok, command} =
+               Grok.build_invocation(command: "grok-bin", prompt: "--always-approve")
+
+      assert Enum.take(command.args, -2) == ["--", "--always-approve"]
+    end
+
     test "Grok builds the expected CLI invocation" do
       assert {:ok, %Command{} = command} =
                Grok.build_invocation(

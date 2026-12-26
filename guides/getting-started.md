@@ -23,7 +23,7 @@ end
 ```
 
 Install Make and a C++17 compiler before building. Execution Plane Process
-0.3.5 uses erlexec 2.7.0 with its matching native helper.
+0.3.6 uses erlexec 2.7.0 with its matching native helper.
 When upgrading an existing lockfile, update the CLI dependencies together.
 
 ```sh

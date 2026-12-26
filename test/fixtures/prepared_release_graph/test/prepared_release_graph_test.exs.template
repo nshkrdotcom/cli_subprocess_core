@@ -9,6 +9,7 @@ defmodule PreparedReleaseGraphTest do
     :execution_plane,
     :execution_plane_process,
     :execution_plane_jsonrpc,
+    :execution_plane_http,
     :cli_subprocess_core,
     :codex_sdk,
     :claude_agent_sdk,
@@ -87,7 +88,16 @@ defmodule PreparedReleaseGraphTest do
     assert_eventually_clean()
   end
 
-  test "bounded Grok command flows SDK to CLI Core to generated Execution Plane" do
+  test "Claude SDK and ASM resolve Claude 5.6 from the packaged Core catalog" do
+    for model <- ~w(claude-opus-5-6 claude-sonnet-5-6) do
+      assert model in ClaudeAgentSDK.Model.full_ids()
+      assert {:ok, payload} = ASM.Options.resolve_model_payload(:claude, model: model)
+      assert payload.resolved_model == model
+      assert payload.reasoning == "medium"
+    end
+  end
+
+  test "bounded Grok command flows SDK to CLI Core to Execution Plane" do
     script = executable_script!("grok", grok_response_script())
 
     options = %GrokCliSdk.Options{cli_command: script, timeout_ms: 2_000}

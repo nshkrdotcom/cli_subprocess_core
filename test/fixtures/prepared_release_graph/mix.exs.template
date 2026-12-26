@@ -20,6 +20,7 @@ defmodule PreparedReleaseGraph.MixProject do
     :execution_plane,
     :execution_plane_process,
     :execution_plane_jsonrpc,
+    :execution_plane_http,
     :cli_subprocess_core,
     :codex_sdk,
     :claude_agent_sdk,

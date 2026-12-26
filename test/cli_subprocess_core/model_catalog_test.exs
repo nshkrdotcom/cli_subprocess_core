@@ -33,15 +33,15 @@ defmodule CliSubprocessCore.ModelCatalogTest do
 
       assert {:ok, claude_catalog} = ModelCatalog.load(:claude)
       assert claude_catalog.provider == :claude
-      assert claude_catalog.catalog_version == "2026-12-18"
+      assert claude_catalog.catalog_version == "2026-12-25"
       assert claude_catalog.remote_default == "sonnet"
 
       models = Map.new(claude_catalog.models, &{&1.id, &1})
       assert map_size(models) == length(claude_catalog.models)
 
       for {alias_name, id} <- [
-            {"sonnet", "claude-sonnet-5-5"},
-            {"opus", "claude-opus-5-5"},
+            {"sonnet", "claude-sonnet-5-6"},
+            {"opus", "claude-opus-5-6"},
             {"fable", "claude-fable-5-2"},
             {"haiku", "claude-haiku-5-5"}
           ],
@@ -50,6 +50,16 @@ defmodule CliSubprocessCore.ModelCatalogTest do
         assert model.visibility == :public
         assert model.default_reasoning_effort == "medium"
         assert Enum.sort(Map.keys(model.reasoning_efforts)) == ~w(high low max medium xhigh)
+      end
+
+      for {name, family, input, output} <- [{"opus", "Opus", 4, 20}, {"sonnet", "Sonnet", 2, 10}],
+          id <- [name, name <> "[1m]", "claude-#{name}-5-6"] do
+        metadata = Map.fetch!(models, id).metadata
+        assert metadata["display_name"] =~ "Claude #{family} 5.6"
+        assert metadata["context_window_tokens"] == 1_000_000
+        assert metadata["max_output_tokens"] == 128_000
+        assert metadata["input_price_per_mtok_usd"] == input
+        assert metadata["output_price_per_mtok_usd"] == output
       end
 
       assert models["claude-mythos-5-2"].visibility == :restricted

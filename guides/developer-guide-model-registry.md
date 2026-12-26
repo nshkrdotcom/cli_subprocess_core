@@ -81,14 +81,16 @@ This gives the core one place to answer:
 
 ## Current Claude catalog evidence
 
-The 2026-11-25 catalog uses the Claude Code model and effort reference. The SDK
-default remains `sonnet`. Use Claude Code 2.1.321 or later for the current
-lineup. Claude Code documents five effort levels, from
-`low` through `max`, and a `medium` default for the current Sonnet 5.5, Opus
-5.5, Haiku 5.5 and Fable 5.2 models. The Messages API defaults Sonnet 5.5 and
-Fable 5.2 to `high`. The CLI's `ultracode` setting activates workflows and
-uses `xhigh` when requested as a flag. The shared model catalog represents
-the five effort levels.
+The 2026-12-25 catalog includes `claude-opus-5-6` and `claude-sonnet-5-6`.
+[Claude Code 2.1.354](https://code.claude.com/docs/en/changelog#2-1-354)
+introduced both models. The default stays `sonnet`. Claude Code resolves
+aliases according to its version, provider and account settings.
+
+The catalog uses medium effort for these models and accepts `low`, `medium`,
+`high`, `xhigh` and `max`. Both have 1M context and 128K maximum output.
+Thinking is always on for 5.6. Lower effort reduces reasoning work.
+See the [system card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card)
+and [effort reference](https://platform.claude.com/docs/en/build-with-claude/effort).
 
 Pinned IDs retain their versions. Legacy Haiku 4.5 has no effort control in
 the catalog. Mythos 5.2 uses restricted visibility and its effort capabilities

@@ -1,6 +1,6 @@
 {
   "provider": "claude",
-  "catalog_version": "2026-12-18",
+  "catalog_version": "2026-12-25",
   "remote_default": "sonnet",
   "models": [
     {
@@ -19,8 +19,8 @@
       ],
       "default_reasoning_effort": "medium",
       "metadata": {
-        "display_name": "Claude Sonnet 5.5",
-        "description": "Claude Code alias. Metadata describes Claude Sonnet 5.5; the resolved model depends on CLI version and provider configuration.",
+        "display_name": "Claude Sonnet 5.6",
+        "description": "Claude Code alias. Metadata describes Claude Sonnet 5.6; the resolved model depends on CLI version and provider configuration.",
         "context_window_tokens": 1000000,
         "max_output_tokens": 128000,
         "input_price_per_mtok_usd": 2,
@@ -42,8 +42,8 @@
       ],
       "default_reasoning_effort": "medium",
       "metadata": {
-        "display_name": "Claude Sonnet 5.5 (1M context)",
-        "description": "Claude Code alias. Metadata describes Claude Sonnet 5.5; the resolved model depends on CLI version and provider configuration.",
+        "display_name": "Claude Sonnet 5.6 (1M context)",
+        "description": "Claude Code alias. Metadata describes Claude Sonnet 5.6; the resolved model depends on CLI version and provider configuration.",
         "context_window_tokens": 1000000,
         "max_output_tokens": 128000,
         "input_price_per_mtok_usd": 2,
@@ -64,8 +64,8 @@
       ],
       "default_reasoning_effort": "medium",
       "metadata": {
-        "display_name": "Claude Opus 5.5",
-        "description": "Claude Code alias. Metadata describes Claude Opus 5.5; the resolved model depends on CLI version and provider configuration.",
+        "display_name": "Claude Opus 5.6",
+        "description": "Claude Code alias. Metadata describes Claude Opus 5.6; the resolved model depends on CLI version and provider configuration.",
         "context_window_tokens": 1000000,
         "max_output_tokens": 128000,
         "input_price_per_mtok_usd": 4,
@@ -86,12 +86,56 @@
       ],
       "default_reasoning_effort": "medium",
       "metadata": {
-        "display_name": "Claude Opus 5.5 (1M context)",
-        "description": "Claude Code alias. Metadata describes Claude Opus 5.5; the resolved model depends on CLI version and provider configuration.",
+        "display_name": "Claude Opus 5.6 (1M context)",
+        "description": "Claude Code alias. Metadata describes Claude Opus 5.6; the resolved model depends on CLI version and provider configuration.",
         "context_window_tokens": 1000000,
         "max_output_tokens": 128000,
         "input_price_per_mtok_usd": 4,
         "output_price_per_mtok_usd": 20
+      }
+    },
+    {
+      "id": "claude-opus-5-6",
+      "aliases": [],
+      "visibility": "public",
+      "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_reasoning_effort": "medium",
+      "metadata": {
+        "display_name": "Claude Opus 5.6",
+        "description": "Pinned Claude 5.6 identifier with always-on thinking and five effort levels.",
+        "context_window_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "input_price_per_mtok_usd": 4,
+        "output_price_per_mtok_usd": 20
+      }
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "aliases": [],
+      "visibility": "public",
+      "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_reasoning_effort": "medium",
+      "metadata": {
+        "display_name": "Claude Sonnet 5.6",
+        "description": "Pinned Claude 5.6 identifier with always-on thinking and five effort levels.",
+        "context_window_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "input_price_per_mtok_usd": 2,
+        "output_price_per_mtok_usd": 10
       }
     },
     {

@@ -39,7 +39,7 @@ defmodule CliSubprocessCore.ProviderProfiles.Grok do
         required_flags(opts) ++
           option_flags(opts) ++
           permission_flags(opts) ++
-          [prompt]
+          prompt_args(prompt)
 
       {:ok, Shared.command(command_spec, args, standalone_auth_opts(opts))}
     end
@@ -99,6 +99,9 @@ defmodule CliSubprocessCore.ProviderProfiles.Grok do
   end
 
   defp normalize_env(_env), do: %{}
+
+  defp prompt_args("-" <> _ = prompt), do: ["--", prompt]
+  defp prompt_args(prompt), do: [prompt]
 
   defp required_flags(opts) do
     output_format = Keyword.get(opts, :output_format, "stream-json")

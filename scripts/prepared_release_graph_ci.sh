@@ -12,6 +12,7 @@ PACKAGES=(
   execution_plane
   execution_plane_process
   execution_plane_jsonrpc
+  execution_plane_http
   cli_subprocess_core
   codex_sdk
   claude_agent_sdk
@@ -21,23 +22,6 @@ PACKAGES=(
   agent_session_manager
   prompt_runner_sdk
   inference
-)
-
-VERSIONS=(
-  0.1.0
-  0.1.0
-  0.2.0
-  0.1.0
-  0.1.0
-  0.4.0
-  0.18.0
-  0.19.0
-  0.7.0
-  0.2.0
-  0.2.0
-  0.12.0
-  0.7.0
-  0.2.0
 )
 
 usage() {
@@ -77,23 +61,7 @@ PROJECT_PATHS=(
   "$WORKSPACE_ROOT/execution_plane/core/execution_plane"
   "$WORKSPACE_ROOT/execution_plane/runtimes/execution_plane_process"
   "$WORKSPACE_ROOT/execution_plane/protocols/execution_plane_jsonrpc"
-  "$WORKSPACE_ROOT/cli_subprocess_core"
-  "$WORKSPACE_ROOT/codex_sdk"
-  "$WORKSPACE_ROOT/claude_agent_sdk"
-  "$WORKSPACE_ROOT/amp_sdk"
-  "$WORKSPACE_ROOT/grok_cli_sdk"
-  "$WORKSPACE_ROOT/antigravity_cli_sdk"
-  "$WORKSPACE_ROOT/agent_session_manager"
-  "$WORKSPACE_ROOT/prompt_runner_sdk"
-  "$WORKSPACE_ROOT/inference/apps/inference"
-)
-
-SOURCE_PATHS=(
-  "$WORKSPACE_ROOT/ground_plane/core/ground_plane_contracts"
-  "$WORKSPACE_ROOT/ground_plane/core/persistence_policy"
-  "$WORKSPACE_ROOT/execution_plane/core/execution_plane"
-  "$WORKSPACE_ROOT/execution_plane/runtimes/execution_plane_process"
-  "$WORKSPACE_ROOT/execution_plane/protocols/execution_plane_jsonrpc"
+  "$WORKSPACE_ROOT/execution_plane/protocols/execution_plane_http"
   "$WORKSPACE_ROOT/cli_subprocess_core"
   "$WORKSPACE_ROOT/codex_sdk"
   "$WORKSPACE_ROOT/claude_agent_sdk"
@@ -111,6 +79,7 @@ SOURCE_REPOS=(
   "$WORKSPACE_ROOT/execution_plane"
   "$WORKSPACE_ROOT/execution_plane"
   "$WORKSPACE_ROOT/execution_plane"
+  "$WORKSPACE_ROOT/execution_plane"
   "$WORKSPACE_ROOT/cli_subprocess_core"
   "$WORKSPACE_ROOT/codex_sdk"
   "$WORKSPACE_ROOT/claude_agent_sdk"
@@ -122,7 +91,7 @@ SOURCE_REPOS=(
   "$WORKSPACE_ROOT/inference"
 )
 
-for path in "${PROJECT_PATHS[@]}" "${SOURCE_PATHS[@]}"; do
+for path in "${PROJECT_PATHS[@]}"; do
   [[ -f "$path/mix.exs" ]] || { printf 'missing package project: %s\n' "$path" >&2; exit 1; }
 done
 
@@ -184,6 +153,7 @@ write_fixture_config() {
       execution_plane
       execution_plane_process
       execution_plane_jsonrpc
+      execution_plane_http
       cli_subprocess_core
       codex_sdk
       claude_agent_sdk
@@ -267,6 +237,7 @@ build_package_sources() {
 
     (cd "$project" && mix hex.build --output "$tarball") >"$LOG_DIR/hex-build-$package.log" 2>&1
     tar -xf "$tarball" -C "$metadata_dir"
+    grep -Fq "{<<\"version\">>,<<\"$version\">>}." "$metadata_dir/metadata.config"
     tar -xzf "$metadata_dir/contents.tar.gz" -C "$source_dir"
     digest="$(sha256sum "$tarball" | awk '{print $1}')"
     printf 'tarball %s %s sha256=%s\n' "$package" "$version" "$digest"
@@ -285,16 +256,21 @@ print_source_receipt() {
     commit="$(git -C "$repo" rev-parse HEAD)"
     printf 'package %s %s commit=%s\n' "$package" "$version" "$commit"
   done
-
-  printf 'execution projection commit=%s\n' \
-    "$(git -C "$WORKSPACE_ROOT/execution_plane" ls-remote origin refs/heads/projection/execution_plane | awk '{print $1}')"
-  printf 'execution projection lock sha256=%s\n' \
-    "$(sha256sum "$WORKSPACE_ROOT/execution_plane/dist/monolith/execution_plane/projection.lock.json" | awk '{print $1}')"
 }
 
 snapshot_source_statuses
+VERSIONS=()
+for project in "${PROJECT_PATHS[@]}"; do
+  version="$(cd "$project" && elixir -e '
+    Mix.start()
+    Mix.Project.in_project(:release_candidate, ".", fn _ ->
+      IO.write(Mix.Project.config()[:version])
+    end)
+  ')"
+  VERSIONS+=("$version")
+done
 print_source_receipt
-run_fixture source "${SOURCE_PATHS[@]}"
+run_fixture source "${PROJECT_PATHS[@]}"
 build_package_sources
 run_fixture package "${PACKAGE_PATHS[@]}"
 assert_source_statuses_unchanged
