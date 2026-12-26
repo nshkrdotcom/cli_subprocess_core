@@ -73,3 +73,12 @@ The core session API exposes:
 
 These calls delegate to the transport substrate but keep provider-facing
 semantics and event normalization in the core.
+
+## Stopping a dedicated run
+
+Open a handle with `CliSubprocessCore.Attempt.open/1` and pass it as `:attempt` when starting one dedicated session. Call `CliSubprocessCore.Attempt.cancel(handle)` to request a stop and `CliSubprocessCore.Attempt.await(handle, 6_000)` to check cleanup.
+
+A cancellation acknowledgment records the decision. Check the receipt for
+`:transport_closed` before reusing resources. A wait timeout leaves cleanup
+running. Local transport closure cannot prove descendant exit, remote
+termination or the end of billing.
