@@ -37,8 +37,6 @@ defmodule CliSubprocessCore.MixProject do
       logo: "assets/cli_subprocess_core.svg",
       extras: [
         "README.md": [title: "Overview", filename: "overview"],
-        "guides/provider-model-audit-2026-09-29.md": [title: "Provider Model Audit"],
-        "guides/release-train-2026-09-29.md": [title: "2026-09-29 Release Train"],
         "CHANGELOG.md": [title: "Changelog"],
         LICENSE: [title: "License"],
         "guides/getting-started.md": [title: "Getting Started"],

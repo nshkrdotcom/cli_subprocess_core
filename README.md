@@ -1,17 +1,13 @@
 <p align="center">
-  <img src="assets/cli_subprocess_core.svg" alt="CliSubprocessCore logo" width="200" />
+  <img src="assets/cli_subprocess_core.svg" alt="CliSubprocessCore" width="200" height="200">
+</p>
+
+<p align="center">
+  <a href="https://github.com/nshkrdotcom/cli_subprocess_core"><img src="https://img.shields.io/badge/GitHub-nshkrdotcom%2Fcli__subprocess__core-24292e?logo=github" alt="GitHub"></a>
+  <a href="https://github.com/nshkrdotcom/cli_subprocess_core/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
 </p>
 
 # CliSubprocessCore
-
-<p align="center">
-  <a href="https://github.com/nshkrdotcom/cli_subprocess_core">
-    <img src="https://img.shields.io/badge/github-nshkrdotcom%2Fcli__subprocess__core-24292e.svg" alt="GitHub" />
-  </a>
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" />
-  </a>
-</p>
 
 `cli_subprocess_core` is the shared runtime for provider-facing CLIs. It owns
 provider profile resolution, normalized command/session APIs, event and payload
@@ -32,8 +28,7 @@ local and non-local runtime execution lives in those lower owners.
 Downstream provider SDKs get this default local CLI execution path by depending
 on `cli_subprocess_core`; they do not need to declare Execution Plane packages
 manually for ordinary subprocess use. `cli_subprocess_core` declares the three
-canonical lower packages itself, and Hex publication follows that dependency
-order.
+canonical lower packages itself.
 
 For downstream packages that still type against the historical module name,
 `CliSubprocessCore.ExecutionSurface` remains available as a compatibility
@@ -61,7 +56,7 @@ facade over `ExecutionPlane.Process.Transport.Surface`.
 - `CliSubprocessCore.EphemeralFile` for exclusive, owner-only, owner-tracked
   provider invocation files.
 
-### Registry ownership and hex publish-ordering
+### Model catalog
 
 The shared model catalog (`priv/models/*.json`) ships from this package and is
 also embedded in the catalog loader at compile time. Normal OTP releases read
@@ -278,10 +273,6 @@ instead of flattening them away inside provider defaults.
 This repo is still not a retry engine. It is the boundary that keeps subprocess and provider
 profiles honest about what can be recovered and what must fail.
 
-## License
-
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
-
 ### Claude Code model selection
 
 The SDK default is `sonnet`. The native `sonnet`, `opus`, `haiku` and `fable`
@@ -289,3 +280,7 @@ aliases are sent to Claude Code, which resolves them using the installed
 version and provider configuration. Pin `claude-sonnet-5-6`,
 `claude-opus-5-6`, `claude-haiku-5-5` or `claude-fable-5-2` to select an
 exact version. See the [Claude catalog evidence](guides/developer-guide-model-registry.md#current-claude-catalog-evidence).
+
+## License
+
+Licensed under the [MIT License](LICENSE).
