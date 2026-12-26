@@ -16,7 +16,12 @@
 `cli_subprocess_core` is the shared runtime for provider-facing CLIs. It owns
 provider profile resolution, normalized command/session APIs, event and payload
 shaping, model policy helpers, and the built-in first-party profiles for
-Claude, Codex, Cursor (Grok CLI), Amp, and Antigravity.
+Claude, Codex, Cursor, Amp, and Antigravity.
+
+**0.12.0 retargets the `:cursor` slot to the Grok CLI.** The default command
+is `grok`. Bypass permission emits `--always-approve`. The Cursor-slot catalog
+default is `grok-4.7`. `--reasoning-effort` is emitted from
+`model_payload.reasoning`.
 
 The covered one-shot local process lane and the local session-bearing process
 lane compose the canonical `execution_plane`, `execution_plane_process`, and

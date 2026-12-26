@@ -51,6 +51,19 @@ Use:
   )
 ```
 
+The `:cursor` provider launches `grok`:
+
+```elixir
+{:ok, result} =
+  CliSubprocessCore.Command.run(
+    provider: :cursor,
+    prompt: "What is the capital of France? Reply with only the city name.",
+    model: "grok-4.7",
+    reasoning_effort: "low",
+    permission_mode: :bypass
+  )
+```
+
 The result type is `CliSubprocessCore.Command.RunResult`. For
 `surface_kind: :local_subprocess`, the core emits `ProcessExecutionIntent.v1`
 and delegates the lower one-shot hop to `execution_plane` before projecting the

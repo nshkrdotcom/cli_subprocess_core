@@ -20,7 +20,7 @@ These remain the runtime stack's first-party common profiles. They ship inside
 | --- | --- | --- |
 | Claude | `:claude` | `claude` |
 | Codex | `:codex` | `codex` |
-| Cursor | `:cursor` | `grok` |
+| Cursor (Grok CLI) | `:cursor` | `grok` |
 | Amp | `:amp` | `amp` |
 | Antigravity | `:antigravity` | `agy` |
 

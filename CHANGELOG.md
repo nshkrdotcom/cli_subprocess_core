@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `grok-4.7`.
 - Record Grok CLI reasoning-effort lists on the Cursor-slot catalog and emit
   `--reasoning-effort` from `model_payload.reasoning`.
+- Document the Grok CLI retarget and default model `grok-4.7` in the README
+  and getting-started guide.
 - Remain compatible with Execution Plane 0.3.4+, Process 0.3.5+, and
   JSON-RPC 0.2.4+ while those packages take lockfile patch releases.
 - Use sibling Execution Plane checkouts for local Mix when those checkouts
