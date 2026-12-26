@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `--reasoning-effort` from `model_payload.reasoning`.
 - Remain compatible with Execution Plane 0.3.4+, Process 0.3.5+, and
   JSON-RPC 0.2.4+ while those packages take lockfile patch releases.
+- Use sibling Execution Plane checkouts for local Mix when those checkouts
+  are present. Hex packaging still declares the Hex requirements.
 - Refresh the lockfile, including `earmark_parser` 1.4.49.
 
 ## [0.11.0] - 2026-12-18

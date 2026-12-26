@@ -16,7 +16,7 @@ defmodule CliSubprocessCore.DependencySourcesTest do
   }
 
   test "the standalone and publishable fallback declares the component releases" do
-    deps = standalone_deps()
+    deps = standalone_deps(["hex.build"])
 
     for {app, requirement} <- @hex_requirements do
       assert {^app, ^requirement} = List.keyfind(deps, app, 0)
@@ -28,15 +28,22 @@ defmodule CliSubprocessCore.DependencySourcesTest do
     refute String.contains?(inspect(deps), "github:")
   end
 
-  test "the committed dependency surface cannot select the historical monolith" do
+  test "a sibling checkout is used when Execution Plane is unpublished" do
     deps = standalone_deps()
+
+    assert {:execution_plane, opts} = List.keyfind(deps, :execution_plane, 0)
+    assert opts[:path] == "../execution_plane/core/execution_plane"
+  end
+
+  test "the committed dependency surface cannot select the historical monolith" do
+    deps = standalone_deps(["hex.build"])
 
     assert List.keymember?(deps, :execution_plane, 0)
     assert List.keymember?(deps, :execution_plane_process, 0)
     assert List.keymember?(deps, :execution_plane_jsonrpc, 0)
   end
 
-  defp standalone_deps do
+  defp standalone_deps(args \\ []) do
     code =
       """
       Mix.start()
@@ -46,9 +53,9 @@ defmodule CliSubprocessCore.DependencySourcesTest do
       """
 
     {output, 0} =
-      System.cmd("elixir", ["-e", code],
+      System.cmd("elixir", ["-e", code | args],
         cd: Path.expand("../..", __DIR__),
-        env: [{"MIX_WORKSPACE_OPS_BOOTSTRAP", nil}, {"MIX_EXS", nil}],
+        env: [{"MIX_EXS", nil}],
         stderr_to_stdout: true
       )
 

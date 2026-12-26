@@ -1,5 +1,3 @@
-if bootstrap = System.get_env("MIX_WORKSPACE_OPS_BOOTSTRAP"), do: Code.require_file(bootstrap)
-
 defmodule CliSubprocessCore.MixProject do
   use Mix.Project
 
@@ -156,18 +154,45 @@ defmodule CliSubprocessCore.MixProject do
       ]
   end
 
-  defp execution_plane_dep, do: workspace_dep({:execution_plane, "~> 0.3.4"})
+  defp execution_plane_dep do
+    sibling_dep(:execution_plane, "~> 0.3.4", "../execution_plane/core/execution_plane")
+  end
 
-  defp execution_plane_process_dep,
-    do: workspace_dep({:execution_plane_process, "~> 0.3.5"})
+  defp execution_plane_process_dep do
+    sibling_dep(
+      :execution_plane_process,
+      "~> 0.3.5",
+      "../execution_plane/runtimes/execution_plane_process"
+    )
+  end
 
-  defp execution_plane_jsonrpc_dep,
-    do: workspace_dep({:execution_plane_jsonrpc, "~> 0.2.4"})
+  defp execution_plane_jsonrpc_dep do
+    sibling_dep(
+      :execution_plane_jsonrpc,
+      "~> 0.2.4",
+      "../execution_plane/protocols/execution_plane_jsonrpc"
+    )
+  end
 
-  defp workspace_dep(committed) do
-    if function_exported?(MixWorkspaceOpsBootstrap, :dep, 2),
-      do: apply(MixWorkspaceOpsBootstrap, :dep, [committed, __DIR__]),
-      else: committed
+  defp sibling_dep(app, requirement, relative_path, opts \\ []) do
+    if local_sibling?(relative_path) do
+      {app, opts |> Keyword.put(:path, relative_path) |> Keyword.put_new(:override, true)}
+    else
+      case opts do
+        [] -> {app, requirement}
+        _ -> {app, requirement, opts}
+      end
+    end
+  end
+
+  defp local_sibling?(relative_path) do
+    not hex_packaging_task?() and
+      not Enum.member?(Path.split(__DIR__), "deps") and
+      File.exists?(Path.expand(Path.join(relative_path, "mix.exs"), __DIR__))
+  end
+
+  defp hex_packaging_task? do
+    Enum.any?(System.argv(), &(&1 in ["hex.build", "hex.publish"]))
   end
 
   # The Execution Plane core package declares ordinary Hex Ground
@@ -177,8 +202,18 @@ defmodule CliSubprocessCore.MixProject do
   defp local_ground_overrides({:execution_plane, opts}) when is_list(opts) do
     if local_ground_paths_available?() do
       [
-        workspace_dep({:ground_plane_contracts, "~> 0.1.1", override: true}),
-        workspace_dep({:ground_plane_persistence_policy, "~> 0.1.0", override: true})
+        sibling_dep(
+          :ground_plane_contracts,
+          "~> 0.1.1",
+          "../ground_plane/core/ground_plane_contracts",
+          override: true
+        ),
+        sibling_dep(
+          :ground_plane_persistence_policy,
+          "~> 0.1.0",
+          "../ground_plane/core/persistence_policy",
+          override: true
+        )
       ]
     else
       []
