@@ -419,6 +419,7 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
                    requested_model: "gpt-5",
                    resolved_model: "gpt-5",
                    resolution_source: :explicit,
+                   reasoning: "low",
                    errors: []
                  },
                  permission_mode: :bypass,
@@ -442,6 +443,8 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
                "--include-partial-messages",
                "--model",
                "gpt-5",
+               "--reasoning-effort",
+               "low",
                "--cwd",
                "/tmp/cursor",
                "--resume",

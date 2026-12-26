@@ -10,6 +10,12 @@
       ],
       "visibility": "public",
       "family": "grok",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       },
@@ -20,6 +26,12 @@
       "aliases": [],
       "visibility": "public",
       "family": "grok",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -40,6 +52,13 @@
       "aliases": [],
       "visibility": "public",
       "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -49,6 +68,13 @@
       "aliases": [],
       "visibility": "public",
       "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -58,6 +84,13 @@
       "aliases": [],
       "visibility": "public",
       "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -67,6 +100,13 @@
       "aliases": [],
       "visibility": "public",
       "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -76,6 +116,12 @@
       "aliases": [],
       "visibility": "public",
       "family": "gemini",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -85,6 +131,13 @@
       "aliases": [],
       "visibility": "public",
       "family": "gpt",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -94,6 +147,13 @@
       "aliases": [],
       "visibility": "public",
       "family": "gpt",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -103,6 +163,14 @@
       "aliases": [],
       "visibility": "public",
       "family": "gpt",
+      "reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -112,6 +180,11 @@
       "aliases": [],
       "visibility": "public",
       "family": "gemini",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -121,6 +194,13 @@
       "aliases": [],
       "visibility": "public",
       "family": "gemini",
+      "reasoning_efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -130,6 +210,12 @@
       "aliases": [],
       "visibility": "public",
       "family": "gemini",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -139,6 +225,11 @@
       "aliases": [],
       "visibility": "public",
       "family": "gemini",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -148,6 +239,14 @@
       "aliases": [],
       "visibility": "public",
       "family": "gpt",
+      "reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -157,6 +256,13 @@
       "aliases": [],
       "visibility": "public",
       "family": "gpt",
+      "reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -166,6 +272,13 @@
       "aliases": [],
       "visibility": "public",
       "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -175,6 +288,13 @@
       "aliases": [],
       "visibility": "public",
       "family": "gpt",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -184,6 +304,13 @@
       "aliases": [],
       "visibility": "public",
       "family": "gpt",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -193,6 +320,13 @@
       "aliases": [],
       "visibility": "public",
       "family": "gpt",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -202,6 +336,13 @@
       "aliases": [],
       "visibility": "public",
       "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -211,6 +352,13 @@
       "aliases": [],
       "visibility": "public",
       "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -220,6 +368,11 @@
       "aliases": [],
       "visibility": "public",
       "family": "grok",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -229,6 +382,11 @@
       "aliases": [],
       "visibility": "public",
       "family": "gemini",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -238,6 +396,14 @@
       "aliases": [],
       "visibility": "public",
       "family": "muse",
+      "reasoning_efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -247,6 +413,14 @@
       "aliases": [],
       "visibility": "public",
       "family": "gpt",
+      "reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -256,6 +430,14 @@
       "aliases": [],
       "visibility": "public",
       "family": "gpt",
+      "reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -265,6 +447,13 @@
       "aliases": [],
       "visibility": "public",
       "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -274,6 +463,13 @@
       "aliases": [],
       "visibility": "public",
       "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -283,6 +479,14 @@
       "aliases": [],
       "visibility": "public",
       "family": "muse",
+      "reasoning_efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -292,6 +496,13 @@
       "aliases": [],
       "visibility": "public",
       "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -301,6 +512,12 @@
       "aliases": [],
       "visibility": "public",
       "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -310,6 +527,12 @@
       "aliases": [],
       "visibility": "public",
       "family": "gpt",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -319,6 +542,13 @@
       "aliases": [],
       "visibility": "public",
       "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -328,6 +558,13 @@
       "aliases": [],
       "visibility": "public",
       "family": "gpt",
+      "reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -337,6 +574,12 @@
       "aliases": [],
       "visibility": "public",
       "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -355,6 +598,12 @@
       "aliases": [],
       "visibility": "public",
       "family": "gpt",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -364,6 +613,14 @@
       "aliases": [],
       "visibility": "public",
       "family": "gpt",
+      "reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -373,6 +630,14 @@
       "aliases": [],
       "visibility": "public",
       "family": "gpt",
+      "reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -391,6 +656,13 @@
       "aliases": [],
       "visibility": "public",
       "family": "gpt",
+      "reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -400,6 +672,13 @@
       "aliases": [],
       "visibility": "public",
       "family": "gpt",
+      "reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -409,6 +688,13 @@
       "aliases": [],
       "visibility": "public",
       "family": "claude",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -427,6 +713,11 @@
       "aliases": [],
       "visibility": "public",
       "family": "gpt",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -472,6 +763,11 @@
       "aliases": [],
       "visibility": "public",
       "family": "kimi",
+      "reasoning_efforts": [
+        "low",
+        "high",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -490,6 +786,10 @@
       "aliases": [],
       "visibility": "public",
       "family": "glm",
+      "reasoning_efforts": [
+        "high",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -499,6 +799,11 @@
       "aliases": [],
       "visibility": "public",
       "family": "glm",
+      "reasoning_efforts": [
+        "low",
+        "high",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -508,6 +813,11 @@
       "aliases": [],
       "visibility": "public",
       "family": "glm",
+      "reasoning_efforts": [
+        "low",
+        "high",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -526,6 +836,13 @@
       "aliases": [],
       "visibility": "public",
       "family": "deepseek",
+      "reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }
@@ -535,6 +852,14 @@
       "aliases": [],
       "visibility": "public",
       "family": "muse",
+      "reasoning_efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "metadata": {
         "description": "Model reported by `grok models` on 2026-12-25."
       }

@@ -85,6 +85,7 @@ defmodule CliSubprocessCore.ProviderProfiles.Cursor do
   defp option_flags(opts) do
     []
     |> Shared.maybe_add_pair("--model", model_value(opts))
+    |> Shared.maybe_add_pair("--reasoning-effort", reasoning_value(opts))
     |> Shared.maybe_add_pair("--cwd", Keyword.get(opts, :cwd))
     |> Shared.maybe_add_pair("--resume", Keyword.get(opts, :resume))
     |> Shared.maybe_add_flag("--continue", Keyword.get(opts, :continue, false))
@@ -115,7 +116,13 @@ defmodule CliSubprocessCore.ProviderProfiles.Cursor do
     end
   end
 
-  defp model_payload_value(%{resolved_model: value}, _key), do: value
+  defp reasoning_value(opts) do
+    opts
+    |> Keyword.get(:model_payload, %{})
+    |> model_payload_value(:reasoning)
+  end
+
+  defp model_payload_value(%{resolved_model: value}, :resolved_model), do: value
 
   defp model_payload_value(payload, key) when is_map(payload),
     do: Map.get(payload, key, Map.get(payload, Atom.to_string(key)))

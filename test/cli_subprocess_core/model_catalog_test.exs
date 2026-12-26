@@ -129,6 +129,18 @@ defmodule CliSubprocessCore.ModelCatalogTest do
                "muse-ember-1.1"
              ]
 
+      cursor_models = Map.new(cursor_catalog.models, &{&1.id, &1})
+
+      assert Enum.sort(Map.keys(cursor_models["grok-4.7"].reasoning_efforts)) ==
+               ~w(high low medium xhigh)
+
+      assert cursor_models["grok-4.7"].default_reasoning_effort == nil
+
+      assert cursor_models["grok-4.5"].reasoning_efforts |> Map.keys() |> Enum.sort() ==
+               ~w(high low medium)
+
+      assert cursor_models["composer-2.5"].reasoning_efforts == %{}
+
       assert {:ok, antigravity_catalog} = ModelCatalog.load(:antigravity)
       assert antigravity_catalog.provider == :antigravity
       assert antigravity_catalog.catalog_version == "2026-12-18"

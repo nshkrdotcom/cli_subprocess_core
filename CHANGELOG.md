@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and `--header`.
 - Refresh the Cursor-slot model catalog from `grok models` with default
   `grok-4.7`.
+- Record Grok CLI reasoning-effort lists on the Cursor-slot catalog and emit
+  `--reasoning-effort` from `model_payload.reasoning`.
 - Remain compatible with Execution Plane 0.3.4+, Process 0.3.5+, and
   JSON-RPC 0.2.4+ while those packages take lockfile patch releases.
 - Refresh the lockfile, including `earmark_parser` 1.4.49.

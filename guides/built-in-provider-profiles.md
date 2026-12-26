@@ -171,6 +171,7 @@ Common Cursor options:
 - `:cwd` (also emits `--cwd <cwd>`)
 - `:model`
 - `:model_payload`
+- `:reasoning_effort`
 - `:resume`
 - `:continue`
 - `:mode`
@@ -190,6 +191,7 @@ The Cursor slot declares structured-output and completion-only unsupported in
 the common feature manifest.
 
 The profile reads `model_payload.resolved_model` before falling back to `:model`.
+It reads `model_payload.reasoning` for `--reasoning-effort`.
 When `:cwd` is supplied, the profile uses it as the process working directory
 and renders `--cwd <cwd>`.
 
