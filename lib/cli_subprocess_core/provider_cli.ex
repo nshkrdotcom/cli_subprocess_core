@@ -143,10 +143,10 @@ defmodule CliSubprocessCore.ProviderCLI do
       npx_package: nil,
       path_candidates: ["codex"]
     },
-    cursor: %{
+    grok: %{
       default_command: "grok",
       display_name: "Grok CLI",
-      env_var: "CURSOR_CLI_PATH",
+      env_var: "GROK_CLI_PATH",
       install_hint: "Install the Grok CLI and ensure `grok` is on PATH",
       allow_js_entrypoint: false,
       node_command: "node",
@@ -1093,7 +1093,7 @@ defmodule CliSubprocessCore.ProviderCLI do
     ]
   end
 
-  defp default_known_locations(:cursor, ambient_env) do
+  defp default_known_locations(:grok, ambient_env) do
     home = Map.get(ambient_env, "HOME") || System.user_home!()
 
     [
@@ -1500,7 +1500,7 @@ defmodule CliSubprocessCore.ProviderCLI do
 
   defp auth_hint(:claude), do: "Run `claude login` on the target and retry."
   defp auth_hint(:codex), do: "Authenticate Codex on the target and retry."
-  defp auth_hint(:cursor), do: "Run grok login or set XAI_API_KEY on the target host."
+  defp auth_hint(:grok), do: "Run grok login or set XAI_API_KEY on the target host."
   defp auth_hint(:amp), do: "Authenticate Amp CLI on the target and retry."
 
   defp auth_hint(:antigravity),

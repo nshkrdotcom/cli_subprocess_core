@@ -4,7 +4,7 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
   alias CliSubprocessCore.Command
   alias CliSubprocessCore.Payload
   alias CliSubprocessCore.ProviderProfile
-  alias CliSubprocessCore.ProviderProfiles.{Amp, Antigravity, Claude, Codex, Cursor}
+  alias CliSubprocessCore.ProviderProfiles.{Amp, Antigravity, Claude, Codex, Grok}
   alias CliSubprocessCore.ProviderProfiles.Shared
 
   describe "build_invocation/1" do
@@ -407,15 +407,15 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
       assert command.cwd == "/tmp/amp"
     end
 
-    test "Cursor builds the expected CLI invocation" do
+    test "Grok builds the expected CLI invocation" do
       assert {:ok, %Command{} = command} =
-               Cursor.build_invocation(
+               Grok.build_invocation(
                  command: "grok-bin",
-                 prompt: "ship cursor",
-                 cwd: "/tmp/cursor",
+                 prompt: "ship grok",
+                 cwd: "/tmp/grok",
                  env: %{"XAI_API_KEY" => "redacted"},
                  model_payload: %{
-                   provider: :cursor,
+                   provider: :grok,
                    requested_model: "gpt-5",
                    resolved_model: "gpt-5",
                    resolution_source: :explicit,
@@ -446,7 +446,7 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
                "--reasoning-effort",
                "low",
                "--cwd",
-               "/tmp/cursor",
+               "/tmp/grok",
                "--resume",
                "chat-123",
                "--mode",
@@ -466,24 +466,24 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
                "--header",
                "X-Trace: trace-1",
                "--always-approve",
-               "ship cursor"
+               "ship grok"
              ]
 
-      assert command.cwd == "/tmp/cursor"
+      assert command.cwd == "/tmp/grok"
       assert command.env == %{"XAI_API_KEY" => "redacted"}
       refute "--prompt" in command.args
     end
 
-    test "Cursor governed invocation uses only authority materialized launch fields" do
+    test "Grok governed invocation uses only authority materialized launch fields" do
       assert {:ok, %Command{} = command} =
-               Cursor.build_invocation(
+               Grok.build_invocation(
                  prompt: "review",
-                 governed_authority: cursor_authority(),
+                 governed_authority: grok_authority(),
                  permission_mode: :bypass
                )
 
       assert command.command == "/authority/bin/grok"
-      assert command.cwd == "/workspace/cursor"
+      assert command.cwd == "/workspace/grok"
       assert command.env == %{"XAI_API_KEY" => "authority-key"}
       assert command.clear_env? == true
 
@@ -497,13 +497,13 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
              ]
     end
 
-    test "Cursor governed invocation rejects caller env and cwd overrides" do
+    test "Grok governed invocation rejects caller env and cwd overrides" do
       assert_raise ArgumentError,
                    "governed launch env must come from materialized authority",
                    fn ->
-                     Cursor.build_invocation(
+                     Grok.build_invocation(
                        prompt: "review",
-                       governed_authority: cursor_authority(),
+                       governed_authority: grok_authority(),
                        env: %{"XAI_API_KEY" => "ambient"}
                      )
                    end
@@ -511,9 +511,9 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
       assert_raise ArgumentError,
                    "governed launch cwd must come from materialized authority",
                    fn ->
-                     Cursor.build_invocation(
+                     Grok.build_invocation(
                        prompt: "review",
-                       governed_authority: cursor_authority(),
+                       governed_authority: grok_authority(),
                        cwd: "/ambient"
                      )
                    end
@@ -648,7 +648,7 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
     # invokes a mode that keeps reading, so none accepts live input, and every
     # lane is steered by interrupt and resume.
     test "no profile accepts more input after its run has started" do
-      for profile <- [Claude, Codex, Amp, Cursor, Antigravity] do
+      for profile <- [Claude, Codex, Amp, Grok, Antigravity] do
         refute ProviderProfile.accepts_input_after_start?(profile),
                "#{inspect(profile)} claims to read stdin mid-turn"
       end
@@ -664,9 +664,9 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
       refute :incremental_input in Codex.capabilities()
     end
 
-    test "Cursor closes stdin on start for headless print runs" do
-      assert Cursor.transport_options([])[:close_stdin_on_start?] == true
-      assert Cursor.transport_options(startup_mode: :eager)[:startup_mode] == :eager
+    test "Grok closes stdin on start for headless print runs" do
+      assert Grok.transport_options([])[:close_stdin_on_start?] == true
+      assert Grok.transport_options(startup_mode: :eager)[:startup_mode] == :eager
     end
   end
 
@@ -987,8 +987,8 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
              } = event.payload
     end
 
-    test "Cursor decodes its JSONL fixture into normalized events" do
-      events = decode_fixture(Cursor, "cursor")
+    test "Grok decodes its JSONL fixture into normalized events" do
+      events = decode_fixture(Grok, "grok")
 
       assert Enum.map(events, & &1.kind) == [
                :raw,
@@ -1005,7 +1005,7 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
       assert %Payload.Raw{content: %{"type" => "system", "subtype" => "init"}} =
                Enum.at(events, 0).payload
 
-      assert Enum.at(events, 0).provider_session_id == "cursor-session-1"
+      assert Enum.at(events, 0).provider_session_id == "grok-session-1"
 
       assert %Payload.UserMessage{content: [%{"type" => "text", "text" => "Please help"}]} =
                Enum.at(events, 1).payload
@@ -1015,24 +1015,24 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
 
       assert %Payload.ToolUse{
                tool_name: "shell",
-               tool_call_id: "tool-cursor-1",
-               input: %{"command" => "pwd", "toolCallId" => "tool-cursor-1"}
+               tool_call_id: "tool-grok-1",
+               input: %{"command" => "pwd", "toolCallId" => "tool-grok-1"}
              } = Enum.at(events, 4).payload
 
       assert %Payload.ToolResult{
-               tool_call_id: "tool-cursor-1",
+               tool_call_id: "tool-grok-1",
                content: "/tmp\n",
                is_error: false
              } = Enum.at(events, 5).payload
 
       assert %Payload.AssistantDelta{
                content: "lo",
-               metadata: %{source: :cursor_snapshot_suffix}
+               metadata: %{source: :grok_snapshot_suffix}
              } = Enum.at(events, 6).payload
 
       assert %Payload.AssistantMessage{
                content: [%{"type" => "text", "text" => "Hello"}],
-               metadata: %{source: :cursor_final_snapshot}
+               metadata: %{source: :grok_final_snapshot}
              } = Enum.at(events, 7).payload
 
       assert %Payload.Result{
@@ -1045,46 +1045,46 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
                }
              } = Enum.at(events, 8).payload
 
-      assert [stderr] = decode_stderr(Cursor, "cursor warning")
-      assert %Payload.Stderr{content: "cursor warning"} = stderr.payload
+      assert [stderr] = decode_stderr(Grok, "grok warning")
+      assert %Payload.Stderr{content: "grok warning"} = stderr.payload
     end
 
-    test "Cursor marks final assistant snapshots without duplicating complete streamed text" do
-      state = Cursor.init_parser_state([])
+    test "Grok marks final assistant snapshots without duplicating complete streamed text" do
+      state = Grok.init_parser_state([])
 
       partial =
-        ~s({"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"STREAM_OK"}]},"session_id":"cursor-session-3","timestamp_ms":1001})
+        ~s({"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"STREAM_OK"}]},"session_id":"grok-session-3","timestamp_ms":1001})
 
       final =
-        ~s({"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"STREAM_OK"}]},"session_id":"cursor-session-3"})
+        ~s({"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"STREAM_OK"}]},"session_id":"grok-session-3"})
 
-      {[partial_event], state} = Cursor.decode_stdout(partial, state)
-      {[final_event], _state} = Cursor.decode_stdout(final, state)
+      {[partial_event], state} = Grok.decode_stdout(partial, state)
+      {[final_event], _state} = Grok.decode_stdout(final, state)
 
       assert %Payload.AssistantDelta{
                content: "STREAM_OK",
-               metadata: %{source: :cursor_partial}
+               metadata: %{source: :grok_partial}
              } = partial_event.payload
 
       assert %Payload.AssistantMessage{
                content: [%{"type" => "text", "text" => "STREAM_OK"}],
-               metadata: %{source: :cursor_final_snapshot}
+               metadata: %{source: :grok_final_snapshot}
              } = final_event.payload
     end
 
-    test "Cursor force-closes pending tools on reconnect hints" do
-      state = Cursor.init_parser_state([])
+    test "Grok force-closes pending tools on reconnect hints" do
+      state = Grok.init_parser_state([])
 
       started =
-        ~s({"type":"tool_call","subtype":"started","call_id":"tool-lost","tool_call":{"shellToolCall":{"args":{"command":"sleep 10","toolCallId":"tool-lost"}}},"session_id":"cursor-session-2"})
+        ~s({"type":"tool_call","subtype":"started","call_id":"tool-lost","tool_call":{"shellToolCall":{"args":{"command":"sleep 10","toolCallId":"tool-lost"}}},"session_id":"grok-session-2"})
 
       reconnect =
-        ~s({"type":"connection","subtype":"reconnecting","session_id":"cursor-session-2"})
+        ~s({"type":"connection","subtype":"reconnecting","session_id":"grok-session-2"})
 
-      {[started_event], state} = Cursor.decode_stdout(started, state)
+      {[started_event], state} = Grok.decode_stdout(started, state)
       assert started_event.kind == :tool_use
 
-      {events, _state} = Cursor.decode_stdout(reconnect, state)
+      {events, _state} = Grok.decode_stdout(reconnect, state)
       assert Enum.map(events, & &1.kind) == [:tool_result, :raw]
 
       assert %Payload.ToolResult{
@@ -1099,7 +1099,7 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
             {Claude, "claude"},
             {Codex, "codex"},
             {Amp, "amp"},
-            {Cursor, "cursor"}
+            {Grok, "grok"}
           ] do
         events = decode_fixture(profile, fixture_name)
 
@@ -1133,18 +1133,18 @@ defmodule CliSubprocessCore.ProviderProfilesTest do
     events
   end
 
-  defp cursor_authority do
+  defp grok_authority do
     [
-      authority_ref: "authority://cli/cursor",
-      credential_lease_ref: "lease://cursor/1",
-      connector_instance_ref: "connector-instance://cursor/1",
-      connector_binding_ref: "connector-binding://cursor/1",
-      provider_account_ref: "provider-account://cursor/1",
-      native_auth_assertion_ref: "native-auth-assertion://cursor/1",
+      authority_ref: "authority://cli/grok",
+      credential_lease_ref: "lease://grok/1",
+      connector_instance_ref: "connector-instance://grok/1",
+      connector_binding_ref: "connector-binding://grok/1",
+      provider_account_ref: "provider-account://grok/1",
+      native_auth_assertion_ref: "native-auth-assertion://grok/1",
       target_ref: "target://local/1",
-      operation_policy_ref: "operation-policy://cursor/1",
+      operation_policy_ref: "operation-policy://grok/1",
       command: "/authority/bin/grok",
-      cwd: "/workspace/cursor",
+      cwd: "/workspace/grok",
       env: %{"XAI_API_KEY" => "authority-key"},
       clear_env?: true,
       config_root: "/authority/config",

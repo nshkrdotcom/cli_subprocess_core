@@ -62,12 +62,12 @@ defmodule CliSubprocessCore.ModelCatalogTest do
       assert amp_catalog.provider == :amp
       assert Enum.any?(amp_catalog.models, &(&1.id == "amp-1"))
 
-      assert {:ok, cursor_catalog} = ModelCatalog.load(:cursor)
-      assert cursor_catalog.provider == :cursor
-      assert cursor_catalog.catalog_version == "2026-12-25"
-      assert cursor_catalog.remote_default == "grok-4.7"
+      assert {:ok, grok_catalog} = ModelCatalog.load(:grok)
+      assert grok_catalog.provider == :grok
+      assert grok_catalog.catalog_version == "2026-12-25"
+      assert grok_catalog.remote_default == "grok-4.7"
 
-      assert Enum.map(cursor_catalog.models, & &1.id) == [
+      assert Enum.map(grok_catalog.models, & &1.id) == [
                "grok-4.7",
                "grok-4.6",
                "composer-2.5",
@@ -129,17 +129,17 @@ defmodule CliSubprocessCore.ModelCatalogTest do
                "muse-ember-1.1"
              ]
 
-      cursor_models = Map.new(cursor_catalog.models, &{&1.id, &1})
+      grok_models = Map.new(grok_catalog.models, &{&1.id, &1})
 
-      assert Enum.sort(Map.keys(cursor_models["grok-4.7"].reasoning_efforts)) ==
+      assert Enum.sort(Map.keys(grok_models["grok-4.7"].reasoning_efforts)) ==
                ~w(high low medium xhigh)
 
-      assert cursor_models["grok-4.7"].default_reasoning_effort == nil
+      assert grok_models["grok-4.7"].default_reasoning_effort == nil
 
-      assert cursor_models["grok-4.5"].reasoning_efforts |> Map.keys() |> Enum.sort() ==
+      assert grok_models["grok-4.5"].reasoning_efforts |> Map.keys() |> Enum.sort() ==
                ~w(high low medium)
 
-      assert cursor_models["composer-2.5"].reasoning_efforts == %{}
+      assert grok_models["composer-2.5"].reasoning_efforts == %{}
 
       assert {:ok, antigravity_catalog} = ModelCatalog.load(:antigravity)
       assert antigravity_catalog.provider == :antigravity

@@ -8,7 +8,7 @@ defmodule CliSubprocessCore.CompletionContractTest do
   alias CliSubprocessCore.Payload
   alias CliSubprocessCore.ProviderFeatures
   alias CliSubprocessCore.ProviderFeatures.Error, as: ProviderFeatureError
-  alias CliSubprocessCore.ProviderProfiles.{Amp, Antigravity, Claude, Codex, Cursor}
+  alias CliSubprocessCore.ProviderProfiles.{Amp, Antigravity, Claude, Codex, Grok}
   alias CliSubprocessCore.Session
 
   @schema %{
@@ -99,7 +99,7 @@ defmodule CliSubprocessCore.CompletionContractTest do
       assert %Payload.Result{object: nil} = event.payload
     end
 
-    test "Amp and Cursor results declare the field explicitly" do
+    test "Amp and Grok results declare the field explicitly" do
       amp_state = Amp.init_parser_state(prompt: "hi", command: "amp")
 
       assert {[event], _state} =
@@ -107,10 +107,10 @@ defmodule CliSubprocessCore.CompletionContractTest do
 
       assert %Payload.Result{object: nil} = event.payload
 
-      cursor_state = Cursor.init_parser_state(prompt: "hi", command: "grok")
+      grok_state = Grok.init_parser_state(prompt: "hi", command: "grok")
 
       assert {[event], _state} =
-               Cursor.decode_stdout(Jason.encode!(%{"type" => "result"}), cursor_state)
+               Grok.decode_stdout(Jason.encode!(%{"type" => "result"}), grok_state)
 
       assert %Payload.Result{object: nil} = event.payload
     end
@@ -170,14 +170,14 @@ defmodule CliSubprocessCore.CompletionContractTest do
     end
 
     test "every built-in provider declares structured-output support explicitly" do
-      for provider <- [:amp, :antigravity, :claude, :codex, :cursor] do
+      for provider <- [:amp, :antigravity, :claude, :codex, :grok] do
         assert {:ok, %{supported?: supported?}} =
                  ProviderFeatures.partial_feature(provider, :structured_output)
 
         assert is_boolean(supported?)
       end
 
-      refute ProviderFeatures.partial_feature!(:cursor, :structured_output).supported?
+      refute ProviderFeatures.partial_feature!(:grok, :structured_output).supported?
       refute ProviderFeatures.partial_feature!(:amp, :structured_output).supported?
       assert ProviderFeatures.partial_feature!(:antigravity, :structured_output).supported?
     end
@@ -355,7 +355,7 @@ defmodule CliSubprocessCore.CompletionContractTest do
 
   describe "completion-only invocation (D-19)" do
     test "every built-in provider declares completion-only support explicitly" do
-      for provider <- [:amp, :antigravity, :claude, :codex, :cursor] do
+      for provider <- [:amp, :antigravity, :claude, :codex, :grok] do
         assert {:ok, %{supported?: supported?}} =
                  ProviderFeatures.partial_feature(provider, :completion_only)
 
@@ -364,7 +364,7 @@ defmodule CliSubprocessCore.CompletionContractTest do
 
       assert ProviderFeatures.partial_feature!(:claude, :completion_only).supported?
       assert ProviderFeatures.partial_feature!(:codex, :completion_only).supported?
-      refute ProviderFeatures.partial_feature!(:cursor, :completion_only).supported?
+      refute ProviderFeatures.partial_feature!(:grok, :completion_only).supported?
       refute ProviderFeatures.partial_feature!(:amp, :completion_only).supported?
       refute ProviderFeatures.partial_feature!(:antigravity, :completion_only).supported?
     end

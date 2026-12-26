@@ -8,14 +8,14 @@ defmodule CliSubprocessCore do
   @type first_party_profile_module ::
           CliSubprocessCore.ProviderProfiles.Claude
           | CliSubprocessCore.ProviderProfiles.Codex
-          | CliSubprocessCore.ProviderProfiles.Cursor
+          | CliSubprocessCore.ProviderProfiles.Grok
           | CliSubprocessCore.ProviderProfiles.Amp
           | CliSubprocessCore.ProviderProfiles.Antigravity
 
   @first_party_profile_modules [
     CliSubprocessCore.ProviderProfiles.Claude,
     CliSubprocessCore.ProviderProfiles.Codex,
-    CliSubprocessCore.ProviderProfiles.Cursor,
+    CliSubprocessCore.ProviderProfiles.Grok,
     CliSubprocessCore.ProviderProfiles.Amp,
     CliSubprocessCore.ProviderProfiles.Antigravity
   ]

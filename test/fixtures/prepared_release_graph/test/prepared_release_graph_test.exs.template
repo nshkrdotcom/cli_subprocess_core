@@ -13,7 +13,7 @@ defmodule PreparedReleaseGraphTest do
     :codex_sdk,
     :claude_agent_sdk,
     :amp_sdk,
-    :cursor_cli_sdk,
+    :grok_cli_sdk,
     :antigravity_cli_sdk,
     :agent_session_manager,
     :prompt_runner_sdk,
@@ -87,12 +87,12 @@ defmodule PreparedReleaseGraphTest do
     assert_eventually_clean()
   end
 
-  test "bounded Cursor command flows SDK to CLI Core to generated Execution Plane" do
-    script = executable_script!("cursor", cursor_response_script())
+  test "bounded Grok command flows SDK to CLI Core to generated Execution Plane" do
+    script = executable_script!("grok", grok_response_script())
 
-    options = %CursorCliSdk.Options{cli_command: script, timeout_ms: 2_000}
+    options = %GrokCliSdk.Options{cli_command: script, timeout_ms: 2_000}
 
-    assert {:ok, "PREPARED_GRAPH_OK"} = CursorCliSdk.run("offline phase 6 proof", options)
+    assert {:ok, "PREPARED_GRAPH_OK"} = GrokCliSdk.run("offline phase 6 proof", options)
     assert Code.ensure_loaded?(CliSubprocessCore.Session)
     assert Code.ensure_loaded?(ExecutionPlane.Process.Transport)
     assert_eventually_clean()
@@ -100,12 +100,12 @@ defmodule PreparedReleaseGraphTest do
 
   test "five SDK roots coexist and ASM keeps the retired provider out" do
     assert Enum.all?(
-             [Codex, ClaudeAgentSDK, AmpSdk, CursorCliSdk, AntigravityCliSdk],
+             [Codex, ClaudeAgentSDK, AmpSdk, GrokCliSdk, AntigravityCliSdk],
              &Code.ensure_loaded?/1
            )
 
     assert Enum.sort(ASM.ProviderRegistry.supported_providers()) ==
-             [:amp, :antigravity, :claude, :codex, :cursor]
+             [:amp, :antigravity, :claude, :codex, :grok]
 
     assert {:error, error} = ASM.ProviderRegistry.fetch(:gemini)
     assert error.kind == :config_invalid
@@ -200,7 +200,7 @@ defmodule PreparedReleaseGraphTest do
     """
   end
 
-  defp cursor_response_script do
+  defp grok_response_script do
     """
     printf '%s\\n' \
       '{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"PREPARED_GRAPH_OK"}]},"session_id":"phase-6"}' \

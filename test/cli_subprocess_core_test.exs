@@ -7,7 +7,7 @@ defmodule CliSubprocessCoreTest do
     assert CliSubprocessCore.first_party_profile_modules() == [
              ProviderProfiles.Claude,
              ProviderProfiles.Codex,
-             ProviderProfiles.Cursor,
+             ProviderProfiles.Grok,
              ProviderProfiles.Amp,
              ProviderProfiles.Antigravity
            ]
@@ -23,7 +23,7 @@ defmodule CliSubprocessCoreTest do
     assert CliSubprocessCore.built_in_profile_modules() == [
              ProviderProfiles.Claude,
              ProviderProfiles.Codex,
-             ProviderProfiles.Cursor,
+             ProviderProfiles.Grok,
              ProviderProfiles.Amp,
              ProviderProfiles.Antigravity,
              CliSubprocessCore.TestSupport.ProviderProfiles.Echo

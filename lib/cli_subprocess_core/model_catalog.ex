@@ -20,7 +20,7 @@ defmodule CliSubprocessCore.ModelCatalog do
   @catalog_filename_suffix ".json"
   @default_catalog_version "2026-03-25"
   @catalog_directory Path.expand("../../priv/models", __DIR__)
-  @catalog_providers [:amp, :antigravity, :claude, :codex, :cursor]
+  @catalog_providers [:amp, :antigravity, :claude, :codex, :grok]
   @catalog_paths Enum.map(@catalog_providers, fn provider ->
                    Path.join(@catalog_directory, "#{provider}#{@catalog_filename_suffix}")
                  end)

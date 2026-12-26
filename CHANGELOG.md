@@ -7,13 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.12.0] - 2026-12-25
 
-- Retarget the `:cursor` provider slot to the Grok CLI. Default command is
+- Rename the first-party Grok provider slot to `:grok`, the profile to
+  `CliSubprocessCore.ProviderProfiles.Grok`, and the catalog to
+  `priv/models/grok.json`.
+- Retarget the `:grok` provider slot to the Grok CLI. Default command is
   `grok`, bypass permission emits `--always-approve`, and argv uses native
   Grok flags including `--cwd`, `--include-partial-messages`, `--worktree-ref`,
   and `--header`.
-- Refresh the Cursor-slot model catalog from `grok models` with default
+- Refresh the Grok-slot model catalog from `grok models` with default
   `grok-4.7`.
-- Record Grok CLI reasoning-effort lists on the Cursor-slot catalog and emit
+- Record Grok CLI reasoning-effort lists on the Grok-slot catalog and emit
   `--reasoning-effort` from `model_payload.reasoning`.
 - Document the Grok CLI retarget and default model `grok-4.7` in the README
   and getting-started guide.
@@ -333,7 +336,7 @@ The package is Dialyzer- and Credo-clean with no ignore entries.
   Claude profile lifts `structured_output` off the result frame; the Codex
   profile decodes the schema-constrained final agent message, and only when the
   run actually requested a schema. A reply that is not JSON leaves the field
-  `nil` rather than manufacturing an object. Amp, Cursor, and the synthetic exit
+  `nil` rather than manufacturing an object. Amp, Grok, and the synthetic exit
   result declare the field explicitly empty because no structured-output
   surface is proven for them.
 - `CliSubprocessCore.OutputSchemaFile` and `CliSubprocessCore.EphemeralFiles`:
@@ -388,10 +391,10 @@ The package is Dialyzer- and Credo-clean with no ignore entries.
 - Current Codex GPT-5.6 Sol, Terra, and Luna catalog entries plus the public
   GPT-5.3-Codex-Spark ChatGPT Pro preview, including model-specific reasoning
   defaults and `max`/`ultra` validation.
-- Cursor Agent CLI (`:cursor`) first-party provider profile with stream-json
+- Grok Agent CLI (`:grok`) first-party provider profile with stream-json
   parsing, live fixture evidence, model catalog entries, and provider feature
   metadata.
-- Documentation updates for Cursor as the fifth built-in profile, including
+- Documentation updates for Grok as the fifth built-in profile, including
   invocation shape, permission metadata, governed posture, and capability hints.
 - Atom-safety guardrail: `.credo.exs` with `Credo.Check.Warning.UnsafeToAtom`
   enabled (scoped to `lib/`) plus a `scripts/atom_guard.sh` CI backstop wired

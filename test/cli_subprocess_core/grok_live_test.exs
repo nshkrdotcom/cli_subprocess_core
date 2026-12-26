@@ -1,17 +1,17 @@
-defmodule CliSubprocessCore.CursorLiveTest do
+defmodule CliSubprocessCore.GrokLiveTest do
   use ExUnit.Case, async: false
 
   alias CliSubprocessCore.Payload
   alias CliSubprocessCore.Session
 
   @moduletag :live
-  @moduletag :cursor
+  @moduletag :grok
 
   test "real Grok CLI emits stream-json through the built-in profile" do
     tmp_dir =
       Path.join(
         System.tmp_dir!(),
-        "cli_subprocess_core_cursor_live_#{System.unique_integer([:positive])}"
+        "cli_subprocess_core_grok_live_#{System.unique_integer([:positive])}"
       )
 
     File.mkdir_p!(tmp_dir)
@@ -22,7 +22,7 @@ defmodule CliSubprocessCore.CursorLiveTest do
 
     assert {:ok, session, info} =
              Session.start_session(
-               provider: :cursor,
+               provider: :grok,
                prompt: "Reply with exactly: GROK_OK and do not edit files.",
                cwd: tmp_dir,
                permission_mode: :bypass,
@@ -30,7 +30,7 @@ defmodule CliSubprocessCore.CursorLiveTest do
                headless_timeout_ms: 120_000
              )
 
-    assert info.provider == :cursor
+    assert info.provider == :grok
 
     events = collect_until_result(ref, [], System.monotonic_time(:millisecond) + 120_000)
     assert Enum.any?(events, &(&1.kind == :assistant_delta or &1.kind == :assistant_message))
@@ -51,7 +51,7 @@ defmodule CliSubprocessCore.CursorLiveTest do
     tmp_dir =
       Path.join(
         System.tmp_dir!(),
-        "cli_subprocess_core_cursor_live_tool_#{System.unique_integer([:positive])}"
+        "cli_subprocess_core_grok_live_tool_#{System.unique_integer([:positive])}"
       )
 
     File.mkdir_p!(tmp_dir)
@@ -61,7 +61,7 @@ defmodule CliSubprocessCore.CursorLiveTest do
 
     assert {:ok, session, info} =
              Session.start_session(
-               provider: :cursor,
+               provider: :grok,
                prompt: "Run the shell command: echo GROK_TOOL_OK. Do not edit files.",
                cwd: tmp_dir,
                permission_mode: :bypass,
@@ -69,7 +69,7 @@ defmodule CliSubprocessCore.CursorLiveTest do
                headless_timeout_ms: 120_000
              )
 
-    assert info.provider == :cursor
+    assert info.provider == :grok
 
     events = collect_until_result(ref, [], System.monotonic_time(:millisecond) + 120_000)
 

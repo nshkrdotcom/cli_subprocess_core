@@ -8,7 +8,7 @@ defmodule CliSubprocessCore.ProviderFeaturesTest do
     Antigravity,
     Claude,
     Codex,
-    Cursor
+    Grok
   }
 
   test "permission manifests expose the provider-native bypass terms" do
@@ -21,9 +21,9 @@ defmodule CliSubprocessCore.ProviderFeaturesTest do
     assert ProviderFeatures.permission_mode!(:amp, :dangerously_allow_all).cli_excerpt ==
              "--dangerously-allow-all"
 
-    assert ProviderFeatures.permission_mode!(:cursor, :bypass).cli_excerpt == "--always-approve"
+    assert ProviderFeatures.permission_mode!(:grok, :bypass).cli_excerpt == "--always-approve"
 
-    assert ProviderFeatures.permission_mode!(:cursor, :plan).cli_excerpt ==
+    assert ProviderFeatures.permission_mode!(:grok, :plan).cli_excerpt ==
              "--permission-mode plan"
 
     assert ProviderFeatures.permission_mode!(:antigravity, :bypass).cli_excerpt ==
@@ -42,9 +42,9 @@ defmodule CliSubprocessCore.ProviderFeaturesTest do
     assert ProviderFeatures.permission_args(:amp, :dangerously_allow_all) ==
              ["--dangerously-allow-all"]
 
-    assert ProviderFeatures.permission_args(:cursor, :bypass) == ["--always-approve"]
-    assert ProviderFeatures.permission_args(:cursor, :plan) == ["--permission-mode", "plan"]
-    assert ProviderFeatures.permission_args(:cursor, :ask) == []
+    assert ProviderFeatures.permission_args(:grok, :bypass) == ["--always-approve"]
+    assert ProviderFeatures.permission_args(:grok, :plan) == ["--permission-mode", "plan"]
+    assert ProviderFeatures.permission_args(:grok, :ask) == []
 
     assert ProviderFeatures.permission_args(:antigravity, :bypass) == [
              "--dangerously-skip-permissions"
@@ -55,7 +55,7 @@ defmodule CliSubprocessCore.ProviderFeaturesTest do
     claude = ProviderFeatures.partial_feature!(:claude, :ollama)
     codex = ProviderFeatures.partial_feature!(:codex, :ollama)
     amp = ProviderFeatures.partial_feature!(:amp, :ollama)
-    cursor = ProviderFeatures.partial_feature!(:cursor, :ollama)
+    grok = ProviderFeatures.partial_feature!(:grok, :ollama)
     antigravity = ProviderFeatures.partial_feature!(:antigravity, :ollama)
 
     assert claude.supported? == true
@@ -70,12 +70,12 @@ defmodule CliSubprocessCore.ProviderFeaturesTest do
     assert codex.compatibility.validated_models == ["gpt-oss:20b"]
 
     assert amp.supported? == false
-    assert cursor.supported? == false
+    assert grok.supported? == false
     assert antigravity.supported? == false
   end
 
   test "common completion and structured-output vocabulary is total" do
-    for provider <- [:amp, :antigravity, :claude, :codex, :cursor],
+    for provider <- [:amp, :antigravity, :claude, :codex, :grok],
         feature <- [:completion_only, :structured_output] do
       assert {:ok, manifest} = ProviderFeatures.partial_feature(provider, feature)
       assert is_boolean(manifest.supported?)
@@ -85,7 +85,7 @@ defmodule CliSubprocessCore.ProviderFeaturesTest do
   end
 
   test "tool capability metadata separates observation from host execution" do
-    for provider <- [:amp, :antigravity, :claude, :codex, :cursor] do
+    for provider <- [:amp, :antigravity, :claude, :codex, :grok] do
       tool_capabilities = ProviderFeatures.tool_capabilities!(provider)
 
       assert Map.take(tool_capabilities, ProviderFeatures.tool_capability_keys()) ==
@@ -112,7 +112,7 @@ defmodule CliSubprocessCore.ProviderFeaturesTest do
       Amp,
       Claude,
       Codex,
-      Cursor
+      Grok
     ]
 
     for profile_module <- profile_modules do

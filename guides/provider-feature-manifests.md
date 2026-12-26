@@ -34,10 +34,10 @@ iex> CliSubprocessCore.ProviderFeatures.permission_mode!(:codex, :yolo)
 iex> CliSubprocessCore.ProviderFeatures.permission_args(:amp, :dangerously_allow_all)
 ["--dangerously-allow-all"]
 
-iex> CliSubprocessCore.ProviderFeatures.permission_args(:cursor, :bypass)
+iex> CliSubprocessCore.ProviderFeatures.permission_args(:grok, :bypass)
 ["--always-approve"]
 
-iex> CliSubprocessCore.ProviderFeatures.permission_args(:cursor, :plan)
+iex> CliSubprocessCore.ProviderFeatures.permission_args(:grok, :plan)
 ["--permission-mode", "plan"]
 
 iex> CliSubprocessCore.ProviderFeatures.permission_args(:antigravity, :bypass)
@@ -59,8 +59,8 @@ Examples:
 
 - Codex `--dangerously-bypass-approvals-and-sandbox` appears here because it is
   the provider-native rendering of a permission choice
-- Cursor `:ask` is not a permission mode. It is an operational Cursor `mode`
-  rendered by the Cursor profile or SDK as `--mode ask`.
+- Grok `:ask` is not a permission mode. It is an operational Grok `mode`
+  rendered by the Grok profile or SDK as `--mode ask`.
 - Antigravity `--sandbox` is provider-native runtime behavior, while
   `--dangerously-skip-permissions` is the permission-mode rendering.
 
@@ -101,7 +101,7 @@ Current built-in `:ollama` support:
 
 - Claude: supported through `provider_backend: :ollama`
 - Codex: supported through `provider_backend: :oss, oss_provider: "ollama"`
-- Cursor: unsupported on the common CLI surface
+- Grok: unsupported on the common CLI surface
 - Amp: unsupported on the common CLI surface
 - Antigravity: unsupported on the common CLI surface
 
@@ -122,7 +122,7 @@ support.
 | --- | --- | --- |
 | Claude | supported, inline JSON schema | supported |
 | Codex | supported, owner-tracked schema file | supported |
-| Cursor | unsupported | unsupported |
+| Grok | unsupported | unsupported |
 | Amp | unsupported | unsupported |
 | Antigravity | supported, inline JSON schema | unsupported |
 

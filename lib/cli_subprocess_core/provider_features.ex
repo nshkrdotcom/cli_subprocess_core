@@ -307,8 +307,8 @@ defmodule CliSubprocessCore.ProviderFeatures do
           "Codex app-server, dynamic tools, MCP, built-ins, and host execution remain provider-native or unproven at the core contract."
         ])
     },
-    cursor: %{
-      provider: :cursor,
+    grok: %{
+      provider: :grok,
       permission_modes: %{
         default: %{native_mode: :default, cli_args: [], cli_excerpt: nil, label: "default"},
         bypass: %{
@@ -349,7 +349,7 @@ defmodule CliSubprocessCore.ProviderFeatures do
       },
       tool_capabilities:
         Map.put(@observed_tool_capabilities, :notes, [
-          "The Grok profile on the :cursor slot normalizes observed tool_call events from stream-json output.",
+          "The Grok profile on the :grok slot normalizes observed tool_call events from stream-json output.",
           "Grok host tool execution is governed by the Grok CLI process and remains outside core host-tool admission.",
           "MCP approval is provider-native through --approve-mcps."
         ])

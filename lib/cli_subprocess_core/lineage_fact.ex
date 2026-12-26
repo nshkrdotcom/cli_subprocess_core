@@ -9,7 +9,7 @@ defmodule CliSubprocessCore.LineageFact do
     "antigravity" => :antigravity,
     "claude" => :claude,
     "codex" => :codex,
-    "cursor" => :cursor
+    "grok" => :grok
   }
 
   @type kind :: :pressure | :reconnect | :subprocess
@@ -91,7 +91,7 @@ defmodule CliSubprocessCore.LineageFact do
 
       :error ->
         raise ArgumentError,
-              "provider must be one of amp, antigravity, claude, codex, cursor, got: #{inspect(provider)}"
+              "provider must be one of amp, antigravity, claude, codex, grok, got: #{inspect(provider)}"
     end
   end
 

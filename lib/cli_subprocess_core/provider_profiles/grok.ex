@@ -1,6 +1,6 @@
-defmodule CliSubprocessCore.ProviderProfiles.Cursor do
+defmodule CliSubprocessCore.ProviderProfiles.Grok do
   @moduledoc """
-  Built-in provider profile for the Grok CLI (`grok`) on the `:cursor` slot.
+  Built-in provider profile for the Grok CLI (`grok`) on the `:grok` slot.
 
   Grok uses headless `-p` execution with stream-json output. The prompt is a
   positional argument at the end of argv; there is no `--prompt` flag. When
@@ -20,7 +20,7 @@ defmodule CliSubprocessCore.ProviderProfiles.Cursor do
   alias CliSubprocessCore.ProviderProfiles.Shared
 
   @impl true
-  def id, do: :cursor
+  def id, do: :grok
 
   @impl true
   def capabilities do
@@ -30,7 +30,7 @@ defmodule CliSubprocessCore.ProviderProfiles.Cursor do
   @impl true
   def build_invocation(opts) when is_list(opts) do
     with {:ok, prompt} <- Shared.required_binary_option(opts, :prompt),
-         {:ok, command_spec} <- Shared.resolve_command_spec(opts, :cursor, "grok", [:cli_path]) do
+         {:ok, command_spec} <- Shared.resolve_command_spec(opts, :grok, "grok", [:cli_path]) do
       args =
         required_flags(opts) ++
           option_flags(opts) ++
@@ -45,8 +45,8 @@ defmodule CliSubprocessCore.ProviderProfiles.Cursor do
   def init_parser_state(opts) do
     Shared.init_parser_state(id(), opts)
     |> Map.merge(%{
-      cursor_pending_tool_calls: %{},
-      cursor_assistant_text: ""
+      grok_pending_tool_calls: %{},
+      grok_assistant_text: ""
     })
   end
 
@@ -224,18 +224,18 @@ defmodule CliSubprocessCore.ProviderProfiles.Cursor do
   end
 
   defp assistant(%{"timestamp_ms" => _timestamp_ms} = raw, _message, text, state) do
-    state = append_cursor_assistant_text(state, text)
+    state = append_grok_assistant_text(state, text)
 
     Shared.emit_single(
       :assistant_delta,
-      Payload.AssistantDelta.new(content: text, metadata: %{source: :cursor_partial}),
+      Payload.AssistantDelta.new(content: text, metadata: %{source: :grok_partial}),
       raw,
       state
     )
   end
 
   defp assistant(raw, message, text, state) do
-    case cursor_snapshot_suffix(state, text) do
+    case grok_snapshot_suffix(state, text) do
       :not_snapshot ->
         emit_assistant_message(raw, message, state, %{})
 
@@ -320,7 +320,7 @@ defmodule CliSubprocessCore.ProviderProfiles.Cursor do
 
   defp error_event(raw, state) do
     payload =
-      Shared.error_payload(:cursor,
+      Shared.error_payload(:grok,
         message:
           Shared.fetch_any(raw, [:message, "message", :error, "error"]) || "Grok parser error",
         code:
@@ -346,8 +346,8 @@ defmodule CliSubprocessCore.ProviderProfiles.Cursor do
   defp result_status(_value), do: :completed
 
   defp close_pending_tools(state, raw, reason) do
-    pending = Map.get(state, :cursor_pending_tool_calls, %{})
-    state = Map.put(state, :cursor_pending_tool_calls, %{})
+    pending = Map.get(state, :grok_pending_tool_calls, %{})
+    state = Map.put(state, :grok_pending_tool_calls, %{})
 
     Enum.map_reduce(pending, state, fn {tool_call_id, input}, acc ->
       Shared.emit_event(
@@ -367,8 +367,8 @@ defmodule CliSubprocessCore.ProviderProfiles.Cursor do
   defp put_pending_tool(state, nil, _input), do: state
 
   defp put_pending_tool(state, tool_call_id, input) do
-    pending = Map.get(state, :cursor_pending_tool_calls, %{})
-    Map.put(state, :cursor_pending_tool_calls, Map.put(pending, tool_call_id, input))
+    pending = Map.get(state, :grok_pending_tool_calls, %{})
+    Map.put(state, :grok_pending_tool_calls, Map.put(pending, tool_call_id, input))
   end
 
   defp drop_pending_tool(state, nil), do: state
@@ -376,10 +376,10 @@ defmodule CliSubprocessCore.ProviderProfiles.Cursor do
   defp drop_pending_tool(state, tool_call_id) do
     pending =
       state
-      |> Map.get(:cursor_pending_tool_calls, %{})
+      |> Map.get(:grok_pending_tool_calls, %{})
       |> Map.delete(tool_call_id)
 
-    Map.put(state, :cursor_pending_tool_calls, pending)
+    Map.put(state, :grok_pending_tool_calls, pending)
   end
 
   defp subtype(raw) do
@@ -404,12 +404,12 @@ defmodule CliSubprocessCore.ProviderProfiles.Cursor do
     end)
   end
 
-  defp append_cursor_assistant_text(state, text) when is_binary(text) do
-    Map.update(state, :cursor_assistant_text, text, &(&1 <> text))
+  defp append_grok_assistant_text(state, text) when is_binary(text) do
+    Map.update(state, :grok_assistant_text, text, &(&1 <> text))
   end
 
-  defp cursor_snapshot_suffix(state, text) when is_binary(text) do
-    accumulated = Map.get(state, :cursor_assistant_text, "")
+  defp grok_snapshot_suffix(state, text) when is_binary(text) do
+    accumulated = Map.get(state, :grok_assistant_text, "")
 
     if accumulated != "" and String.starts_with?(text, accumulated) do
       String.replace_prefix(text, accumulated, "")
@@ -419,24 +419,24 @@ defmodule CliSubprocessCore.ProviderProfiles.Cursor do
   end
 
   defp emit_assistant_snapshot(raw, message, text, suffix, state) do
-    state = Map.put(state, :cursor_assistant_text, text)
+    state = Map.put(state, :grok_assistant_text, text)
 
     if suffix == "" do
-      emit_assistant_message(raw, message, state, %{source: :cursor_final_snapshot})
+      emit_assistant_message(raw, message, state, %{source: :grok_final_snapshot})
     else
       {delta, state} =
         Shared.emit_event(
           :assistant_delta,
           Payload.AssistantDelta.new(
             content: suffix,
-            metadata: %{source: :cursor_snapshot_suffix}
+            metadata: %{source: :grok_snapshot_suffix}
           ),
           raw,
           state
         )
 
       {message_events, state} =
-        emit_assistant_message(raw, message, state, %{source: :cursor_final_snapshot})
+        emit_assistant_message(raw, message, state, %{source: :grok_final_snapshot})
 
       {[delta | message_events], state}
     end

@@ -5,7 +5,7 @@ runtime lane:
 
 - `CliSubprocessCore.ProviderProfiles.Claude`
 - `CliSubprocessCore.ProviderProfiles.Codex`
-- `CliSubprocessCore.ProviderProfiles.Cursor`
+- `CliSubprocessCore.ProviderProfiles.Grok`
 - `CliSubprocessCore.ProviderProfiles.Amp`
 - `CliSubprocessCore.ProviderProfiles.Antigravity`
 
@@ -20,7 +20,7 @@ These remain the runtime stack's first-party common profiles. They ship inside
 | --- | --- | --- |
 | Claude | `:claude` | `claude` |
 | Codex | `:codex` | `codex` |
-| Cursor (Grok CLI) | `:cursor` | `grok` |
+| Grok (Grok CLI) | `:grok` | `grok` |
 | Amp | `:amp` | `amp` |
 | Antigravity | `:antigravity` | `agy` |
 
@@ -153,9 +153,9 @@ validation layer. For one-shot exec runs it also closes stdin on start so the
 upstream Codex CLI does not block on EOF after the prompt is already present on
 argv.
 
-## Cursor
+## Grok
 
-The `:cursor` registry id now launches the Grok CLI. Command shape:
+The `:grok` registry id now launches the Grok CLI. Command shape:
 
 ```text
 grok -p --output-format stream-json --include-partial-messages ... <prompt>
@@ -164,7 +164,7 @@ grok -p --output-format stream-json --include-partial-messages ... <prompt>
 The prompt is positional at the end of argv. Grok does not use a `--prompt`
 flag in this profile. Bypass permission emits `--always-approve`.
 
-Common Cursor options:
+Common Grok options:
 
 - `:prompt`
 - `:command` or `:cli_path`
@@ -187,7 +187,7 @@ Common Cursor options:
 - `:output_schema` (explicitly unsupported)
 - `:completion_only` (explicitly unsupported)
 
-The Cursor slot declares structured-output and completion-only unsupported in
+The Grok slot declares structured-output and completion-only unsupported in
 the common feature manifest.
 
 The profile reads `model_payload.resolved_model` before falling back to `:model`.
@@ -288,7 +288,7 @@ Examples:
 
 - Claude advertises approval, cost, resume, streaming, thinking, and tool use.
 - Codex advertises reasoning, plan mode, structured output, and tool use.
-- Cursor advertises interrupt, MCP, plan, resume, sandbox, streaming, and tool use.
+- Grok advertises interrupt, MCP, plan, resume, sandbox, streaming, and tool use.
 - Amp advertises approval, MCP config, thinking, and tool use.
 - Antigravity advertises sandbox, streaming, directory mapping, and
   continuation on the common CLI lane.

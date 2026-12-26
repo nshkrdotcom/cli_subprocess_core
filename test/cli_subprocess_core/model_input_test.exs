@@ -165,20 +165,20 @@ defmodule CliSubprocessCore.ModelInputTest do
              )
   end
 
-  test "normalizes Cursor model input through the whitelist without dynamic atoms" do
-    assert {:ok, normalized} = ModelInput.normalize(:cursor, model: "composer")
+  test "normalizes Grok model input through the whitelist without dynamic atoms" do
+    assert {:ok, normalized} = ModelInput.normalize(:grok, model: "composer")
 
-    assert normalized.provider == :cursor
-    assert normalized.selection.provider == :cursor
+    assert normalized.provider == :grok
+    assert normalized.selection.provider == :grok
     assert normalized.selection.requested_model == "composer"
     assert normalized.selection.resolved_model == "composer-2.5"
     assert normalized.attrs[:model_payload] == normalized.selection
 
-    assert {:ok, from_string} = ModelInput.normalize(:cursor, %{"model" => "default"})
+    assert {:ok, from_string} = ModelInput.normalize(:grok, %{"model" => "default"})
     assert from_string.selection.resolved_model == "grok-4.7"
 
     assert {:ok, with_effort} =
-             ModelInput.normalize(:cursor, model: "grok-4.7", reasoning_effort: :low)
+             ModelInput.normalize(:grok, model: "grok-4.7", reasoning_effort: :low)
 
     assert with_effort.selection.resolved_model == "grok-4.7"
     assert with_effort.selection.reasoning == "low"

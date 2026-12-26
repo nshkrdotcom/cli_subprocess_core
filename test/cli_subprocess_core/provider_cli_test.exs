@@ -127,36 +127,36 @@ defmodule CliSubprocessCore.ProviderCLITest do
       end
     end
 
-    test "Cursor honors CURSOR_CLI_PATH" do
-      dir = TestSupport.tmp_dir!("core_cursor_cli")
+    test "Grok honors GROK_CLI_PATH" do
+      dir = TestSupport.tmp_dir!("core_grok_cli")
       grok_path = TestSupport.write_executable!(dir, "grok", "#!/bin/bash\nexit 0\n")
 
       try do
-        TestSupport.with_env(%{"CURSOR_CLI_PATH" => grok_path}, fn ->
+        TestSupport.with_env(%{"GROK_CLI_PATH" => grok_path}, fn ->
           assert {:ok, %CommandSpec{program: ^grok_path, argv_prefix: []}} =
-                   ProviderCLI.resolve(:cursor)
+                   ProviderCLI.resolve(:grok)
         end)
       after
         File.rm_rf(dir)
       end
     end
 
-    test "Cursor resolves grok as the default path candidate" do
-      dir = TestSupport.tmp_dir!("core_cursor_grok_cli")
+    test "Grok resolves grok as the default path candidate" do
+      dir = TestSupport.tmp_dir!("core_grok_grok_cli")
       grok_path = TestSupport.write_executable!(dir, "grok", "#!/bin/bash\nexit 0\n")
 
       try do
-        TestSupport.with_env(%{"CURSOR_CLI_PATH" => nil, "PATH" => dir}, fn ->
+        TestSupport.with_env(%{"GROK_CLI_PATH" => nil, "PATH" => dir}, fn ->
           assert {:ok, %CommandSpec{program: ^grok_path, argv_prefix: []}} =
-                   ProviderCLI.resolve(:cursor)
+                   ProviderCLI.resolve(:grok)
         end)
       after
         File.rm_rf(dir)
       end
     end
 
-    test "Cursor finds the default local binary location" do
-      home = TestSupport.tmp_dir!("core_cursor_cli_home")
+    test "Grok finds the default local binary location" do
+      home = TestSupport.tmp_dir!("core_grok_cli_home")
       bin_dir = Path.join([home, ".local", "bin"])
       File.mkdir_p!(bin_dir)
       grok_path = TestSupport.write_executable!(bin_dir, "grok", "#!/bin/bash\nexit 0\n")
@@ -164,7 +164,7 @@ defmodule CliSubprocessCore.ProviderCLITest do
       try do
         TestSupport.with_env(%{"HOME" => home, "PATH" => "/nonexistent_dir_only"}, fn ->
           assert {:ok, %CommandSpec{program: ^grok_path, argv_prefix: []}} =
-                   ProviderCLI.resolve(:cursor)
+                   ProviderCLI.resolve(:grok)
         end)
       after
         File.rm_rf(home)
@@ -486,7 +486,7 @@ defmodule CliSubprocessCore.ProviderCLITest do
       assert ProviderCLI.runtime_failure_code(failure) == "auth_error"
     end
 
-    test "classifies Cursor auth failures with the provider hint" do
+    test "classifies Grok auth failures with the provider hint" do
       exit =
         ProcessExit.from_reason({:exit_status, 1},
           stderr: "Authentication required. Please login before continuing.\n"
@@ -494,7 +494,7 @@ defmodule CliSubprocessCore.ProviderCLITest do
 
       assert %ErrorRuntimeFailure{} =
                failure =
-               ProviderCLI.runtime_failure(:cursor, exit)
+               ProviderCLI.runtime_failure(:grok, exit)
 
       assert failure.kind == :auth_error
       assert failure.message =~ "Grok CLI requires authentication"

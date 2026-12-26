@@ -41,9 +41,9 @@ defmodule CliSubprocessCore.LineageFactTest do
            }).subprocess_id == "subprocess-1"
 
     assert LineageFact.reconnect(%{
-             provider: "cursor",
+             provider: "grok",
              provider_session_id: "provider-4"
-           }).provider == :cursor
+           }).provider == :grok
 
     assert LineageFact.reconnect(%{
              provider: "antigravity",
@@ -61,7 +61,7 @@ defmodule CliSubprocessCore.LineageFactTest do
       end
 
     assert error.message =~
-             "provider must be one of amp, antigravity, claude, codex, cursor"
+             "provider must be one of amp, antigravity, claude, codex, grok"
 
     assert error.message =~ "third-party-profile"
   end

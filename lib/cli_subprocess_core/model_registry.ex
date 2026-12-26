@@ -25,7 +25,7 @@ defmodule CliSubprocessCore.ModelRegistry do
     "antigravity" => :antigravity,
     "claude" => :claude,
     "codex" => :codex,
-    "cursor" => :cursor
+    "grok" => :grok
   }
   @all_visibilities [:public, :private, :internal, :restricted]
   @visibility_filters %{

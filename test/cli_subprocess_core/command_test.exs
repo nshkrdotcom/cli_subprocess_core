@@ -140,12 +140,12 @@ defmodule CliSubprocessCore.CommandTest do
     assert File.read!(stdin_path) == "payload-without-newline"
   end
 
-  test "run/1 resolves the Cursor provider profile and preserves its argv contract" do
-    script = create_test_script("printf 'cursor-command-ok'")
+  test "run/1 resolves the Grok provider profile and preserves its argv contract" do
+    script = create_test_script("printf 'grok-command-ok'")
 
     assert {:ok, %RunResult{} = result} =
              Command.run(
-               provider: :cursor,
+               provider: :grok,
                command: script,
                prompt: "reply",
                cwd: System.tmp_dir!(),
@@ -153,7 +153,7 @@ defmodule CliSubprocessCore.CommandTest do
                timeout: 2_000
              )
 
-    assert result.stdout == "cursor-command-ok"
+    assert result.stdout == "grok-command-ok"
     assert result.invocation.command == script
     assert result.invocation.cwd == System.tmp_dir!()
 

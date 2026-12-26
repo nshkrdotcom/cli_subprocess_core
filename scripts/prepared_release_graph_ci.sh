@@ -16,7 +16,7 @@ PACKAGES=(
   codex_sdk
   claude_agent_sdk
   amp_sdk
-  cursor_cli_sdk
+  grok_cli_sdk
   antigravity_cli_sdk
   agent_session_manager
   prompt_runner_sdk
@@ -81,7 +81,7 @@ PROJECT_PATHS=(
   "$WORKSPACE_ROOT/codex_sdk"
   "$WORKSPACE_ROOT/claude_agent_sdk"
   "$WORKSPACE_ROOT/amp_sdk"
-  "$WORKSPACE_ROOT/cursor_cli_sdk"
+  "$WORKSPACE_ROOT/grok_cli_sdk"
   "$WORKSPACE_ROOT/antigravity_cli_sdk"
   "$WORKSPACE_ROOT/agent_session_manager"
   "$WORKSPACE_ROOT/prompt_runner_sdk"
@@ -98,7 +98,7 @@ SOURCE_PATHS=(
   "$WORKSPACE_ROOT/codex_sdk"
   "$WORKSPACE_ROOT/claude_agent_sdk"
   "$WORKSPACE_ROOT/amp_sdk"
-  "$WORKSPACE_ROOT/cursor_cli_sdk"
+  "$WORKSPACE_ROOT/grok_cli_sdk"
   "$WORKSPACE_ROOT/antigravity_cli_sdk"
   "$WORKSPACE_ROOT/agent_session_manager"
   "$WORKSPACE_ROOT/prompt_runner_sdk"
@@ -115,7 +115,7 @@ SOURCE_REPOS=(
   "$WORKSPACE_ROOT/codex_sdk"
   "$WORKSPACE_ROOT/claude_agent_sdk"
   "$WORKSPACE_ROOT/amp_sdk"
-  "$WORKSPACE_ROOT/cursor_cli_sdk"
+  "$WORKSPACE_ROOT/grok_cli_sdk"
   "$WORKSPACE_ROOT/antigravity_cli_sdk"
   "$WORKSPACE_ROOT/agent_session_manager"
   "$WORKSPACE_ROOT/prompt_runner_sdk"
@@ -188,7 +188,7 @@ write_fixture_config() {
       codex_sdk
       claude_agent_sdk
       amp_sdk
-      cursor_cli_sdk
+      grok_cli_sdk
       antigravity_cli_sdk
       agent_session_manager
       prompt_runner_sdk

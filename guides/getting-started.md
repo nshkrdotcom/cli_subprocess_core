@@ -51,12 +51,12 @@ Use:
   )
 ```
 
-The `:cursor` provider launches `grok`:
+The `:grok` provider launches `grok`:
 
 ```elixir
 {:ok, result} =
   CliSubprocessCore.Command.run(
-    provider: :cursor,
+    provider: :grok,
     prompt: "What is the capital of France? Reply with only the city name.",
     model: "grok-4.7",
     reasoning_effort: "low",

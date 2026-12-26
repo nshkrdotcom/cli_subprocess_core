@@ -4,7 +4,7 @@ defmodule CliSubprocessCore.SessionTest do
   import ExUnit.CaptureLog
 
   alias CliSubprocessCore.Payload
-  alias CliSubprocessCore.ProviderProfiles.{Amp, Antigravity, Claude, Codex, Cursor}
+  alias CliSubprocessCore.ProviderProfiles.{Amp, Antigravity, Claude, Codex, Grok}
   alias CliSubprocessCore.Session
 
   @session_event_tag :cli_subprocess_core_session
@@ -22,8 +22,8 @@ defmodule CliSubprocessCore.SessionTest do
       assert_fixture_session(:amp, Amp, "amp", "ship it", 9)
     end
 
-    test "Cursor session emits normalized events from the built-in profile" do
-      assert_fixture_session(:cursor, Cursor, "cursor", "ship cursor", 10)
+    test "Grok session emits normalized events from the built-in profile" do
+      assert_fixture_session(:grok, Grok, "grok", "ship grok", 10)
     end
 
     test "Antigravity session emits normalized events from the built-in profile" do
